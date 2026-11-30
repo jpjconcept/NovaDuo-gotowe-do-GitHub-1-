@@ -168,7 +168,10 @@ export default function MobileHome({ minPrice, trackEvent }) {
 
     if (
       typeof window !== "undefined" &&
-      typeof window.gtag === "function"
+      typeof window.gtag === "function" &&
+      window.localStorage.getItem(
+        "novaduo-analytics-consent"
+      ) === "granted"
     ) {
       window.gtag("event", name, params);
     }
@@ -189,7 +192,7 @@ export default function MobileHome({ minPrice, trackEvent }) {
       {/* ROTUJĄCE WIZUALIZACJE */}
 
       <div
-        className="relative aspect-[4/3] w-full overflow-hidden bg-[#e4e6d7]"
+        className="relative aspect-[16/10] w-full overflow-hidden bg-[#e4e6d7]"
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
         style={{ touchAction: "pan-y" }}
@@ -219,15 +222,15 @@ export default function MobileHome({ minPrice, trackEvent }) {
           </>
         )}
 
-        <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/50 to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/50 to-transparent" />
 
-        <div className="absolute left-4 top-4 rounded-full bg-white/95 px-4 py-2 text-xs font-semibold text-[#1f3d2b] shadow-md">
+        <div className="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1.5 text-[11px] font-semibold text-[#1f3d2b] shadow-md">
           Kameralne osiedle • 8 lokali
         </div>
 
         {/* WSKAŹNIKI ZDJĘĆ */}
 
-        <div className="absolute inset-x-12 bottom-2 flex items-center justify-center">
+        <div className="absolute inset-x-12 bottom-1 flex items-center justify-center">
           {MOBILE_IMAGES.map((image, index) => (
             <button
               key={image}
@@ -256,7 +259,7 @@ export default function MobileHome({ minPrice, trackEvent }) {
               ? "Wznów pokaz zdjęć"
               : "Zatrzymaj pokaz zdjęć"
           }
-          className="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-full bg-black/40 text-white"
+          className="absolute bottom-2 right-3 flex h-9 w-9 items-center justify-center rounded-full bg-black/40 text-white"
         >
           {paused ? (
             <Play className="h-4 w-4" />
@@ -266,67 +269,76 @@ export default function MobileHome({ minPrice, trackEvent }) {
         </button>
       </div>
 
+      {/* CENA BEZPOŚREDNIO POD ZDJĘCIEM */}
+
+      <a
+        href="/lokale"
+        onClick={() =>
+          track("click_units", {
+            location: "mobile_price",
+          })
+        }
+        className="flex min-h-[62px] items-center justify-between gap-3 bg-[#1f3d2b] px-5 py-3 text-white"
+      >
+        <div>
+          {price ? (
+            <>
+              <div className="text-[11px] text-white/75">
+                Ceny lokali od
+              </div>
+
+              <div className="text-[25px] font-semibold leading-tight tracking-tight">
+                {price} zł
+              </div>
+            </>
+          ) : (
+            <div className="text-lg font-semibold">
+              Sprawdź aktualne ceny lokali
+            </div>
+          )}
+        </div>
+
+        <ArrowRight className="h-5 w-5 shrink-0" />
+      </a>
+
       {/* GŁÓWNA TREŚĆ */}
 
-      <div className="px-5 pb-8 pt-6">
+      <div className="px-5 pb-6 pt-4">
 
         <div className="flex items-center gap-2 text-xs font-medium text-[#1f3d2b]/75">
           <MapPin className="h-4 w-4 shrink-0" />
           Pogroszew • Ożarów Mazowiecki
         </div>
 
-        <h1 className="mt-4 text-[38px] font-semibold leading-[1.08] tracking-tight text-[#1f3d2b]">
+        <h1 className="mt-3 text-[34px] font-semibold leading-[1.08] tracking-tight text-[#1f3d2b]">
           Twój dom.
           <br />
           Twoja przestrzeń.
         </h1>
 
-        <p className="mt-4 text-[15px] leading-7 text-black/65">
+        <p className="mt-3 text-sm leading-6 text-black/65">
           Kameralne osiedle nowoczesnych domów
           z własnymi działkami i garażami pod Warszawą.
         </p>
 
-        {/* CENA */}
-
-        <div className="mt-6 border-y border-[#1f3d2b]/10 py-5">
-          {price ? (
-            <>
-              <div className="text-sm text-black/50">
-                Ceny lokali od
-              </div>
-
-              <div className="mt-1 text-[30px] font-semibold tracking-tight text-[#1f3d2b]">
-                {price} zł
-              </div>
-            </>
-          ) : (
-            <a
-              href="/lokale"
-              className="text-xl font-semibold text-[#1f3d2b]"
-            >
-              Sprawdź aktualne ceny lokali
-            </a>
-          )}
-        </div>
-
         {/* PARAMETRY INWESTYCJI */}
 
-        <div className="mt-5 grid grid-cols-2 gap-3">
+        <div className="mt-4 grid grid-cols-2 gap-2">
           {PARAMETERS.map((item) => {
             const Icon = item.icon;
 
             return (
               <div
                 key={item.title}
-                className="rounded-2xl border border-[#1f3d2b]/5 bg-[#e9ede3] p-4"
+                className="rounded-xl border border-[#1f3d2b]/5 bg-[#e9ede3] p-3"
               >
-                <Icon className="h-6 w-6 text-[#1f3d2b]" />
+                <Icon className="h-5 w-5 text-[#1f3d2b]" />
 
-                <div className="mt-3 text-base font-semibold leading-tight text-[#1f3d2b]">
+                <div className="mt-2 text-sm font-semibold leading-tight text-[#1f3d2b]">
                   {item.title}
                 </div>
 
-                <div className="mt-1 text-xs leading-5 text-black/55">
+                <div className="mt-1 text-[11px] leading-4 text-black/55">
                   {item.description}
                 </div>
               </div>
@@ -336,12 +348,12 @@ export default function MobileHome({ minPrice, trackEvent }) {
 
         {/* NAJWAŻNIEJSZE ZALETY */}
 
-        <div className="mt-5 rounded-2xl bg-white/70 px-4 py-4">
+        <div className="mt-4 rounded-xl bg-white/70 px-3 py-3">
           <div className="text-center text-sm font-semibold text-[#1f3d2b]">
             Pełne piętro bez skosów
           </div>
 
-          <div className="mt-2 text-center text-xs leading-6 text-black/60">
+          <div className="mt-1 text-center text-xs leading-5 text-black/60">
             Pompa ciepła i rekuperator w cenie.
             <br />
             Wygodna przestrzeń dla całej rodziny.
@@ -357,10 +369,10 @@ export default function MobileHome({ minPrice, trackEvent }) {
               location: "mobile_hero",
             })
           }
-          className="mt-5 flex min-h-[56px] w-full items-center justify-center gap-3 rounded-xl bg-[#1f3d2b] px-4 text-center text-base font-semibold text-white shadow-lg"
+          className="mt-4 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#1f3d2b] px-3 text-center text-sm font-semibold text-white shadow-lg"
         >
           Sprawdź dostępne lokale
-          <ArrowRight className="h-5 w-5 shrink-0" />
+          <ArrowRight className="h-4 w-4 shrink-0" />
         </a>
 
         <a
@@ -370,17 +382,17 @@ export default function MobileHome({ minPrice, trackEvent }) {
               location: "mobile_hero",
             })
           }
-          className="mt-3 flex min-h-[48px] w-full items-center justify-center rounded-xl border border-[#1f3d2b]/20 text-sm font-medium text-[#1f3d2b]"
+          className="mt-2 flex min-h-[44px] w-full items-center justify-center rounded-xl border border-[#1f3d2b]/20 text-sm font-medium text-[#1f3d2b]"
         >
           Poznaj standard NovaDuo
         </a>
       </div>
 
-      {/* STAŁY DOLNY PASEK KONTAKTOWY */}
+      {/* ZMNIEJSZONY DOLNY PASEK KONTAKTOWY */}
 
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#1f3d2b]/10 bg-white/95 shadow-[0_-5px_25px_rgba(0,0,0,0.08)] backdrop-blur-lg md:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#1f3d2b]/10 bg-white/95 shadow-[0_-3px_15px_rgba(0,0,0,0.08)] backdrop-blur-lg md:hidden">
 
-        <div className="grid grid-cols-2 gap-3 px-3 pt-3 pb-[calc(12px+env(safe-area-inset-bottom))]">
+        <div className="grid grid-cols-2 gap-2 px-2 pt-1 pb-[calc(1px+env(safe-area-inset-bottom))]">
 
           {/* TELEFON */}
 
@@ -392,11 +404,11 @@ export default function MobileHome({ minPrice, trackEvent }) {
                 location: "mobile_bottom_bar",
               })
             }
-            className="flex min-h-[54px] items-center justify-center gap-3 rounded-xl bg-[#1f3d2b] text-white"
+            className="flex min-h-[40px] items-center justify-center gap-2 rounded-lg bg-[#1f3d2b] text-white"
           >
-            <Phone className="h-5 w-5" />
+            <Phone className="h-4 w-4" />
 
-            <span className="text-sm font-semibold">
+            <span className="text-xs font-semibold">
               Zadzwoń
             </span>
           </a>
@@ -411,11 +423,11 @@ export default function MobileHome({ minPrice, trackEvent }) {
                 location: "mobile_bottom_bar",
               })
             }
-            className="flex min-h-[54px] items-center justify-center gap-3 rounded-xl bg-[#1f3d2b] text-white"
+            className="flex min-h-[40px] items-center justify-center gap-2 rounded-lg bg-[#1f3d2b] text-white"
           >
-            <Mail className="h-5 w-5" />
+            <Mail className="h-4 w-4" />
 
-            <span className="text-sm font-semibold">
+            <span className="text-xs font-semibold">
               Napisz
             </span>
           </a>

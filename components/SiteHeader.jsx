@@ -52,35 +52,54 @@ export default function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-black/10 bg-[#f6f3ec]/95 backdrop-blur-xl">
-      <div className="mx-auto max-w-7xl px-6">
-        <div className="flex items-center justify-between gap-6 py-4">
+
+      <div className="mx-auto max-w-7xl px-4 md:px-6">
+
+        {/* GÓRNY PASEK Z LOGO */}
+
+        <div className="flex items-center justify-between gap-3 py-1.5 md:gap-6 md:py-4">
+
           <a
             href="/"
             aria-label="NovaDuo – strona główna"
             onClick={() =>
-              handleNavigation("Logo NovaDuo", "/", "header_logo")
+              handleNavigation(
+                "Logo NovaDuo",
+                "/",
+                "header_logo"
+              )
             }
             className="shrink-0"
           >
             <img
               src="/images/logo-novaduo.png"
               alt="NovaDuo"
-              className="h-20 w-auto md:h-24"
+              className="h-10 w-auto md:h-24"
             />
           </a>
 
+          {/* KONTAKT – WERSJA KOMPUTEROWA */}
+
           <a
             href={contactHref}
-            onClick={() => handleContact("header_desktop")}
+            onClick={() =>
+              handleContact("header_desktop")
+            }
             className="hidden shrink-0 items-center justify-center rounded-full bg-[#1f3d2b] px-6 py-3 text-sm font-medium text-white transition hover:bg-[#152b1e] md:inline-flex"
           >
             Kontakt
             <ArrowRight className="ml-2 h-4 w-4" />
           </a>
 
+          {/* PRZYCISK MENU – TELEFON */}
+
           <button
             type="button"
-            aria-label={mobileOpen ? "Zamknij menu" : "Otwórz menu"}
+            aria-label={
+              mobileOpen
+                ? "Zamknij menu"
+                : "Otwórz menu"
+            }
             aria-expanded={mobileOpen}
             onClick={() => {
               const nextState = !mobileOpen;
@@ -92,7 +111,7 @@ export default function SiteHeader() {
                 });
               }
             }}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-black/10 bg-white/70 text-[#1f3d2b] md:hidden"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-black/10 bg-white/70 text-[#1f3d2b] md:hidden"
           >
             {mobileOpen ? (
               <X className="h-5 w-5" />
@@ -100,15 +119,23 @@ export default function SiteHeader() {
               <Menu className="h-5 w-5" />
             )}
           </button>
+
         </div>
 
+        {/* MENU KOMPUTEROWE – BEZ ZMIAN */}
+
         <nav className="hidden items-center justify-center gap-7 border-t border-black/8 py-4 text-sm text-black/65 md:flex">
+
           {menuItems.map((item) => (
             <a
               key={item.href}
               href={item.href}
               onClick={() =>
-                handleNavigation(item.label, item.href, "header_desktop")
+                handleNavigation(
+                  item.label,
+                  item.href,
+                  "header_desktop"
+                )
               }
               className={`transition hover:text-[#1f3d2b] ${
                 isActive(item.href)
@@ -119,12 +146,18 @@ export default function SiteHeader() {
               {item.label}
             </a>
           ))}
+
         </nav>
+
       </div>
 
+      {/* ROZWIJANE MENU MOBILNE */}
+
       {mobileOpen && (
-        <div className="border-t border-black/10 bg-[#f6f3ec] md:hidden">
-          <nav className="mx-auto flex max-w-7xl flex-col px-6 py-5">
+        <div className="max-h-[calc(100dvh-57px)] overflow-y-auto overscroll-contain border-t border-black/10 bg-[#f6f3ec] md:hidden">
+
+          <nav className="mx-auto flex max-w-7xl flex-col px-5 py-3">
+
             {menuItems.map((item) => (
               <a
                 key={item.href}
@@ -135,9 +168,10 @@ export default function SiteHeader() {
                     item.href,
                     "header_mobile"
                   );
+
                   setMobileOpen(false);
                 }}
-                className={`border-b border-black/8 py-3.5 text-base transition hover:text-[#1f3d2b] ${
+                className={`border-b border-black/8 py-3 text-base transition hover:text-[#1f3d2b] ${
                   isActive(item.href)
                     ? "font-semibold text-[#1f3d2b]"
                     : "text-black/70"
@@ -149,15 +183,20 @@ export default function SiteHeader() {
 
             <a
               href={contactHref}
-              onClick={() => handleContact("header_mobile")}
-              className="mt-5 inline-flex h-12 items-center justify-center rounded-full bg-[#1f3d2b] px-6 font-medium text-white transition hover:bg-[#152b1e]"
+              onClick={() =>
+                handleContact("header_mobile")
+              }
+              className="mt-4 mb-2 inline-flex h-12 items-center justify-center rounded-full bg-[#1f3d2b] px-6 font-medium text-white transition hover:bg-[#152b1e]"
             >
               Kontakt
               <ArrowRight className="ml-2 h-4 w-4" />
             </a>
+
           </nav>
+
         </div>
       )}
+
     </header>
   );
 }
