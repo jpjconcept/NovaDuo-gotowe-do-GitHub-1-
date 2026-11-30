@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import SiteHeader from "../components/SiteHeader";
+import MobileHomeWithPrice from "../components/MobileHomeWithPrice";
 
 import {
   ArrowRight,
@@ -165,12 +166,13 @@ export default function Page() {
   ];
 
   return (
-    <main className="min-h-screen bg-[#f6f3ec] text-[#1f241f]">
+    <main className="min-h-screen bg-[#f6f3ec] text-[#1f241f] pb-32 md:pb-0">
       {/* WSPÓLNE MENU */}
       <SiteHeader />
+      <MobileHomeWithPrice />
 
       {/* HERO */}
-      <section className="relative overflow-hidden">
+      <section className="relative hidden overflow-hidden md:block">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_25%,rgba(78,113,76,0.20),transparent_38%),linear-gradient(120deg,#f6f3ec,#e7eadc)]" />
 
         <div className="relative mx-auto grid max-w-7xl gap-12 px-6 py-16 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:py-24">
@@ -284,7 +286,7 @@ export default function Page() {
       </section>
 
       {/* 4 NAJWAŻNIEJSZE PRZEWAGI */}
-      <section className="mx-auto max-w-7xl px-6 py-20">
+      <section className="hidden md:block mx-auto max-w-7xl px-6 py-20">
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           <div className="rounded-[2rem] bg-white p-7 shadow-sm">
             <Ruler className="h-7 w-7 text-[#1f3d2b]" />
