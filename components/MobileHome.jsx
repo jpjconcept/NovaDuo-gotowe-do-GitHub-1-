@@ -388,11 +388,11 @@ export default function MobileHome({ minPrice, trackEvent }) {
         </a>
       </div>
 
-      {/* ZMNIEJSZONY DOLNY PASEK KONTAKTOWY */}
+      {/* POWIĘKSZONY DOLNY PASEK KONTAKTOWY */}
 
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#1f3d2b]/10 bg-white/95 shadow-[0_-3px_15px_rgba(0,0,0,0.08)] backdrop-blur-lg md:hidden">
 
-        <div className="grid grid-cols-2 gap-2 px-2 pt-1 pb-[calc(1px+env(safe-area-inset-bottom))]">
+        <div className="grid grid-cols-2 gap-2 px-2 pt-1.5 pb-[calc(6px+env(safe-area-inset-bottom))]">
 
           {/* TELEFON */}
 
@@ -404,11 +404,11 @@ export default function MobileHome({ minPrice, trackEvent }) {
                 location: "mobile_bottom_bar",
               })
             }
-            className="flex min-h-[40px] items-center justify-center gap-2 rounded-lg bg-[#1f3d2b] text-white"
+            className="flex min-h-[52px] items-center justify-center gap-2 rounded-lg bg-[#1f3d2b] text-white"
           >
-            <Phone className="h-4 w-4" />
+            <Phone className="h-5 w-5" />
 
-            <span className="text-xs font-semibold">
+            <span className="text-sm font-semibold">
               Zadzwoń
             </span>
           </a>
@@ -423,11 +423,11 @@ export default function MobileHome({ minPrice, trackEvent }) {
                 location: "mobile_bottom_bar",
               })
             }
-            className="flex min-h-[40px] items-center justify-center gap-2 rounded-lg bg-[#1f3d2b] text-white"
+            className="flex min-h-[52px] items-center justify-center gap-2 rounded-lg bg-[#1f3d2b] text-white"
           >
-            <Mail className="h-4 w-4" />
+            <Mail className="h-5 w-5" />
 
-            <span className="text-xs font-semibold">
+            <span className="text-sm font-semibold">
               Napisz
             </span>
           </a>

@@ -3,6 +3,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import SiteHeader from "../../components/SiteHeader";
+import MobileCardViewer from "../../components/MobileCardViewer";
 
 import {
   ArrowLeft,
@@ -608,6 +609,28 @@ export default function LokalePage() {
   const [homes, setHomes] = useState(fallbackHomes);
   const [selectedId, setSelectedId] = useState(null);
   const [openCardId, setOpenCardId] = useState(null);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia(
+      "(max-width: 767px)"
+    );
+
+    const updateMobile = () => {
+      setIsMobile(mediaQuery.matches);
+    };
+
+    updateMobile();
+
+    mediaQuery.addEventListener("change", updateMobile);
+
+    return () => {
+      mediaQuery.removeEventListener(
+        "change",
+        updateMobile
+      );
+    };
+  }, []);
 
   const selectedHome =
     homes.find((home) => home.id === selectedId) || null;
@@ -712,6 +735,10 @@ export default function LokalePage() {
     function handleKeyDown(event) {
       if (event.key === "Escape") {
         closeCard();
+      }
+
+      if (window.matchMedia("(max-width: 767px)").matches) {
+        return;
       }
 
       if (event.key === "ArrowLeft") {
@@ -1129,14 +1156,22 @@ export default function LokalePage() {
 
       {/* PEŁNOEKRANOWY PODGLĄD KARTY LOKALU */}
       {openCardHome && (
-        <FullscreenCardViewer
-          key={openCardHome.id}
-          home={openCardHome}
-          onClose={closeCard}
-          onPrevious={() => moveCard(-1)}
-          onNext={() => moveCard(1)}
-          showNavigation={availableForModal.length > 1}
-        />
+        isMobile ? (
+          <MobileCardViewer
+            key={openCardHome.id}
+            home={openCardHome}
+            onClose={closeCard}
+          />
+        ) : (
+          <FullscreenCardViewer
+            key={openCardHome.id}
+            home={openCardHome}
+            onClose={closeCard}
+            onPrevious={() => moveCard(-1)}
+            onNext={() => moveCard(1)}
+            showNavigation={availableForModal.length > 1}
+          />
+        )
       )}
 
       {/* STOPKA */}
