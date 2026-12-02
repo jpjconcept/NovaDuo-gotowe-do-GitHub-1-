@@ -27,6 +27,8 @@ export default function Page() {
   const [heroIndex, setHeroIndex] = useState(0);
 
   const heroImages = [
+        "/images/1796220974400.png",
+    "/images/1796221293374.jpg",
     "/images/postprodukcja_0000_Scene-1_upscale01.png",
     "/images/postprodukcja_0001_Scene-7_upscale01.png",
     "/images/postprodukcja_0002_Scene-2_upscale01.png",
@@ -46,7 +48,6 @@ export default function Page() {
     "/images/postprodukcja_0007_Scene-23_upscale01.webp",
     "/images/postprodukcja_0008_Scene-22_upscale01.webp",
     "/images/postprodukcja_0009_Scene-21_upscale01.webp",
-    "/images/postprodukcja_0010_Scene-20_upscale01.webp",
     "/images/postprodukcja_0011_Scene-19_upscale01.webp",
     "/images/postprodukcja_0012_Scene-18_upscale01.webp",
     "/images/postprodukcja_0013_Scene-17_upscale01.webp",

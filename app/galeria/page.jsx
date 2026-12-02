@@ -1,3 +1,4 @@
+
 import SiteHeader from "../../components/SiteHeader";
 import { Camera, Home, Phone } from "lucide-react";
 
@@ -25,7 +26,14 @@ export const metadata = {
   },
 };
 
+// BUDYNKI I OTOCZENIE
+// Dwie nowe wizualizacje oraz wszystkie dotychczasowe
+// zdjęcia budynków i otoczenia.
+
 const exteriorImages = [
+  "/images/1796220974400.png",
+  "/images/1796221293374.jpg",
+
   "/images/postprodukcja_0000_Scene-1_upscale01.png",
   "/images/postprodukcja_0001_Scene-7_upscale01.png",
   "/images/postprodukcja_0002_Scene-2_upscale01.png",
@@ -37,9 +45,7 @@ const exteriorImages = [
   "/images/postprodukcja_0008_Scene-9_upscale01.png",
   "/images/postprodukcja_0009_Scene-10_upscale01.png",
   "/images/postprodukcja_0010_Scene-11_upscale01.png",
-];
 
-const interiorImages = [
   "/images/postprodukcja_0003_Scene-27_upscale01.webp",
   "/images/postprodukcja_0004_Scene-26_upscale01.webp",
   "/images/postprodukcja_0005_Scene-25_upscale01.webp",
@@ -47,7 +53,6 @@ const interiorImages = [
   "/images/postprodukcja_0007_Scene-23_upscale01.webp",
   "/images/postprodukcja_0008_Scene-22_upscale01.webp",
   "/images/postprodukcja_0009_Scene-21_upscale01.webp",
-  "/images/postprodukcja_0010_Scene-20_upscale01.webp",
   "/images/postprodukcja_0011_Scene-19_upscale01.webp",
   "/images/postprodukcja_0012_Scene-18_upscale01.webp",
   "/images/postprodukcja_0013_Scene-17_upscale01.webp",
@@ -60,7 +65,10 @@ const interiorImages = [
   "/images/postprodukcja_0020_Scene-10_upscale01.webp",
 ];
 
-const constructionImages = [
+// PRZYKŁADOWE ARANŻACJE WNĘTRZ
+// Zdjęcia przeniesione z dotychczasowej sekcji budowy.
+
+const interiorImages = [
   "/images/01.jpg",
   "/images/02.jpg",
   "/images/03.jpg",
@@ -73,6 +81,11 @@ const constructionImages = [
   "/images/10.jpg",
   "/images/11.jpg",
 ];
+
+// ZDJĘCIA Z BUDOWY
+// Tutaj będziemy później dodawać rzeczywiste fotografie.
+
+const constructionImages = [];
 
 function GalleryGrid({ images, altPrefix }) {
   return (
@@ -148,7 +161,7 @@ export default function GaleriaPage() {
         </div>
       </section>
 
-      {/* BUDYNKI */}
+      {/* BUDYNKI I OTOCZENIE */}
       <section
         id="budynki"
         className="scroll-mt-40 mx-auto max-w-7xl px-6 py-16"
@@ -163,18 +176,19 @@ export default function GaleriaPage() {
           </h2>
 
           <p className="mt-3 max-w-3xl leading-7 text-black/55">
-            Zobacz architekturę NovaDuo, bryły budynków
-            oraz charakter kameralnej inwestycji.
+            Zobacz architekturę NovaDuo, bryły budynków,
+            elewacje, ogrodzenia oraz charakter kameralnej
+            inwestycji.
           </p>
         </div>
 
         <GalleryGrid
           images={exteriorImages}
-          altPrefix="Wizualizacja budynków NovaDuo"
+          altPrefix="Wizualizacja budynków i otoczenia NovaDuo"
         />
       </section>
 
-      {/* WNĘTRZA */}
+      {/* PRZYKŁADOWE ARANŻACJE WNĘTRZ */}
       <section
         id="wnetrza"
         className="scroll-mt-40 bg-white/55 py-16"
@@ -190,8 +204,9 @@ export default function GaleriaPage() {
             </h2>
 
             <p className="mt-3 max-w-3xl leading-7 text-black/55">
-              Wizualizacje pokazują przykładowe możliwości
-              urządzenia funkcjonalnej przestrzeni NovaDuo.
+              Zobacz inspiracje dotyczące urządzenia wnętrz
+              oraz przykładowe możliwości aranżacji
+              funkcjonalnej przestrzeni NovaDuo.
             </p>
           </div>
 
@@ -202,7 +217,7 @@ export default function GaleriaPage() {
         </div>
       </section>
 
-      {/* BUDOWA */}
+      {/* ZDJĘCIA Z BUDOWY */}
       <section
         id="budowa"
         className="scroll-mt-40 mx-auto max-w-7xl px-6 py-16"
@@ -217,15 +232,30 @@ export default function GaleriaPage() {
           </h2>
 
           <p className="mt-3 max-w-3xl leading-7 text-black/55">
-            Zdjęcia dokumentujące kolejne etapy realizacji
-            inwestycji NovaDuo w Pogroszewie.
+            Dokumentacja fotograficzna postępu prac
+            budowlanych inwestycji NovaDuo w Pogroszewie.
           </p>
         </div>
 
-        <GalleryGrid
-          images={constructionImages}
-          altPrefix="Zdjęcie z realizacji NovaDuo"
-        />
+        {constructionImages.length > 0 ? (
+          <GalleryGrid
+            images={constructionImages}
+            altPrefix="Zdjęcie z realizacji NovaDuo"
+          />
+        ) : (
+          <div className="rounded-2xl border border-[#1f3d2b]/10 bg-white p-8 text-center shadow-sm md:p-12">
+            <Camera className="mx-auto h-9 w-9 text-[#1f3d2b]/50" />
+
+            <h3 className="mt-4 text-xl font-semibold text-[#1f3d2b]">
+              Zdjęcia z realizacji inwestycji
+            </h3>
+
+            <p className="mx-auto mt-3 max-w-xl leading-7 text-black/55">
+              Galerię będziemy sukcesywnie uzupełniać
+              o fotografie dokumentujące postęp budowy NovaDuo.
+            </p>
+          </div>
+        )}
       </section>
 
       {/* CTA */}

@@ -15,7 +15,10 @@ import {
   Trees,
 } from "lucide-react";
 
+
 const MOBILE_IMAGES = [
+  "/images/1796220974400.png",
+  "/images/1796221293374.jpg",
   "/images/postprodukcja_0000_Scene-1_upscale01.png",
   "/images/postprodukcja_0001_Scene-7_upscale01.png",
   "/images/postprodukcja_0002_Scene-2_upscale01.png",
@@ -23,6 +26,7 @@ const MOBILE_IMAGES = [
   "/images/postprodukcja_0004_Scene-4_upscale01.png",
   "/images/postprodukcja_0005_Scene-5_upscale01.png",
 ];
+
 
 const PHONE = "+48600397399";
 const EMAIL = "kontakt@jpjconcept.pl";
