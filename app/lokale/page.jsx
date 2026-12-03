@@ -1,7 +1,7 @@
 
 "use client";
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import SiteHeader from "../../components/SiteHeader";
 import MobileCardViewer from "../../components/MobileCardViewer";
 
@@ -95,87 +95,10 @@ const HOTSPOTS = [
 ];
 
 
-// Dane awaryjne, gdy baza Supabase jest niedostępna.
-// Podczas normalnej pracy wyświetlane są dane z bazy.
-const FALLBACK_UNITS = [
-  {
-    id: "58/1",
-    total_price: 1279000,
-    net_area: 154.57,
-    usable_area: 118.48,
-    garden_area: 424,
-    plot_no: "24/11",
-    status: "Dostępny",
-  },
-  {
-    id: "58/3",
-    total_price: 1179000,
-    net_area: 154.57,
-    usable_area: 118.48,
-    garden_area: 272,
-    plot_no: "24/11",
-    status: "Dostępny",
-  },
-  {
-    id: "58/5",
-    total_price: 1179000,
-    net_area: 154.57,
-    usable_area: 118.48,
-    garden_area: 272,
-    plot_no: "24/12",
-    status: "Rezerwacja",
-  },
-  {
-    id: "58/7",
-    total_price: 1279000,
-    net_area: 154.02,
-    usable_area: 123.62,
-    garden_area: 405,
-    plot_no: "24/12",
-    status: "Rezerwacja",
-  },
-  {
-    id: "58/2",
-    total_price: 1279000,
-    net_area: 154.57,
-    usable_area: 118.48,
-    garden_area: 408,
-    plot_no: "24/8",
-    status: "Rezerwacja",
-  },
-  {
-    id: "58/4",
-    total_price: 1179000,
-    net_area: 154.57,
-    usable_area: 118.48,
-    garden_area: 255,
-    plot_no: "24/8",
-    status: "Dostępny",
-  },
-  {
-    id: "58/6",
-    total_price: 1179000,
-    net_area: 154.57,
-    usable_area: 118.48,
-    garden_area: 255,
-    plot_no: "24/9",
-    status: "Dostępny",
-  },
-  {
-    id: "58/8",
-    total_price: 1279000,
-    net_area: 154.57,
-    usable_area: 118.48,
-    garden_area: 345,
-    plot_no: "24/9",
-    status: "Dostępny",
-  },
-];
-
 function formatCurrency(value) {
   const number = Number(value);
 
-  if (!Number.isFinite(number)) {
+  if (!Number.isFinite(number) || number <= 0) {
     return "—";
   }
 
@@ -188,7 +111,7 @@ function formatCurrency(value) {
 function formatArea(value) {
   const number = Number(value);
 
-  if (!Number.isFinite(number)) {
+  if (!Number.isFinite(number) || number <= 0) {
     return "—";
   }
 
@@ -204,6 +127,7 @@ function formatPricePerSquareMeter(price, area) {
 
   if (
     !Number.isFinite(numericPrice) ||
+    numericPrice <= 0 ||
     !Number.isFinite(numericArea) ||
     numericArea <= 0
   ) {
@@ -217,22 +141,29 @@ function formatPricePerSquareMeter(price, area) {
 }
 
 function getStatusType(status) {
-  const normalized = String(status || "").toLowerCase();
-
-  if (normalized.includes("sprzed")) {
-    return "sold";
+  switch (String(status ?? "").trim().toLowerCase()) {
+    case "sprzedany":
+    case "sprzedane":
+    case "sold":
+      return "sold";
+    case "rezerwacja":
+    case "zarezerwowany":
+    case "zarezerwowane":
+    case "reserved":
+      return "reserved";
+    case "dostępny":
+    case "dostepny":
+    case "dostępne":
+    case "wolny":
+    case "wolne":
+    case "available":
+      return "available";
+    default:
+      return "unknown";
   }
-
-  if (normalized.includes("rezerw")) {
-    return "reserved";
-  }
-
-  return "available";
 }
 
-function getStatusLabel(status) {
-  const type = getStatusType(status);
-
+function getStatusLabel(type) {
   if (type === "sold") {
     return "Sprzedany";
   }
@@ -241,18 +172,24 @@ function getStatusLabel(status) {
     return "Rezerwacja";
   }
 
-  return "Dostępny";
+  return type === "available" ? "Dostępny" : "Status niepotwierdzony";
+}
+
+function canOpenCard(home) {
+  return home?.statusType === "available" || home?.statusType === "reserved";
 }
 
 function buildHome(unit) {
+  const statusType = getStatusType(unit.status);
+
   return {
     id: unit.id,
-    totalPrice: Number(unit.total_price),
     netArea: Number(unit.net_area),
     usableArea: Number(unit.usable_area),
     gardenArea: Number(unit.garden_area),
-    plotNo: unit.plot_no,
-    status: getStatusLabel(unit.status),
+    plotNo: unit.plot_no || "—",
+    statusType,
+    status: getStatusLabel(statusType),
 
     price: formatCurrency(unit.total_price),
 
@@ -596,17 +533,9 @@ function FullscreenCardViewer({
 }
 
 export default function LokalePage() {
-  const fallbackHomes = useMemo(
-    () =>
-      FALLBACK_UNITS.map(buildHome).sort(
-        (first, second) =>
-          DISPLAY_ORDER.indexOf(first.id) -
-          DISPLAY_ORDER.indexOf(second.id)
-      ),
-    []
-  );
-
-  const [homes, setHomes] = useState(fallbackHomes);
+  const [homes, setHomes] = useState([]);
+  const [loadState, setLoadState] = useState("loading");
+  const [loadAttempt, setLoadAttempt] = useState(0);
   const [selectedId, setSelectedId] = useState(null);
   const [openCardId, setOpenCardId] = useState(null);
   const [isMobile, setIsMobile] = useState(false);
@@ -642,34 +571,30 @@ export default function LokalePage() {
     let active = true;
 
     async function loadHomes() {
-      const { data, error } = await supabase
-        .from("units")
-        .select(
-          "id, usable_area, net_area, garden_area, plot_no, total_price, status"
-        );
+      try {
+        const { data, error } = await supabase
+          .from("units")
+          .select(
+            "id, usable_area, net_area, garden_area, plot_no, total_price, status"
+          )
+          .in("id", DISPLAY_ORDER);
 
-      if (error) {
-        console.error(
-          "Nie udało się pobrać lokali z Supabase:",
-          error.message
-        );
+        if (!active) return;
+        if (error || !Array.isArray(data)) {
+          setLoadState("error");
+          return;
+        }
 
-        return;
+        const unitsById = new Map(data.map((unit) => [unit.id, unit]));
+        setHomes(
+          DISPLAY_ORDER.filter((id) => unitsById.has(id)).map((id) =>
+            buildHome(unitsById.get(id))
+          )
+        );
+        setLoadState("ready");
+      } catch {
+        if (active) setLoadState("error");
       }
-
-      if (!active || !data) {
-        return;
-      }
-
-      const homesFromDatabase = data
-        .map(buildHome)
-        .sort(
-          (first, second) =>
-            DISPLAY_ORDER.indexOf(first.id) -
-            DISPLAY_ORDER.indexOf(second.id)
-        );
-
-      setHomes(homesFromDatabase);
     }
 
     loadHomes();
@@ -677,20 +602,19 @@ export default function LokalePage() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [loadAttempt]);
 
-  const availableForModal = homes.filter(
-    (home) => getStatusType(home.status) !== "sold"
-  );
+  const availableForModal = homes.filter(canOpenCard);
+
+  function retryLoadHomes() {
+    setLoadState("loading");
+    setLoadAttempt((attempt) => attempt + 1);
+  }
 
   function openHomeCard(id) {
     const home = homes.find((item) => item.id === id);
 
-    if (!home) {
-      return;
-    }
-
-    if (getStatusType(home.status) === "sold") {
+    if (!canOpenCard(home)) {
       return;
     }
 
@@ -759,22 +683,25 @@ export default function LokalePage() {
 
   // Kolorowa ramka pojawia się po wskazaniu lokalu.
   // Pozostałe obszary są przezroczyste.
-  function getHotspotStyle(home, isSelected) {
-    const type = getStatusType(home?.status);
+  function getHotspotStyle(type, isSelected) {
 
     const color =
       type === "sold"
         ? "#b92d2d"
         : type === "reserved"
           ? "#e1841c"
-          : "#2e7d32";
+          : type === "available"
+            ? "#2e7d32"
+            : "#57534e";
 
     const background =
       type === "sold"
         ? "rgba(185,45,45,0.25)"
         : type === "reserved"
           ? "rgba(225,132,28,0.22)"
-          : "rgba(46,125,50,0.19)";
+          : type === "available"
+            ? "rgba(46,125,50,0.19)"
+            : "rgba(87,83,78,0.19)";
 
     return {
       backgroundColor: isSelected ? background : "transparent",
@@ -853,30 +780,25 @@ export default function LokalePage() {
                   (item) => item.id === hotspot.id
                 );
 
-                if (!home) {
-                  return null;
-                }
-
-                const type = getStatusType(home.status);
+                const type = home?.statusType ?? "unknown";
                 const sold = type === "sold";
-                const selected = selectedId === home.id;
+                const selected = selectedId === hotspot.id;
 
                 return (
                   <button
-                    key={home.id}
+                    key={hotspot.id}
                     type="button"
-                    aria-label={`Lokal ${home.id} – ${home.status}`}
+                    aria-label={`Lokal ${hotspot.id} – ${getStatusLabel(type)}`}
                     aria-disabled={sold}
                     onMouseEnter={() =>
-                      setSelectedId(home.id)
+                      setSelectedId(hotspot.id)
                     }
                     onFocus={() =>
-                      setSelectedId(home.id)
+                      setSelectedId(hotspot.id)
                     }
                     onClick={() => {
-                      if (!sold) {
-                        openHomeCard(home.id);
-                      }
+                      setSelectedId(hotspot.id);
+                      openHomeCard(hotspot.id);
                     }}
                     style={{
                       position: "absolute",
@@ -892,7 +814,7 @@ export default function LokalePage() {
                       cursor: sold
                         ? "not-allowed"
                         : "pointer",
-                      ...getHotspotStyle(home, selected),
+                      ...getHotspotStyle(type, selected),
                     }}
                     className={`focus:outline-none focus:ring-2 focus:ring-[#1f3d2b] focus:ring-offset-2 ${
                       sold ? "opacity-85" : ""
@@ -910,21 +832,35 @@ export default function LokalePage() {
 
           {/* PANEL */}
           <div className="lg:sticky lg:top-40">
-            {!selectedHome ? (
+            {loadState !== "ready" || !selectedHome ? (
               <div className="rounded-[2rem] bg-[#1f3d2b] p-8 text-white shadow-xl">
                 <MapPin className="h-8 w-8 text-[#e7c46a]" />
 
                 <h2 className="mt-6 text-3xl font-semibold">
-                  Wybierz lokal
+                  {selectedId ? `Lokal ${selectedId}` : "Wybierz lokal"}
                 </h2>
 
-                <p className="mt-4 leading-7 text-white/70">
-                  Najedź kursorem na lokal na planie lub dotknij go
-                  na telefonie, aby zobaczyć jego powierzchnię,
-                  cenę, działkę i aktualny status.
+                <p className="mt-4 leading-7 text-white/70" role="status">
+                  {loadState === "error"
+                    ? "Trwa aktualizacja danych. Spróbuj ponownie za chwilę"
+                    : loadState === "loading"
+                      ? "Pobieranie aktualnych cen i statusów lokali…"
+                      : selectedId
+                        ? "Status i cena tego lokalu nie zostały potwierdzone."
+                        : "Najedź kursorem na lokal na planie lub dotknij go na telefonie, aby zobaczyć jego powierzchnię, cenę, działkę i aktualny status."}
                 </p>
+
+                {loadState === "error" && (
+                  <button
+                    type="button"
+                    onClick={retryLoadHomes}
+                    className="mt-5 inline-flex rounded-full bg-white px-5 py-2 font-semibold text-[#1f3d2b]"
+                  >
+                    Ponów odczyt
+                  </button>
+                )}
               </div>
-            ) : getStatusType(selectedHome.status) === "sold" ? (
+            ) : selectedHome.statusType === "sold" ? (
               <div className="rounded-[2rem] border border-red-200 bg-white p-8 shadow-xl">
                 <div className="inline-flex rounded-full bg-red-100 px-4 py-2 text-sm font-semibold text-red-800">
                   SPRZEDANY
@@ -961,10 +897,11 @@ export default function LokalePage() {
 
                   <span
                     className={`rounded-full px-4 py-2 text-sm font-semibold ${
-                      getStatusType(selectedHome.status) ===
-                      "reserved"
+                      selectedHome.statusType === "reserved"
                         ? "bg-orange-100 text-orange-900"
-                        : "bg-[#dfead8] text-[#1f3d2b]"
+                        : selectedHome.statusType === "available"
+                          ? "bg-[#dfead8] text-[#1f3d2b]"
+                          : "bg-stone-100 text-stone-700"
                     }`}
                   >
                     {selectedHome.status}
@@ -1052,16 +989,16 @@ export default function LokalePage() {
                 </div>
 
                 <div className="mt-8 grid gap-3">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      openHomeCard(selectedHome.id)
-                    }
-                    className="inline-flex h-12 w-full items-center justify-center rounded-full bg-[#1f3d2b] px-6 font-medium text-white transition hover:bg-[#152b1e]"
-                  >
-                    Zobacz układ i pomieszczenia
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </button>
+                  {canOpenCard(selectedHome) && (
+                    <button
+                      type="button"
+                      onClick={() => openHomeCard(selectedHome.id)}
+                      className="inline-flex h-12 w-full items-center justify-center rounded-full bg-[#1f3d2b] px-6 font-medium text-white transition hover:bg-[#152b1e]"
+                    >
+                      Zobacz układ i pomieszczenia
+                      <ArrowRight className="ml-2 h-4 w-4" />
+                    </button>
+                  )}
 
                   <a
                     href={`/historia-cen#lokal-${selectedHome.id.replace(
