@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { HomeImage, MOBILE_IMAGE_MEDIA, preloadHomeImage, useActiveCarousel } from "./HomeImage";
 
 import {
   ArrowRight,
@@ -55,7 +56,7 @@ const PARAMETERS = [
 ];
 
 export default function MobileHome({ minPrice, trackEvent }) {
-  const [isMobile, setIsMobile] = useState(false);
+  const active = useActiveCarousel(MOBILE_IMAGE_MEDIA);
 
   const [slide, setSlide] = useState({
     current: 0,
@@ -64,40 +65,22 @@ export default function MobileHome({ minPrice, trackEvent }) {
 
   const [loadedImage, setLoadedImage] = useState(null);
   const [paused, setPaused] = useState(false);
+  const started = loadedImage !== null;
 
   const touchStart = useRef(null);
 
   useEffect(() => {
-    const mobileQuery = window.matchMedia(
-      "(max-width: 767px)"
-    );
-
     const motionQuery = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     );
 
-    const updateMobile = () => {
-      setIsMobile(mobileQuery.matches);
-    };
-
-    updateMobile();
-
     if (motionQuery.matches) {
       setPaused(true);
     }
-
-    mobileQuery.addEventListener("change", updateMobile);
-
-    return () => {
-      mobileQuery.removeEventListener(
-        "change",
-        updateMobile
-      );
-    };
   }, []);
 
   useEffect(() => {
-    if (!isMobile || paused) return;
+    if (!active || paused || !started) return;
 
     const timer = setTimeout(() => {
       setSlide((old) => ({
@@ -107,18 +90,14 @@ export default function MobileHome({ minPrice, trackEvent }) {
     }, 3000);
 
     return () => clearTimeout(timer);
-  }, [slide.current, paused, isMobile]);
+  }, [slide.current, paused, active, started]);
 
   useEffect(() => {
-    if (!isMobile) return;
-
-    const nextIndex =
-      (slide.current + 1) % MOBILE_IMAGES.length;
-
-    const image = new window.Image();
-
-    image.src = MOBILE_IMAGES[nextIndex];
-  }, [slide.current, isMobile]);
+    if (active && !paused && loadedImage === MOBILE_IMAGES[slide.current]) {
+      const nextIndex = (slide.current + 1) % MOBILE_IMAGES.length;
+      return preloadHomeImage(MOBILE_IMAGES[nextIndex], "mobile");
+    }
+  }, [active, paused, loadedImage, slide.current]);
 
   const changeSlide = (direction) => {
     setSlide((old) => ({
@@ -201,30 +180,29 @@ export default function MobileHome({ minPrice, trackEvent }) {
         onTouchEnd={handleTouchEnd}
         style={{ touchAction: "pan-y" }}
       >
-        {isMobile && (
-          <>
-            <img
-              src={MOBILE_IMAGES[slide.previous]}
-              alt=""
-              aria-hidden="true"
-              className="absolute inset-0 h-full w-full object-cover"
-            />
-
-            <img
-              key={currentImage}
-              src={currentImage}
-              alt={`NovaDuo – wizualizacja inwestycji ${
-                slide.current + 1
-              }`}
-              onLoad={() => setLoadedImage(currentImage)}
-              className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 motion-reduce:transition-none ${
-                loadedImage === currentImage
-                  ? "opacity-100"
-                  : "opacity-0"
-              }`}
-            />
-          </>
+        {slide.previous !== slide.current && (
+          <HomeImage
+            src={MOBILE_IMAGES[slide.previous]}
+            variant="mobile"
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
         )}
+
+        <HomeImage
+          key={currentImage}
+          src={currentImage}
+          variant="mobile"
+          priority={slide.current === 0}
+          alt={`NovaDuo – wizualizacja inwestycji ${slide.current + 1}`}
+          onLoad={() => setLoadedImage(currentImage)}
+          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 motion-reduce:transition-none ${
+            slide.current === slide.previous || loadedImage === currentImage
+              ? "opacity-100"
+              : "opacity-0"
+          }`}
+        />
 
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/50 to-transparent" />
 

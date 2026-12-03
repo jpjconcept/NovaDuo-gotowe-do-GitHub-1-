@@ -1,8 +1,10 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import SiteHeader from "../components/SiteHeader";
 import MobileHomeWithPrice from "../components/MobileHomeWithPrice";
+import HomeDesktopCarousel from "../components/HomeDesktopCarousel";
+import { HomeImage } from "../components/HomeImage";
 
 import {
   ArrowRight,
@@ -24,62 +26,6 @@ import {
 
 export default function Page() {
   const [showDeveloperContact, setShowDeveloperContact] = useState(false);
-  const [heroIndex, setHeroIndex] = useState(0);
-
-  const heroImages = [
-        "/images/1796220974400.png",
-    "/images/1796221293374.jpg",
-    "/images/postprodukcja_0000_Scene-1_upscale01.png",
-    "/images/postprodukcja_0001_Scene-7_upscale01.png",
-    "/images/postprodukcja_0002_Scene-2_upscale01.png",
-    "/images/postprodukcja_0003_Scene-3_upscale01.png",
-    "/images/postprodukcja_0004_Scene-4_upscale01.png",
-    "/images/postprodukcja_0005_Scene-5_upscale01.png",
-    "/images/postprodukcja_0006_Scene-6_upscale01.png",
-    "/images/postprodukcja_0007_Scene-8_upscale01.png",
-    "/images/postprodukcja_0008_Scene-9_upscale01.png",
-    "/images/postprodukcja_0009_Scene-10_upscale01.png",
-    "/images/postprodukcja_0010_Scene-11_upscale01.png",
-
-    "/images/postprodukcja_0003_Scene-27_upscale01.webp",
-    "/images/postprodukcja_0004_Scene-26_upscale01.webp",
-    "/images/postprodukcja_0005_Scene-25_upscale01.webp",
-    "/images/postprodukcja_0006_Scene-24_upscale01.webp",
-    "/images/postprodukcja_0007_Scene-23_upscale01.webp",
-    "/images/postprodukcja_0008_Scene-22_upscale01.webp",
-    "/images/postprodukcja_0009_Scene-21_upscale01.webp",
-    "/images/postprodukcja_0011_Scene-19_upscale01.webp",
-    "/images/postprodukcja_0012_Scene-18_upscale01.webp",
-    "/images/postprodukcja_0013_Scene-17_upscale01.webp",
-    "/images/postprodukcja_0014_Scene-16_upscale01.webp",
-    "/images/postprodukcja_0015_Scene-15_upscale01.webp",
-    "/images/postprodukcja_0016_Scene-14_upscale01.webp",
-    "/images/postprodukcja_0017_Scene-13_upscale01.webp",
-    "/images/postprodukcja_0018_Scene-12_upscale01.webp",
-    "/images/postprodukcja_0019_Scene-11_upscale01.webp",
-    "/images/postprodukcja_0020_Scene-10_upscale01.webp",
-
-    "/images/01.jpg",
-    "/images/02.jpg",
-    "/images/03.jpg",
-    "/images/04.jpg",
-    "/images/05.jpg",
-    "/images/06.jpg",
-    "/images/07.jpg",
-    "/images/08.jpg",
-    "/images/09.jpg",
-    "/images/10.jpg",
-    "/images/11.jpg",
-  ];
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setHeroIndex((current) => (current + 1) % heroImages.length);
-    }, 5000);
-
-    return () => clearInterval(interval);
-  }, [heroImages.length]);
-
   const trackEvent = (name, params = {}) => {
     if (
       typeof window !== "undefined" &&
@@ -259,14 +205,7 @@ export default function Page() {
           {/* SLIDER */}
           <div className="relative">
             <div className="overflow-hidden rounded-[2rem] bg-black/5 shadow-2xl">
-              <img
-                key={heroImages[heroIndex]}
-                src={heroImages[heroIndex]}
-                alt={`NovaDuo – wizualizacja inwestycji ${
-                  heroIndex + 1
-                }`}
-                className="h-[430px] w-full object-cover md:h-[560px]"
-              />
+              <HomeDesktopCarousel />
             </div>
 
             <div className="absolute -bottom-6 left-6 right-6 rounded-[1.5rem] bg-[#1f3d2b]/95 p-5 text-white shadow-xl backdrop-blur md:left-10 md:right-auto md:max-w-sm">
@@ -399,7 +338,7 @@ export default function Page() {
           </div>
 
           <div className="overflow-hidden rounded-[2rem] bg-white/5 p-3 shadow-2xl">
-            <img
+            <HomeImage
               src="/images/postprodukcja_0005_Scene-25_upscale01.webp"
               alt="NovaDuo – pełnowartościowe piętro bez skosów"
               className="h-[440px] w-full rounded-[1.5rem] object-cover md:h-[580px]"
@@ -594,7 +533,7 @@ export default function Page() {
           </div>
 
           <div className="overflow-hidden rounded-[2rem] shadow-xl">
-            <img
+            <HomeImage
               src="/images/postprodukcja_0006_Scene-24_upscale01.webp"
               alt="NovaDuo w Pogroszewie"
               className="h-[380px] w-full object-cover md:h-[460px]"
