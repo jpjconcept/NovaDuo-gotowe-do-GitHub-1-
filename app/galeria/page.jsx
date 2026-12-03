@@ -1,5 +1,6 @@
 
 import SiteHeader from "../../components/SiteHeader";
+import GalleryGrid from "./GalleryGrid";
 import { Camera, Home, Phone } from "lucide-react";
 
 export const metadata = {
@@ -86,30 +87,6 @@ const interiorImages = [
 // Tutaj będziemy później dodawać rzeczywiste fotografie.
 
 const constructionImages = [];
-
-function GalleryGrid({ images, altPrefix }) {
-  return (
-    <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
-      {images.map((src, index) => (
-        <a
-          key={src}
-          href={src}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group overflow-hidden rounded-2xl bg-white shadow-sm transition hover:shadow-lg"
-          aria-label={`Otwórz zdjęcie ${index + 1}`}
-        >
-          <img
-            src={src}
-            alt={`${altPrefix} ${index + 1}`}
-            loading="lazy"
-            className="h-44 w-full object-cover transition duration-500 group-hover:scale-[1.03] sm:h-64 lg:h-72"
-          />
-        </a>
-      ))}
-    </div>
-  );
-}
 
 export default function GaleriaPage() {
   return (

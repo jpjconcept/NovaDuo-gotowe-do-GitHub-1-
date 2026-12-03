@@ -168,6 +168,7 @@ export default function MobileHome({ minPrice, trackEvent }) {
       : null;
 
   const currentImage = MOBILE_IMAGES[slide.current];
+  const isTransitioning = slide.previous !== slide.current;
 
   return (
     <section className="bg-[#f6f3ec] md:hidden">
@@ -180,7 +181,7 @@ export default function MobileHome({ minPrice, trackEvent }) {
         onTouchEnd={handleTouchEnd}
         style={{ touchAction: "pan-y" }}
       >
-        {slide.previous !== slide.current && (
+        {isTransitioning && (
           <HomeImage
             src={MOBILE_IMAGES[slide.previous]}
             variant="mobile"
@@ -197,10 +198,12 @@ export default function MobileHome({ minPrice, trackEvent }) {
           priority={slide.current === 0}
           alt={`NovaDuo – wizualizacja inwestycji ${slide.current + 1}`}
           onLoad={() => setLoadedImage(currentImage)}
-          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 motion-reduce:transition-none ${
-            slide.current === slide.previous || loadedImage === currentImage
-              ? "opacity-100"
-              : "opacity-0"
+          className={`absolute inset-0 h-full w-full object-cover ${
+            isTransitioning
+              ? `transition-opacity duration-700 motion-reduce:transition-none ${
+                  loadedImage === currentImage ? "opacity-100" : "opacity-0"
+                }`
+              : ""
           }`}
         />
 

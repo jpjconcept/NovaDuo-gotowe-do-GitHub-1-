@@ -72,7 +72,11 @@ export default function SiteHeader() {
             className="shrink-0"
           >
             <img
-              src="/images/logo-novaduo.png"
+              src="/images/logo-novaduo-96.webp"
+              srcSet="/images/logo-novaduo-40.webp 40w, /images/logo-novaduo-80.webp 80w, /images/logo-novaduo-96.webp 96w, /images/logo-novaduo-120.webp 120w, /images/logo-novaduo-192.webp 192w, /images/logo-novaduo-288.webp 288w"
+              sizes="(min-width: 768px) 96px, 40px"
+              width={96}
+              height={96}
               alt="NovaDuo"
               className="h-10 w-auto md:h-24"
             />

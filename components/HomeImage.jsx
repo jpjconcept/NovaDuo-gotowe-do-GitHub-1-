@@ -4,9 +4,12 @@ import { useEffect, useState } from "react";
 
 export const MOBILE_IMAGE_MEDIA = "(width < 768px)";
 export const DESKTOP_IMAGE_MEDIA = "(min-width: 768px)";
+const COMPACT_MOBILE_MEDIA = "(max-width: 480px)";
+const compactWidths = [480, 768];
+const mobileContentWidths = [480, 880];
 
 const imageOptions = {
-  mobile: { media: MOBILE_IMAGE_MEDIA, widths: [480, 768, 1248], sizes: "107vw" },
+  mobile: { media: MOBILE_IMAGE_MEDIA, widths: [480, 768, 1248], sizes: "100vw" },
   desktop: {
     media: DESKTOP_IMAGE_MEDIA,
     widths: [880, 1248],
@@ -27,18 +30,28 @@ function getSrcSet(src, widths) {
   return widths.map((width) => `${imageSource(src, width)} ${width}w`).join(", ");
 }
 
-export function HomeImage({ src, variant = "content", priority, onLoad, ...props }) {
+export function HomeImage({ src, variant = "content", priority, onLoad, sizes: imageSizes, ...props }) {
   const { media, widths, sizes } = imageOptions[variant];
   const srcSet = getSrcSet(src, widths);
 
   if (!media) {
     return (
-      <img {...props} src={imageSource(src, 880)} srcSet={srcSet} sizes={sizes} loading="lazy" decoding="async" />
+      <picture className="contents">
+        <source
+          media={MOBILE_IMAGE_MEDIA}
+          srcSet={getSrcSet(src, mobileContentWidths)}
+          sizes={imageSizes ?? sizes}
+        />
+        <img {...props} src={imageSource(src, 880)} srcSet={srcSet} sizes={imageSizes ?? sizes} loading="lazy" decoding="async" />
+      </picture>
     );
   }
 
   return (
     <picture className="contents">
+      {variant === "mobile" && (
+        <source media={COMPACT_MOBILE_MEDIA} srcSet={getSrcSet(src, compactWidths)} sizes={sizes} />
+      )}
       <source media={media} srcSet={srcSet} sizes={sizes} />
       <img
         {...props}
@@ -73,14 +86,27 @@ export function useActiveCarousel(media) {
 
 export function preloadHomeImage(src, variant) {
   const { media, widths, sizes } = imageOptions[variant];
-  const timer = setTimeout(() => {
-    if (document.hidden || !window.matchMedia(media).matches) return;
+  let paintFrame;
+  let timer;
+  const frame = window.requestAnimationFrame(() => {
+    paintFrame = window.requestAnimationFrame(() => {
+      timer = setTimeout(() => {
+        if (document.hidden || !window.matchMedia(media).matches) return;
 
-    const image = new window.Image();
-    image.fetchPriority = "low";
-    image.sizes = sizes;
-    image.srcset = getSrcSet(src, widths);
-  }, 650);
+        const selectedWidths = variant === "mobile" && window.matchMedia(COMPACT_MOBILE_MEDIA).matches
+          ? compactWidths
+          : widths;
+        const image = new window.Image();
+        image.fetchPriority = "low";
+        image.sizes = sizes;
+        image.srcset = getSrcSet(src, selectedWidths);
+      }, 650);
+    });
+  });
 
-  return () => clearTimeout(timer);
+  return () => {
+    window.cancelAnimationFrame(frame);
+    if (paintFrame !== undefined) window.cancelAnimationFrame(paintFrame);
+    clearTimeout(timer);
+  };
 }
