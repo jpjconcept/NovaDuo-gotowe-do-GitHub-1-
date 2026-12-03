@@ -703,7 +703,7 @@ export default function DomyZOgrodemPodWarszawaPage() {
         <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
           <div className="overflow-hidden rounded-[2rem] bg-white shadow-2xl">
             <img
-              src="/images/usytuowanie-lokali-novaduo.webp"
+              src="/images/novaduo-usytuowanie-2026.webp"
               alt="Usytuowanie lokali i ogrodów NovaDuo"
               className="w-full object-contain"
             />
