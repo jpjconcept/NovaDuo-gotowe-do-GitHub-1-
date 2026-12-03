@@ -270,7 +270,7 @@ export default function FinansowaniePage() {
                 </div>
               )}
 
-              <p className="mt-6 text-xs leading-5 text-black/40">
+              <p className="mt-6 text-xs leading-5 text-black/55">
                 JPJ Concept nie jest bankiem ani pośrednikiem
                 kredytowym. Ostateczne warunki i decyzję
                 dotyczącą finansowania określa wybrana instytucja

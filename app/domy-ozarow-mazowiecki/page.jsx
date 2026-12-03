@@ -407,7 +407,7 @@ export default function DomyOzarowMazowieckiPage() {
       >
         <div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-2">
           <div>
-            <div className="mb-4 text-sm uppercase tracking-[0.28em] text-white/50">
+            <div className="mb-4 text-sm uppercase tracking-[0.28em] text-white/65">
               Gmina Ożarów Mazowiecki
             </div>
 
@@ -751,7 +751,7 @@ export default function DomyOzarowMazowieckiPage() {
       >
         <div className="mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-2">
           <div>
-            <div className="mb-3 text-sm uppercase tracking-[0.28em] text-white/50">
+            <div className="mb-3 text-sm uppercase tracking-[0.28em] text-white/65">
               Kontakt
             </div>
 
@@ -802,22 +802,25 @@ export default function DomyOzarowMazowieckiPage() {
             <div className="space-y-4">
               <input
                 name="name"
+                aria-label="Imię i nazwisko"
                 required
-                className="w-full rounded-2xl border border-black/10 px-5 py-4 outline-none focus:border-[#1f3d2b]"
+                className="w-full rounded-2xl border border-black/10 px-5 py-4 placeholder:text-black/55 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f3d2b]"
                 placeholder="Imię i nazwisko"
               />
 
               <input
                 name="contact"
+                aria-label="Telefon lub e-mail"
                 required
-                className="w-full rounded-2xl border border-black/10 px-5 py-4 outline-none focus:border-[#1f3d2b]"
+                className="w-full rounded-2xl border border-black/10 px-5 py-4 placeholder:text-black/55 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f3d2b]"
                 placeholder="Telefon lub e-mail"
               />
 
               <textarea
                 name="message"
+                aria-label="Wiadomość"
                 required
-                className="min-h-32 w-full rounded-2xl border border-black/10 px-5 py-4 outline-none focus:border-[#1f3d2b]"
+                className="min-h-32 w-full rounded-2xl border border-black/10 px-5 py-4 placeholder:text-black/55 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f3d2b]"
                 placeholder="Wiadomość"
               />
 

@@ -498,7 +498,7 @@ export default function LokalizacjaPage() {
         <div className="mx-auto max-w-7xl overflow-hidden rounded-[2.5rem] bg-[#1f3d2b] px-7 py-12 text-white md:px-12 md:py-16">
           <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
             <div>
-              <div className="text-sm uppercase tracking-[0.25em] text-white/45">
+              <div className="text-sm uppercase tracking-[0.25em] text-white/65">
                 NovaDuo
               </div>
 

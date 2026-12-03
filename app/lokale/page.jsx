@@ -779,7 +779,7 @@ export default function LokalePage() {
               })}
             </div>
 
-            <p className="mt-5 text-center text-sm leading-6 text-black/45">
+            <p className="mt-5 text-center text-sm leading-6 text-black/55">
               Kliknij dostępny lub zarezerwowany lokal,
               aby zobaczyć jego kartę i układ pomieszczeń.
             </p>
@@ -841,7 +841,7 @@ export default function LokalePage() {
               <div className="rounded-[2rem] bg-white p-8 shadow-xl">
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div>
-                    <div className="text-sm uppercase tracking-[0.22em] text-black/40">
+                    <div className="text-sm uppercase tracking-[0.22em] text-black/55">
                       NovaDuo
                     </div>
 
@@ -865,7 +865,7 @@ export default function LokalePage() {
 
                 <div className="mt-8 space-y-5">
                   <div>
-                    <div className="text-sm text-black/45">
+                    <div className="text-sm text-black/55">
                       Powierzchnia netto
                     </div>
 
@@ -878,7 +878,7 @@ export default function LokalePage() {
                     <div className="rounded-[1.25rem] bg-[#f6f3ec] p-5">
                       <Trees className="h-5 w-5 text-[#1f3d2b]" />
 
-                      <div className="mt-3 text-xs uppercase tracking-[0.15em] text-black/40">
+                      <div className="mt-3 text-xs uppercase tracking-[0.15em] text-black/55">
                         Powierzchnia działki
                       </div>
 
@@ -890,7 +890,7 @@ export default function LokalePage() {
                     <div className="rounded-[1.25rem] bg-[#f6f3ec] p-5">
                       <MapPin className="h-5 w-5 text-[#1f3d2b]" />
 
-                      <div className="mt-3 text-xs uppercase tracking-[0.15em] text-black/40">
+                      <div className="mt-3 text-xs uppercase tracking-[0.15em] text-black/55">
                         Działka ewidencyjna
                       </div>
 
@@ -901,7 +901,7 @@ export default function LokalePage() {
                   </div>
 
                   <div className="border-t border-black/10 pt-5">
-                    <div className="text-sm text-black/45">
+                    <div className="text-sm text-black/55">
                       Cena lokalu
                     </div>
 
@@ -1022,7 +1022,7 @@ export default function LokalePage() {
         <div className="mx-auto max-w-7xl overflow-hidden rounded-[2.5rem] bg-[#1f3d2b] px-7 py-12 text-white md:px-12 md:py-16">
           <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
             <div>
-              <div className="text-sm uppercase tracking-[0.25em] text-white/45">
+              <div className="text-sm uppercase tracking-[0.25em] text-white/65">
                 NovaDuo
               </div>
 

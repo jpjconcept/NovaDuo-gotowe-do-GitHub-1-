@@ -240,7 +240,7 @@ export default function GaleriaPage() {
         <div className="mx-auto max-w-7xl px-6">
           <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-center">
             <div>
-              <div className="text-sm uppercase tracking-[0.24em] text-white/45">
+              <div className="text-sm uppercase tracking-[0.24em] text-white/65">
                 NovaDuo
               </div>
 

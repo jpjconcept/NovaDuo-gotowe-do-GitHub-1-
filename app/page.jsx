@@ -209,7 +209,7 @@ export default function Page() {
             </div>
 
             <div className="absolute -bottom-6 left-6 right-6 rounded-[1.5rem] bg-[#1f3d2b]/95 p-5 text-white shadow-xl backdrop-blur md:left-10 md:right-auto md:max-w-sm">
-              <div className="text-xs uppercase tracking-[0.2em] text-white/50">
+              <div className="text-xs uppercase tracking-[0.2em] text-white/65">
                 Jedna z głównych przewag NovaDuo
               </div>
 
@@ -583,7 +583,7 @@ export default function Page() {
         <div className="mx-auto max-w-7xl overflow-hidden rounded-[2.5rem] bg-[#1f3d2b] px-7 py-12 text-white md:px-12 md:py-16">
           <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
             <div>
-              <div className="text-sm uppercase tracking-[0.25em] text-white/45">
+              <div className="text-sm uppercase tracking-[0.25em] text-white/65">
                 NovaDuo
               </div>
 
@@ -662,7 +662,7 @@ export default function Page() {
               </button>
             ) : (
               <div className="mt-6 max-w-md rounded-[1.5rem] border border-[#1f3d2b]/10 bg-white p-6 shadow-sm">
-                <div className="text-xs uppercase tracking-[0.18em] text-black/45">
+                <div className="text-xs uppercase tracking-[0.18em] text-black/55">
                   Telefon
                 </div>
 
@@ -680,7 +680,7 @@ export default function Page() {
                   600 397 399
                 </a>
 
-                <div className="mt-5 text-xs uppercase tracking-[0.18em] text-black/45">
+                <div className="mt-5 text-xs uppercase tracking-[0.18em] text-black/55">
                   E-mail
                 </div>
 
@@ -706,7 +706,7 @@ export default function Page() {
               05-850 Ożarów Mazowiecki
             </div>
 
-            <div className="mt-4 text-xs leading-5 text-black/45">
+            <div className="mt-4 text-xs leading-5 text-black/55">
               NIP: 1182300374
               <br />
               KRS: 0001156346
@@ -721,7 +721,7 @@ export default function Page() {
                 </div>
 
                 <div>
-                  <div className="text-xs uppercase tracking-[0.18em] text-black/45">
+                  <div className="text-xs uppercase tracking-[0.18em] text-black/55">
                     NovaDuo w Google
                   </div>
 
@@ -831,7 +831,7 @@ export default function Page() {
               </a>
             </div>
 
-            <div className="mt-8 text-sm text-black/45">
+            <div className="mt-8 text-sm text-black/55">
               © 2026 NovaDuo | JPJ Concept Sp. z o.o.
             </div>
           </div>

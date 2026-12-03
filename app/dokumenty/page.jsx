@@ -276,7 +276,7 @@ export default function DokumentyPage() {
                   {unit.id}
                 </div>
 
-                <div className="mt-2 text-sm text-black/45">
+                <div className="mt-2 text-sm text-black/55">
                   {unit.task}
                 </div>
 

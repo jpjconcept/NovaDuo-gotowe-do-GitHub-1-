@@ -223,7 +223,7 @@ export default function MobileHome({ minPrice, trackEvent }) {
               onClick={() => selectSlide(index)}
               aria-label={`Pokaż zdjęcie ${index + 1}`}
               aria-pressed={slide.current === index}
-              className="flex h-9 w-7 items-center justify-center"
+              className="flex h-9 w-7 items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white"
             >
               <span
                 className={`h-2 rounded-full transition-all ${
@@ -244,7 +244,7 @@ export default function MobileHome({ minPrice, trackEvent }) {
               ? "Wznów pokaz zdjęć"
               : "Zatrzymaj pokaz zdjęć"
           }
-          className="absolute bottom-2 right-3 flex h-9 w-9 items-center justify-center rounded-full bg-black/40 text-white"
+          className="absolute bottom-2 right-3 flex h-9 w-9 items-center justify-center rounded-full bg-black/60 text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
           {paused ? (
             <Play className="h-4 w-4" />

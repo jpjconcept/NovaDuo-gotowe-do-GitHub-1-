@@ -319,7 +319,7 @@ export default function PriceHistoryPage() {
 
                 <th className="px-5 py-5">
                   Cena za 1 m²
-                  <span className="mt-1 block normal-case tracking-normal text-black/40">
+                  <span className="mt-1 block normal-case tracking-normal text-black/55">
                     pow. użytkowej
                   </span>
                 </th>
@@ -395,7 +395,7 @@ export default function PriceHistoryPage() {
           </table>
         </div>
 
-        <p className="mt-5 text-sm leading-6 text-black/45">
+        <p className="mt-5 text-sm leading-6 text-black/55">
           Do ceny każdego lokalu doliczane są dwa udziały
           w działkach drogowych po 1,00 PLN brutto,
           czyli łącznie 2,00 PLN.

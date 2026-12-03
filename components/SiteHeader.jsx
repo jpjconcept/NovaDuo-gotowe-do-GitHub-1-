@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useId, useRef, useState } from "react";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 
@@ -18,6 +18,8 @@ const menuItems = [
 export default function SiteHeader() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const mobileMenuId = useId();
+  const menuButtonRef = useRef(null);
 
   const contactHref =
     pathname === "/"
@@ -51,7 +53,15 @@ export default function SiteHeader() {
   const isActive = (href) => pathname === href;
 
   return (
-    <header className="sticky top-0 z-50 border-b border-black/10 bg-[#f6f3ec]/95 backdrop-blur-xl">
+    <header
+      className="site-header sticky top-0 z-50 border-b border-black/10 bg-[#f6f3ec]/95 backdrop-blur-xl"
+      onKeyDown={(event) => {
+        if (event.key !== "Escape" || !mobileOpen || !menuButtonRef.current?.offsetWidth) return;
+        event.preventDefault();
+        setMobileOpen(false);
+        menuButtonRef.current.focus();
+      }}
+    >
 
       <div className="mx-auto max-w-7xl px-4 md:px-6">
 
@@ -98,6 +108,7 @@ export default function SiteHeader() {
           {/* PRZYCISK MENU – TELEFON */}
 
           <button
+            ref={menuButtonRef}
             type="button"
             aria-label={
               mobileOpen
@@ -105,6 +116,7 @@ export default function SiteHeader() {
                 : "Otwórz menu"
             }
             aria-expanded={mobileOpen}
+            aria-controls={mobileOpen ? mobileMenuId : undefined}
             onClick={() => {
               const nextState = !mobileOpen;
               setMobileOpen(nextState);
@@ -118,9 +130,9 @@ export default function SiteHeader() {
             className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-black/10 bg-white/70 text-[#1f3d2b] md:hidden"
           >
             {mobileOpen ? (
-              <X className="h-5 w-5" />
+              <X aria-hidden="true" className="h-5 w-5" />
             ) : (
-              <Menu className="h-5 w-5" />
+              <Menu aria-hidden="true" className="h-5 w-5" />
             )}
           </button>
 
@@ -134,6 +146,7 @@ export default function SiteHeader() {
             <a
               key={item.href}
               href={item.href}
+              aria-current={isActive(item.href) ? "page" : undefined}
               onClick={() =>
                 handleNavigation(
                   item.label,
@@ -158,7 +171,7 @@ export default function SiteHeader() {
       {/* ROZWIJANE MENU MOBILNE */}
 
       {mobileOpen && (
-        <div className="max-h-[calc(100dvh-57px)] overflow-y-auto overscroll-contain border-t border-black/10 bg-[#f6f3ec] md:hidden">
+        <div id={mobileMenuId} className="max-h-[calc(100dvh-57px)] overflow-y-auto overscroll-contain border-t border-black/10 bg-[#f6f3ec] md:hidden">
 
           <nav className="mx-auto flex max-w-7xl flex-col px-5 py-3">
 
@@ -166,6 +179,7 @@ export default function SiteHeader() {
               <a
                 key={item.href}
                 href={item.href}
+                aria-current={isActive(item.href) ? "page" : undefined}
                 onClick={() => {
                   handleNavigation(
                     item.label,

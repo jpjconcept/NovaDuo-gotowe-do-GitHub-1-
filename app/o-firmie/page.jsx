@@ -381,7 +381,7 @@ export default function OFirmiePage() {
           </div>
 
           <div>
-            <div className="mb-4 text-sm uppercase tracking-[0.28em] text-white/50">
+            <div className="mb-4 text-sm uppercase tracking-[0.28em] text-white/65">
               Inwestycja mieszkaniowa
             </div>
             <h2 className="text-4xl font-semibold tracking-tight md:text-5xl">
@@ -576,7 +576,7 @@ export default function OFirmiePage() {
       <section id="kontakt" className="scroll-mt-36 bg-[#1f3d2b] py-20 text-white">
         <div className="mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-[1fr_0.9fr]">
           <div>
-            <div className="mb-3 text-sm uppercase tracking-[0.28em] text-white/50">
+            <div className="mb-3 text-sm uppercase tracking-[0.28em] text-white/65">
               Kontakt
             </div>
             <h2 className="text-4xl font-semibold tracking-tight md:text-5xl">
