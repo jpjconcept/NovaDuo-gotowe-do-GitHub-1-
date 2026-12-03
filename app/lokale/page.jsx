@@ -20,17 +20,7 @@ import {
 } from "lucide-react";
 
 import { supabase } from "@/lib/supabase";
-
-const DISPLAY_ORDER = [
-  "58/1",
-  "58/3",
-  "58/5",
-  "58/7",
-  "58/2",
-  "58/4",
-  "58/6",
-  "58/8",
-];
+import { getStatusLabel, getStatusType, NOVADUO_UNIT_IDS } from "@/lib/novaduo-units";
 
 // Pozycje lokali na nowej wizualizacji NovaDuo.
 // Procenty zapewniają dopasowanie przy zmianie rozmiaru ekranu.
@@ -138,41 +128,6 @@ function formatPricePerSquareMeter(price, area) {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   })} zł/m²`;
-}
-
-function getStatusType(status) {
-  switch (String(status ?? "").trim().toLowerCase()) {
-    case "sprzedany":
-    case "sprzedane":
-    case "sold":
-      return "sold";
-    case "rezerwacja":
-    case "zarezerwowany":
-    case "zarezerwowane":
-    case "reserved":
-      return "reserved";
-    case "dostępny":
-    case "dostepny":
-    case "dostępne":
-    case "wolny":
-    case "wolne":
-    case "available":
-      return "available";
-    default:
-      return "unknown";
-  }
-}
-
-function getStatusLabel(type) {
-  if (type === "sold") {
-    return "Sprzedany";
-  }
-
-  if (type === "reserved") {
-    return "Rezerwacja";
-  }
-
-  return type === "available" ? "Dostępny" : "Status niepotwierdzony";
 }
 
 function canOpenCard(home) {
@@ -577,7 +532,7 @@ export default function LokalePage() {
           .select(
             "id, usable_area, net_area, garden_area, plot_no, total_price, status"
           )
-          .in("id", DISPLAY_ORDER);
+          .in("id", NOVADUO_UNIT_IDS);
 
         if (!active) return;
         if (error || !Array.isArray(data)) {
@@ -587,7 +542,7 @@ export default function LokalePage() {
 
         const unitsById = new Map(data.map((unit) => [unit.id, unit]));
         setHomes(
-          DISPLAY_ORDER.filter((id) => unitsById.has(id)).map((id) =>
+          NOVADUO_UNIT_IDS.filter((id) => unitsById.has(id)).map((id) =>
             buildHome(unitsById.get(id))
           )
         );

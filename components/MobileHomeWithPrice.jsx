@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
+import { getMinimumAvailablePrice, NOVADUO_UNIT_IDS } from "@/lib/novaduo-units";
 import MobileHome from "./MobileHome";
 
 export default function MobileHomeWithPrice() {
@@ -25,7 +26,8 @@ export default function MobileHomeWithPrice() {
       try {
         const { data, error } = await supabase
           .from("units")
-          .select("id, total_price, status");
+          .select("id, total_price, status")
+          .in("id", NOVADUO_UNIT_IDS);
 
         if (
           !active ||
@@ -39,32 +41,7 @@ export default function MobileHomeWithPrice() {
           return;
         }
 
-        const availablePrices = data
-          .filter((unit) => {
-            const status = String(unit.status || "")
-              .trim()
-              .toLowerCase();
-
-            return [
-              "dostępny",
-              "dostepny",
-              "dostępne",
-              "wolny",
-              "wolne",
-              "available",
-            ].includes(status);
-          })
-          .map((unit) => Number(unit.total_price))
-          .filter(
-            (price) =>
-              Number.isFinite(price) && price > 0
-          );
-
-        setMinPrice(
-          availablePrices.length > 0
-            ? Math.min(...availablePrices)
-            : null
-        );
+        setMinPrice(getMinimumAvailablePrice(data));
       } catch (error) {
         if (
           active &&
