@@ -4,9 +4,10 @@ import { useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 
 const buttonClass =
-  "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
+  "absolute z-10 inline-flex h-11 w-11 items-center justify-center rounded-full bg-black/55 text-white hover:bg-black/75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 
 const initialView = { scale: 1, x: 0, y: 0 };
+const maxScale = 8;
 
 function getPinch(first, second, viewport) {
   return {
@@ -110,7 +111,7 @@ export default function GalleryGrid({ images, altPrefix }) {
       const current = getPinch(first, second, viewport);
       if (pinch.distance === 0) return;
 
-      const scale = Math.max(1, Math.min(5, startView.scale * current.distance / pinch.distance));
+      const scale = Math.max(1, Math.min(maxScale, startView.scale * current.distance / pinch.distance));
       const ratio = scale / startView.scale;
       updateView(
         scale,
@@ -170,44 +171,44 @@ export default function GalleryGrid({ images, altPrefix }) {
         onKeyDown={handleKeyDown}
         className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-hidden bg-black/90 p-0 text-white backdrop:bg-black"
       >
-        <div className="grid h-full grid-rows-[auto_minmax(0,1fr)_auto] gap-2 p-2 sm:gap-4 sm:p-5">
-          <div className="flex justify-end">
-            <button type="button" className={buttonClass} onClick={() => dialogRef.current.close()} aria-label="Zamknij podgląd">
-              <X aria-hidden="true" />
-            </button>
+        <div className="relative h-full w-full">
+          <button type="button" className={`${buttonClass} right-2 top-2`} onClick={() => dialogRef.current.close()} aria-label="Zamknij podgląd">
+            <X aria-hidden="true" />
+          </button>
+
+          <div
+            className="absolute inset-0 touch-none overflow-hidden"
+            onTouchStart={(event) => startGesture(event, true)}
+            onTouchMove={handleTouchMove}
+            onTouchEnd={handleTouchEnd}
+            onTouchCancel={() => { gestureRef.current = null; }}
+          >
+            {selectedIndex !== null && (
+              <img
+                ref={imageRef}
+                src={images[selectedIndex]}
+                alt={`${altPrefix} ${selectedIndex + 1}`}
+                className="h-full w-full object-contain"
+                style={{ transform: `translate(${view.x}px, ${view.y}px) scale(${view.scale})` }}
+                draggable={false}
+              />
+            )}
           </div>
-          <div className="flex min-h-0 items-center gap-1 sm:gap-4">
-            {hasNavigation && (
-              <button type="button" className={buttonClass} onClick={() => move(-1)} aria-label="Poprzednie zdjęcie">
+
+          {hasNavigation && (
+            <>
+              <button type="button" className={`${buttonClass} left-2 top-1/2 -translate-y-1/2`} onClick={() => move(-1)} aria-label="Poprzednie zdjęcie">
                 <ChevronLeft aria-hidden="true" />
               </button>
-            )}
-            <div
-              className="h-full min-w-0 flex-1 touch-none overflow-hidden"
-              onTouchStart={(event) => startGesture(event, true)}
-              onTouchMove={handleTouchMove}
-              onTouchEnd={handleTouchEnd}
-              onTouchCancel={() => { gestureRef.current = null; }}
-            >
-              {selectedIndex !== null && (
-                <img
-                  ref={imageRef}
-                  src={images[selectedIndex]}
-                  alt={`${altPrefix} ${selectedIndex + 1}`}
-                  className="h-full w-full object-contain"
-                  style={{ transform: `translate(${view.x}px, ${view.y}px) scale(${view.scale})` }}
-                  draggable={false}
-                />
-              )}
-            </div>
-            {hasNavigation && (
-              <button type="button" className={buttonClass} onClick={() => move(1)} aria-label="Następne zdjęcie">
+              <button type="button" className={`${buttonClass} right-2 top-1/2 -translate-y-1/2`} onClick={() => move(1)} aria-label="Następne zdjęcie">
                 <ChevronRight aria-hidden="true" />
               </button>
-            )}
-          </div>
-          <p className="text-center text-sm text-white/80" aria-live="polite">
-            {selectedIndex !== null && `Zdjęcie ${selectedIndex + 1} z ${images.length}`}
+            </>
+          )}
+          <p className="pointer-events-none absolute inset-x-0 bottom-2 z-10 text-center text-sm text-white" aria-live="polite">
+            <span className="rounded-full bg-black/55 px-3 py-1">
+              {selectedIndex !== null && `Zdjęcie ${selectedIndex + 1} z ${images.length}`}
+            </span>
           </p>
         </div>
       </dialog>
