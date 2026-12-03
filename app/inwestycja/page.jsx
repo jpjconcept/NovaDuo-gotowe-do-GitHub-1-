@@ -17,10 +17,19 @@ import {
 } from "lucide-react";
 
 export const metadata = {
-  title:
-    "Inwestycja NovaDuo – kameralne domy pod Warszawą | Pogroszew",
+  title: "Inwestycja w Pogroszewie",
   description:
-    "NovaDuo to kameralna inwestycja 8 lokali w Pogroszewie. Około 154 m² netto, pełne piętro bez skosów, garaż, działki 255–424 m² oraz nowoczesny standard.",
+    "Poznaj NovaDuo w Pogroszewie. Osiem lokali z garażami i ogrodami, pełne piętro bez skosów oraz standard wyposażenia.",
+  alternates: { canonical: "https://www.jpjconcept.pl/inwestycja" },
+  openGraph: {
+    title: "Inwestycja w Pogroszewie | NovaDuo",
+    description: "Poznaj NovaDuo w Pogroszewie. Osiem lokali z garażami i ogrodami, pełne piętro bez skosów oraz standard wyposażenia.",
+    url: "https://www.jpjconcept.pl/inwestycja",
+    siteName: "NovaDuo",
+    locale: "pl_PL",
+    type: "website",
+    images: ["/images/postprodukcja_0000_Scene-1_upscale01.png"],
+  },
 };
 
 export default function InwestycjaPage() {

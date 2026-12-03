@@ -14,9 +14,9 @@ import {
 } from "lucide-react";
 
 export const metadata = {
-  title: "Domy z ogrodem pod Warszawą na sprzedaż | NovaDuo",
+  title: "Domy z ogrodem pod Warszawą",
   description:
-    "Nowe domy z ogrodem pod Warszawą w inwestycji NovaDuo w Pogroszewie. Prywatne ogrody od 255 do 424 m², garaż, pompa ciepła i rekuperacja.",
+    "Zobacz lokale NovaDuo w Pogroszewie z prywatnymi ogrodami o powierzchni od 255 do 424 m². Sprawdź ich położenie na planie osiedla.",
   keywords: [
     "domy z ogrodem pod Warszawą",
     "dom z ogrodem pod Warszawą",
@@ -36,9 +36,9 @@ export const metadata = {
     follow: true,
   },
   openGraph: {
-    title: "Domy z ogrodem pod Warszawą | NovaDuo Pogroszew",
+    title: "Domy z ogrodem pod Warszawą | NovaDuo",
     description:
-      "Kameralna inwestycja NovaDuo w Pogroszewie. Przestronne lokale z prywatnymi ogrodami od 255 do 424 m², garażem, pompą ciepła i rekuperacją.",
+      "Zobacz lokale NovaDuo w Pogroszewie z prywatnymi ogrodami o powierzchni od 255 do 424 m². Sprawdź ich położenie na planie osiedla.",
     url: "https://www.jpjconcept.pl/domy-z-ogrodem-pod-warszawa",
     siteName: "NovaDuo | JPJ Concept",
     locale: "pl_PL",

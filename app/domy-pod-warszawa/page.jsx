@@ -14,9 +14,9 @@ import {
 } from "lucide-react";
 
 export const metadata = {
-  title: "Nowe domy pod Warszawą na sprzedaż | NovaDuo",
+  title: "Nowe domy pod Warszawą na sprzedaż",
   description:
-    "Nowe domy pod Warszawą w inwestycji NovaDuo w Pogroszewie. Przestronne lokale z garażem, prywatnym ogrodem, pompą ciepła i rekuperacją.",
+    "Zobacz inwestycję NovaDuo w Pogroszewie pod Warszawą. Poznaj układy pomieszczeń, pełne piętro bez skosów i standard lokali.",
   keywords: [
     "domy pod Warszawą",
     "domy pod Warszawą na sprzedaż",
@@ -39,7 +39,7 @@ export const metadata = {
   openGraph: {
     title: "Nowe domy pod Warszawą na sprzedaż | NovaDuo",
     description:
-      "Kameralna inwestycja NovaDuo w Pogroszewie: przestronne lokale z garażem, prywatnym ogrodem, pompą ciepła i rekuperacją.",
+      "Zobacz inwestycję NovaDuo w Pogroszewie pod Warszawą. Poznaj układy pomieszczeń, pełne piętro bez skosów i standard lokali.",
     url: "https://www.jpjconcept.pl/domy-pod-warszawa",
     siteName: "NovaDuo | JPJ Concept",
     locale: "pl_PL",

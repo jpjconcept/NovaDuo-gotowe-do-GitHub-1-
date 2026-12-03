@@ -17,10 +17,19 @@ import {
 } from "lucide-react";
 
 export const metadata = {
-  title:
-    "Standard NovaDuo – pompa ciepła i rekuperacja w cenie | Pogroszew",
+  title: "Standard wykończenia lokali",
   description:
-    "Poznaj standard NovaDuo w Pogroszewie: pompa ciepła i rekuperator w cenie, ogrzewanie podłogowe, przygotowanie pod 3 klimatyzatory, garaż, wideofon i instalacje bezpieczeństwa.",
+    "Sprawdź standard NovaDuo w Pogroszewie, w tym pompę ciepła, rekuperację, ogrzewanie podłogowe, garaż i instalacje.",
+  alternates: { canonical: "https://www.jpjconcept.pl/standard" },
+  openGraph: {
+    title: "Standard wykończenia lokali | NovaDuo",
+    description: "Sprawdź standard NovaDuo w Pogroszewie, w tym pompę ciepła, rekuperację, ogrzewanie podłogowe, garaż i instalacje.",
+    url: "https://www.jpjconcept.pl/standard",
+    siteName: "NovaDuo",
+    locale: "pl_PL",
+    type: "website",
+    images: ["/images/postprodukcja_0000_Scene-1_upscale01.png"],
+  },
 };
 
 export default function StandardPage() {

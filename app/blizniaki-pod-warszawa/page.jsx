@@ -15,9 +15,9 @@ import {
 } from "lucide-react";
 
 export const metadata = {
-  title: "Bliźniaki pod Warszawą na sprzedaż | NovaDuo Pogroszew",
+  title: "Bliźniaki pod Warszawą na sprzedaż",
   description:
-    "Nowe bliźniaki pod Warszawą w inwestycji NovaDuo w Pogroszewie. Przestronne lokale z garażem, prywatnym ogrodem, pompą ciepła i rekuperacją.",
+    "Poznaj zabudowę NovaDuo w Pogroszewie pod Warszawą. Zobacz plan osiedla, usytuowanie budynków i układy lokali z garażami.",
   keywords: [
     "bliźniaki pod Warszawą",
     "bliźniaki pod Warszawą na sprzedaż",
@@ -39,7 +39,7 @@ export const metadata = {
   openGraph: {
     title: "Bliźniaki pod Warszawą na sprzedaż | NovaDuo",
     description:
-      "Kameralna inwestycja NovaDuo w Pogroszewie: przestronne lokale w budynkach dwulokalowych z garażem, ogrodem, pompą ciepła i rekuperacją.",
+      "Poznaj zabudowę NovaDuo w Pogroszewie pod Warszawą. Zobacz plan osiedla, usytuowanie budynków i układy lokali z garażami.",
     url: "https://www.jpjconcept.pl/blizniaki-pod-warszawa",
     siteName: "NovaDuo | JPJ Concept",
     locale: "pl_PL",

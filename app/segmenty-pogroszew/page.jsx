@@ -14,9 +14,9 @@ import {
 } from "lucide-react";
 
 export const metadata = {
-  title: "Segmenty Pogroszew na sprzedaż | NovaDuo",
+  title: "Segmenty na sprzedaż w Pogroszewie",
   description:
-    "Nowe segmenty w Pogroszewie na sprzedaż. NovaDuo oferuje lokale z garażem, prywatnym ogrodem, pompą ciepła i rekuperacją. Sprawdź ofertę.",
+    "Poznaj segmenty NovaDuo w Pogroszewie. Zobacz plan osiedla, układy lokali z garażami i prywatnymi ogrodami oraz standard wyposażenia.",
   keywords: [
     "segmenty Pogroszew",
     "segmenty w Pogroszewie",
@@ -31,9 +31,9 @@ export const metadata = {
     canonical: "https://www.jpjconcept.pl/segmenty-pogroszew",
   },
   openGraph: {
-    title: "Segmenty Pogroszew na sprzedaż | NovaDuo",
+    title: "Segmenty na sprzedaż w Pogroszewie | NovaDuo",
     description:
-      "Kameralna inwestycja NovaDuo w Pogroszewie. Segmenty z garażem, ogrodem, pompą ciepła i rekuperacją.",
+      "Poznaj segmenty NovaDuo w Pogroszewie. Zobacz plan osiedla, układy lokali z garażami i prywatnymi ogrodami oraz standard wyposażenia.",
     url: "https://www.jpjconcept.pl/segmenty-pogroszew",
     siteName: "NovaDuo | JPJ Concept",
     locale: "pl_PL",

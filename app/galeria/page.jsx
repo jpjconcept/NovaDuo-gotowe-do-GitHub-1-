@@ -3,16 +3,16 @@ import SiteHeader from "../../components/SiteHeader";
 import { Camera, Home, Phone } from "lucide-react";
 
 export const metadata = {
-  title: "Galeria NovaDuo | Pogroszew",
+  title: "Galeria inwestycji w Pogroszewie",
   description:
-    "Galeria inwestycji NovaDuo w Pogroszewie: wizualizacje budynków, inspiracje wnętrz oraz zdjęcia z realizacji.",
+    "Zobacz wizualizacje budynków, inspiracje wnętrz i zdjęcia z budowy NovaDuo w Pogroszewie.",
   alternates: {
     canonical: "https://www.jpjconcept.pl/galeria",
   },
   openGraph: {
-    title: "Galeria NovaDuo | Pogroszew",
+    title: "Galeria inwestycji w Pogroszewie | NovaDuo",
     description:
-      "Zobacz wizualizacje budynków, wnętrz oraz zdjęcia z realizacji inwestycji NovaDuo.",
+      "Zobacz wizualizacje budynków, inspiracje wnętrz i zdjęcia z budowy NovaDuo w Pogroszewie.",
     url: "https://www.jpjconcept.pl/galeria",
     siteName: "NovaDuo | JPJ Concept",
     locale: "pl_PL",

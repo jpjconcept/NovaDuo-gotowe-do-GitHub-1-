@@ -15,9 +15,9 @@ import {
 } from "lucide-react";
 
 export const metadata = {
-  title: "JPJ Concept – deweloper Pogroszew | NovaDuo",
+  title: "JPJ Concept – deweloper inwestycji w Pogroszewie",
   description:
-    "JPJ Concept Sp. z o.o. – deweloper realizujący kameralną inwestycję NovaDuo w Pogroszewie, w gminie Ożarów Mazowiecki. Poznaj firmę, projekt, dane rejestrowe i kontakt.",
+    "Poznaj JPJ Concept, dewelopera inwestycji NovaDuo w Pogroszewie. Sprawdź dane firmy i kontakt.",
   keywords: [
     "JPJ Concept",
     "JPJ Concept deweloper",
@@ -36,9 +36,9 @@ export const metadata = {
     follow: true,
   },
   openGraph: {
-    title: "JPJ Concept – deweloper w Pogroszewie | NovaDuo",
+    title: "JPJ Concept – deweloper inwestycji w Pogroszewie | NovaDuo",
     description:
-      "Poznaj JPJ Concept Sp. z o.o. – firmę realizującą inwestycję NovaDuo w Pogroszewie, w gminie Ożarów Mazowiecki.",
+      "Poznaj JPJ Concept, dewelopera inwestycji NovaDuo w Pogroszewie. Sprawdź dane firmy i kontakt.",
     url: "https://www.jpjconcept.pl/o-firmie",
     siteName: "NovaDuo | JPJ Concept",
     locale: "pl_PL",

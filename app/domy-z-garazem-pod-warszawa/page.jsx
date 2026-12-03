@@ -14,9 +14,9 @@ import {
 } from "lucide-react";
 
 export const metadata = {
-  title: "Domy z garażem pod Warszawą na sprzedaż | NovaDuo",
+  title: "Domy z garażem pod Warszawą",
   description:
-    "Nowe domy z garażem pod Warszawą w inwestycji NovaDuo w Pogroszewie. Garaż w bryle każdego lokalu, prywatny ogród, pompa ciepła i rekuperacja.",
+    "Sprawdź układy lokali NovaDuo w Pogroszewie z garażem w bryle i poznaj wyposażenie garażu w standardzie inwestycji.",
   keywords: [
     "domy z garażem pod Warszawą",
     "dom z garażem pod Warszawą",
@@ -36,9 +36,9 @@ export const metadata = {
     follow: true,
   },
   openGraph: {
-    title: "Domy z garażem pod Warszawą | NovaDuo Pogroszew",
+    title: "Domy z garażem pod Warszawą | NovaDuo",
     description:
-      "Kameralna inwestycja NovaDuo w Pogroszewie. Każdy lokal posiada garaż w bryle budynku, prywatny ogród, pompę ciepła i rekuperację.",
+      "Sprawdź układy lokali NovaDuo w Pogroszewie z garażem w bryle i poznaj wyposażenie garażu w standardzie inwestycji.",
     url: "https://www.jpjconcept.pl/domy-z-garazem-pod-warszawa",
     siteName: "NovaDuo | JPJ Concept",
     locale: "pl_PL",

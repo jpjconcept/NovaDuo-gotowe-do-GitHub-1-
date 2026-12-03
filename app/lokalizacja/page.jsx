@@ -18,10 +18,19 @@ import {
 } from "lucide-react";
 
 export const metadata = {
-  title:
-    "Lokalizacja NovaDuo – Pogroszew, Ożarów Mazowiecki | Domy pod Warszawą",
+  title: "Pogroszew – lokalizacja koło Ożarowa Mazowieckiego i Starych Babic",
   description:
-    "NovaDuo w Pogroszewie – spokojna lokalizacja na granicy gmin Ożarów Mazowiecki i Stare Babice. Komunikacja, szkoły, zakupy, sport i rekreacja.",
+    "Sprawdź lokalizację NovaDuo w Pogroszewie w gminie Ożarów Mazowiecki, w sąsiedztwie Starych Babic. Zobacz dojazd, szkoły, zakupy i rekreację.",
+  alternates: { canonical: "https://www.jpjconcept.pl/lokalizacja" },
+  openGraph: {
+    title: "Pogroszew – lokalizacja koło Ożarowa Mazowieckiego i Starych Babic | NovaDuo",
+    description: "Sprawdź lokalizację NovaDuo w Pogroszewie w gminie Ożarów Mazowiecki, w sąsiedztwie Starych Babic. Zobacz dojazd, szkoły, zakupy i rekreację.",
+    url: "https://www.jpjconcept.pl/lokalizacja",
+    siteName: "NovaDuo",
+    locale: "pl_PL",
+    type: "website",
+    images: ["/images/postprodukcja_0000_Scene-1_upscale01.png"],
+  },
 };
 
 export default function LokalizacjaPage() {

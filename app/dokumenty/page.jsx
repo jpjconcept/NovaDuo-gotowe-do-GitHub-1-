@@ -13,11 +13,20 @@ import {
 } from "lucide-react";
 
 export const metadata = {
-  title: "Dokumenty NovaDuo – prospekty i karty lokali | Pogroszew",
+  title: "Dokumenty inwestycji w Pogroszewie",
   description:
-    "Dokumenty inwestycji NovaDuo w Pogroszewie: prospekty informacyjne, karty lokali, historia cen oraz dane dotyczące aktualnych cen lokali.",
+    "Pobierz prospekty informacyjne i karty lokali NovaDuo w Pogroszewie. Zobacz także historię cen i publiczne dane o cenach.",
   alternates: {
     canonical: "https://www.jpjconcept.pl/dokumenty",
+  },
+  openGraph: {
+    title: "Dokumenty inwestycji w Pogroszewie | NovaDuo",
+    description: "Pobierz prospekty informacyjne i karty lokali NovaDuo w Pogroszewie. Zobacz także historię cen i publiczne dane o cenach.",
+    url: "https://www.jpjconcept.pl/dokumenty",
+    siteName: "NovaDuo",
+    locale: "pl_PL",
+    type: "website",
+    images: ["/images/postprodukcja_0000_Scene-1_upscale01.png"],
   },
 };
 

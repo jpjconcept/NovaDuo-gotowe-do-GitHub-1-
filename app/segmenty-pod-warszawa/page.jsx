@@ -14,9 +14,9 @@ import {
 } from "lucide-react";
 
 export const metadata = {
-  title: "Segmenty pod Warszawą na sprzedaż | NovaDuo Pogroszew",
+  title: "Segmenty pod Warszawą na sprzedaż",
   description:
-    "Nowe segmenty pod Warszawą w inwestycji NovaDuo w Pogroszewie. Około 154 m² powierzchni netto, garaż, prywatny ogród, pompa ciepła i rekuperacja.",
+    "Sprawdź ofertę segmentów NovaDuo w Pogroszewie pod Warszawą. Zobacz układy z pełnym piętrem, garażem i prywatnym ogrodem.",
   keywords: [
     "segmenty pod Warszawą",
     "segmenty pod Warszawą na sprzedaż",
@@ -33,7 +33,7 @@ export const metadata = {
   openGraph: {
     title: "Segmenty pod Warszawą na sprzedaż | NovaDuo",
     description:
-      "Nowe segmenty z ogrodem i garażem w Pogroszewie, w gminie Ożarów Mazowiecki.",
+      "Sprawdź ofertę segmentów NovaDuo w Pogroszewie pod Warszawą. Zobacz układy z pełnym piętrem, garażem i prywatnym ogrodem.",
     url: "https://www.jpjconcept.pl/segmenty-pod-warszawa",
     siteName: "NovaDuo | JPJ Concept",
     locale: "pl_PL",

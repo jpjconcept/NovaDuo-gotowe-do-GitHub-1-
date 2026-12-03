@@ -16,9 +16,9 @@ import {
 } from "lucide-react";
 
 export const metadata = {
-  title: "Domy Ożarów Mazowiecki na sprzedaż | NovaDuo Pogroszew",
+  title: "Nowe domy w gminie Ożarów Mazowiecki",
   description:
-    "Nowe domy w gminie Ożarów Mazowiecki. NovaDuo w Pogroszewie oferuje przestronne lokale z garażem, prywatnym ogrodem, pompą ciepła i rekuperacją.",
+    "Poznaj inwestycję NovaDuo w Pogroszewie, w gminie Ożarów Mazowiecki. Sprawdź lokalizację, dojazd i ofertę lokali z ogrodem.",
   keywords: [
     "domy Ożarów Mazowiecki",
     "domy na sprzedaż Ożarów Mazowiecki",
@@ -38,9 +38,9 @@ export const metadata = {
     follow: true,
   },
   openGraph: {
-    title: "Domy Ożarów Mazowiecki na sprzedaż | NovaDuo",
+    title: "Nowe domy w gminie Ożarów Mazowiecki | NovaDuo",
     description:
-      "Kameralna inwestycja NovaDuo w Pogroszewie, w gminie Ożarów Mazowiecki: garaż, ogród, pompa ciepła i rekuperacja.",
+      "Poznaj inwestycję NovaDuo w Pogroszewie, w gminie Ożarów Mazowiecki. Sprawdź lokalizację, dojazd i ofertę lokali z ogrodem.",
     url: "https://www.jpjconcept.pl/domy-ozarow-mazowiecki",
     siteName: "NovaDuo | JPJ Concept",
     locale: "pl_PL",
