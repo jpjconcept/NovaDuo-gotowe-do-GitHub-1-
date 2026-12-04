@@ -35,7 +35,7 @@ const EMAIL = "kontakt@jpjconcept.pl";
 const PARAMETERS = [
   {
     icon: Home,
-    title: "ok. 154 m²",
+    title: "154,02–154,57 m²",
     description: "Powierzchnia netto",
   },
   {
@@ -210,7 +210,7 @@ export default function MobileHome({ minPrice, trackEvent }) {
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/50 to-transparent" />
 
         <div className="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1.5 text-[11px] font-semibold text-[#1f3d2b] shadow-md">
-          Kameralne osiedle • 8 lokali
+          154,02–154,57 m² netto
         </div>
 
         {/* WSKAŹNIKI ZDJĘĆ */}
@@ -335,13 +335,13 @@ export default function MobileHome({ minPrice, trackEvent }) {
 
         <div className="mt-4 rounded-xl bg-white/70 px-3 py-3">
           <div className="text-center text-sm font-semibold text-[#1f3d2b]">
-            Pełne piętro bez skosów
+            Sześć pokoi na dwóch kondygnacjach bez skosów
           </div>
 
           <div className="mt-1 text-center text-xs leading-5 text-black/60">
-            Pompa ciepła i rekuperator w cenie.
+            Powietrzna pompa ciepła i kompletna rekuperacja w cenie.
             <br />
-            Wygodna przestrzeń dla całej rodziny.
+            Ściany nośne Ytong 24 cm i stropy żelbetowe 18 cm.
           </div>
         </div>
 

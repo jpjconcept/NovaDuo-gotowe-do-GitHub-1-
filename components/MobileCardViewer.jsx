@@ -1,5 +1,7 @@
 "use client";
 
+import UnitCardCaption from "./UnitCardCaption";
+
 import { useEffect, useRef, useState } from "react";
 import { Minus, Plus, RotateCcw, X } from "lucide-react";
 
@@ -402,6 +404,8 @@ export default function MobileCardViewer({ home, onClose }) {
         </div>
 
       </div>
+
+      <UnitCardCaption home={home} />
 
       {/* OBRAZ BEZ BOCZNYCH STRZAŁEK */}
 

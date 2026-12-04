@@ -389,19 +389,19 @@ export default function OFirmiePage() {
             </h2>
 
             <p className="mt-6 text-lg leading-8 text-white/70">
-              NovaDuo powstaje w spokojnej części Pogroszewa. Lokale oferują około
-              154 m² powierzchni netto, garaż w bryle budynku oraz prywatne ogrody
+              NovaDuo powstaje w spokojnej części Pogroszewa. Lokale oferują
+              154,02–154,57 m² powierzchni netto, garaż w bryle budynku oraz prywatne ogrody
               o powierzchni od 255 do 424 m².
             </p>
 
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
               <div className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/10 p-5">
                 <Check className="mt-1 h-5 w-5 shrink-0" />
-                <span>Pompa ciepła i ogrzewanie podłogowe</span>
+                <span>Powietrzna pompa ciepła i ogrzewanie podłogowe</span>
               </div>
               <div className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/10 p-5">
                 <Check className="mt-1 h-5 w-5 shrink-0" />
-                <span>Wentylacja mechaniczna z rekuperacją</span>
+                <span>Kompletna wentylacja mechaniczna z odzyskiem ciepła i centralą rekuperacji</span>
               </div>
               <div className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/10 p-5">
                 <Car className="mt-1 h-5 w-5 shrink-0" />
@@ -413,13 +413,18 @@ export default function OFirmiePage() {
               </div>
             </div>
 
-            <Link
-              href="/lokale"
-              className="mt-8 inline-flex h-12 items-center justify-center rounded-full bg-white px-7 font-medium text-[#1f3d2b] transition hover:bg-[#eef1e7]"
-            >
-              Sprawdź aktualne lokale i ceny
-              <ArrowRight className="ml-2 h-4 w-4" />
-            </Link>
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <Link
+                href="/lokale"
+                className="inline-flex h-12 items-center justify-center rounded-full bg-white px-7 font-medium text-[#1f3d2b] transition hover:bg-[#eef1e7]"
+              >
+                Sprawdź aktualne lokale i ceny
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Link>
+              <Link href="/standard" className="font-medium text-white underline underline-offset-4">
+                Zobacz pełny standard
+              </Link>
+            </div>
           </div>
         </div>
       </section>

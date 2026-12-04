@@ -1,36 +1,35 @@
+import { withSocialMetadata } from "../../lib/novaduo-metadata";
+import NovaDuoStandard from "../../components/NovaDuoStandard";
+import NovaDuoStructuredData from "../../components/NovaDuoStructuredData";
 import SiteHeader from "../../components/SiteHeader";
 
 import {
   ArrowRight,
   Building2,
   Car,
-  CheckCircle2,
   Home,
-  LayoutGrid,
   MapPin,
   Maximize2,
   Ruler,
-  ShieldCheck,
   ThermometerSun,
   Trees,
   Wind,
 } from "lucide-react";
 
-export const metadata = {
-  title: "Inwestycja w Pogroszewie",
-  description:
-    "Poznaj NovaDuo w Pogroszewie. Osiem lokali z garażami i ogrodami, pełne piętro bez skosów oraz standard wyposażenia.",
+export const metadata = withSocialMetadata({
+  title: "Osiem lokali na zamkniętym osiedlu w Pogroszewie",
+  description: "NovaDuo to ogrodzone osiedle ośmiu lokali 154,02–154,57 m² netto. Sześć pokoi, garaż, powietrzna pompa ciepła i rekuperacja z centralą w cenie.",
   alternates: { canonical: "https://www.jpjconcept.pl/inwestycja" },
   openGraph: {
-    title: "Inwestycja w Pogroszewie | NovaDuo",
-    description: "Poznaj NovaDuo w Pogroszewie. Osiem lokali z garażami i ogrodami, pełne piętro bez skosów oraz standard wyposażenia.",
+    title: "Osiem lokali na zamkniętym osiedlu w Pogroszewie | NovaDuo",
+    description: "NovaDuo to ogrodzone osiedle ośmiu lokali 154,02–154,57 m² netto. Sześć pokoi, garaż, powietrzna pompa ciepła i rekuperacja z centralą w cenie.",
     url: "https://www.jpjconcept.pl/inwestycja",
     siteName: "NovaDuo",
     locale: "pl_PL",
     type: "website",
     images: ["/images/postprodukcja_0000_Scene-1_upscale01.png"],
   },
-};
+});
 
 export default function InwestycjaPage() {
   const advantages = [
@@ -47,7 +46,7 @@ export default function InwestycjaPage() {
     {
       icon: Car,
       title: "Garaż w bryle",
-      text: "Każdy lokal posiada własny garaż z segmentową bramą, napędem oraz sterowaniem pilotem.",
+      text: "Każdy lokal ma sześć pokoi oraz garaż w bryle z segmentową bramą i napędem sterowanym pilotem.",
     },
     {
       icon: Trees,
@@ -57,12 +56,12 @@ export default function InwestycjaPage() {
     {
       icon: ThermometerSun,
       title: "Pompa ciepła w cenie",
-      text: "Pompa ciepła i ogrzewanie podłogowe są elementem standardu lokalu, bez konieczności dodatkowego zakupu urządzenia.",
+      text: "Powietrzna pompa ciepła zapewnia ogrzewanie i przygotowanie ciepłej wody użytkowej. Ogrzewanie podłogowe jest w cenie lokalu.",
     },
     {
       icon: Wind,
       title: "Rekuperator w cenie",
-      text: "Wentylacja mechaniczna z odzyskiem ciepła wraz z rekuperatorem znajduje się w standardzie NovaDuo.",
+      text: "Kompletna wentylacja mechaniczna z odzyskiem ciepła i centralą rekuperacji znajduje się w standardzie NovaDuo.",
     },
   ];
 
@@ -150,7 +149,7 @@ export default function InwestycjaPage() {
             <Ruler className="h-7 w-7 text-[#1f3d2b]" />
 
             <div className="mt-5 text-3xl font-semibold">
-              ok. 154 m²
+              154,02–154,57 m²
             </div>
 
             <div className="mt-2 text-sm leading-6 text-black/55">
@@ -202,7 +201,7 @@ export default function InwestycjaPage() {
 
             <p className="mt-6 max-w-2xl text-lg leading-8 text-white/70">
               NovaDuo składa się z czterech budynków dwulokalowych.
-              To tylko osiem lokali, dzięki czemu inwestycja
+              Na zamkniętym i ogrodzonym terenie powstaje osiem lokali. Dzięki temu inwestycja
               zachowuje kameralny charakter i nie tworzy zwartej,
               wielkomiejskiej zabudowy.
             </p>
@@ -288,54 +287,8 @@ export default function InwestycjaPage() {
         </div>
       </section>
 
-      {/* CODZIENNA WYGODA */}
-      <section className="border-y border-black/5 bg-white/70 py-20">
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="max-w-4xl">
-            <div className="text-sm uppercase tracking-[0.28em] text-[#1f3d2b]/55">
-              Codzienna wygoda
-            </div>
-
-            <h2 className="mt-4 text-4xl font-semibold tracking-tight md:text-5xl">
-              Dom przygotowany do wygodnego użytkowania.
-            </h2>
-
-            <p className="mt-5 max-w-3xl text-lg leading-8 text-black/65">
-              Rozwiązania techniczne planujemy już na etapie budowy,
-              aby ograniczyć konieczność wykonywania późniejszych
-              przeróbek po odbiorze lokalu.
-            </p>
-          </div>
-
-          <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {[
-              "Garaż w bryle każdego lokalu",
-              "Segmentowa brama garażowa z napędem",
-              "Ogrodzony teren inwestycji",
-              "Brama wjazdowa sterowana pilotem",
-              "Własne oświetlenie części wspólnej",
-              "Indywidualny wideofon przy bramie",
-              "Instalacja przygotowana pod alarm",
-              "Okablowanie pod zewnętrzne kamery",
-              "Przygotowanie instalacji pod 3 klimatyzatory",
-              "Indywidualne opomiarowanie każdego lokalu",
-              "Pompa ciepła w cenie",
-              "Rekuperator w cenie",
-            ].map((item) => (
-              <div
-                key={item}
-                className="flex items-start gap-3 rounded-[1.5rem] bg-[#f6f3ec] p-5"
-              >
-                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#1f3d2b]" />
-
-                <span className="leading-6 text-black/70">
-                  {item}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <NovaDuoStructuredData />
+      <NovaDuoStandard showConstruction />
 
       {/* LOKALIZACJA */}
       <section className="bg-[#e4e6d7] py-20">

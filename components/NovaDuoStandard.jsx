@@ -1,0 +1,58 @@
+import {
+  commonEquipment,
+  construction,
+  equipmentExclusions,
+  installedEquipment,
+  installationPreparation,
+  netAreaRange,
+} from "../lib/novaduo-standard";
+
+function StandardList({ items }) {
+  return (
+    <ul className="list-disc space-y-2 pl-5 text-sm leading-6 text-black/75">
+      {items.map((item) => <li key={item}>{item}</li>)}
+    </ul>
+  );
+}
+
+export function EquipmentLists({ compact = false }) {
+  return (
+    <div className={compact ? "space-y-5" : "grid gap-5 md:grid-cols-2"}>
+      <div>
+        <h3 className="mb-3 text-lg font-semibold">Gotowe wyposażenie w cenie</h3>
+        <StandardList items={installedEquipment} />
+        <h4 className="mb-2 mt-4 font-semibold">Części wspólne osiedla</h4>
+        <StandardList items={commonEquipment} />
+      </div>
+      <div>
+        <h3 className="mb-3 text-lg font-semibold">Przygotowane instalacje w cenie</h3>
+        <StandardList items={installationPreparation} />
+        <p className="mt-4 text-sm leading-6 text-black/70">{equipmentExclusions}</p>
+      </div>
+    </div>
+  );
+}
+
+export default function NovaDuoStandard({ showConstruction = false, children }) {
+  return (
+    <section id="wyposazenie" className="scroll-mt-32 border-y border-black/5 bg-[#e4e6d7] px-6 py-12 md:py-20">
+      <div className="mx-auto max-w-7xl text-[#1f3d2b]">
+        <h2 className="mb-3 text-3xl font-semibold md:text-4xl">Standard techniczny NovaDuo</h2>
+        <p className="mb-6 text-sm leading-6 text-black/75">
+          Osiedle obejmuje osiem lokali o powierzchni netto {netAreaRange}.
+          Każdy ma sześć pokoi i ten sam zakres wyposażenia.
+        </p>
+        <div className="rounded-[2rem] bg-white p-5 md:p-8">
+          <EquipmentLists />
+        </div>
+        {showConstruction && (
+          <div className="mt-5 rounded-[2rem] bg-white p-5 md:p-8">
+            <h3 className="mb-3 text-lg font-semibold">Technologia budowy</h3>
+            <StandardList items={construction} />
+          </div>
+        )}
+        {children}
+      </div>
+    </section>
+  );
+}

@@ -1,3 +1,5 @@
+import { estateId } from "../../lib/novaduo-schema";
+import { withSocialMetadata } from "../../lib/novaduo-metadata";
 import Link from "next/link";
 import SiteHeader from "../../components/SiteHeader";
 import {
@@ -13,10 +15,9 @@ import {
   Wind,
 } from "lucide-react";
 
-export const metadata = {
-  title: "Segmenty na sprzedaż w Pogroszewie",
-  description:
-    "Poznaj segmenty NovaDuo w Pogroszewie. Zobacz plan osiedla, układy lokali z garażami i prywatnymi ogrodami oraz standard wyposażenia.",
+export const metadata = withSocialMetadata({
+  title: "Segmenty w Pogroszewie na zamkniętym osiedlu",
+  description: "Osiem lokali NovaDuo w Pogroszewie, 154,02–154,57 m² netto, garaże z bramami na pilota, pompa ciepła i rekuperacja z centralą w cenie.",
   keywords: [
     "segmenty Pogroszew",
     "segmenty w Pogroszewie",
@@ -31,9 +32,8 @@ export const metadata = {
     canonical: "https://www.jpjconcept.pl/segmenty-pogroszew",
   },
   openGraph: {
-    title: "Segmenty na sprzedaż w Pogroszewie | NovaDuo",
-    description:
-      "Poznaj segmenty NovaDuo w Pogroszewie. Zobacz plan osiedla, układy lokali z garażami i prywatnymi ogrodami oraz standard wyposażenia.",
+    title: "Segmenty w Pogroszewie na zamkniętym osiedlu | NovaDuo",
+    description: "Osiem lokali NovaDuo w Pogroszewie, 154,02–154,57 m² netto, garaże z bramami na pilota, pompa ciepła i rekuperacja z centralą w cenie.",
     url: "https://www.jpjconcept.pl/segmenty-pogroszew",
     siteName: "NovaDuo | JPJ Concept",
     locale: "pl_PL",
@@ -47,12 +47,12 @@ export const metadata = {
       },
     ],
   },
-};
+});
 
 const advantages = [
   {
     icon: Ruler,
-    title: "Około 154 m² netto",
+    title: "154,02–154,57 m² netto",
     description:
       "Przestronne lokale zapewniające wygodną przestrzeń dla całej rodziny.",
   },
@@ -60,7 +60,7 @@ const advantages = [
     icon: Car,
     title: "Garaż w bryle",
     description:
-      "Każdy lokal posiada własny garaż z panelową bramą wyposażoną w napęd.",
+      "Każdy lokal posiada własny garaż z segmentową bramą z napędem sterowanym pilotem.",
   },
   {
     icon: Trees,
@@ -78,10 +78,10 @@ const advantages = [
 
 const standard = [
   "Powietrzna pompa ciepła",
-  "Wentylacja mechaniczna z rekuperacją",
+  "Kompletna wentylacja mechaniczna z odzyskiem ciepła i centralą w cenie",
   "Ogrzewanie podłogowe",
   "Stolarka okienna trzyszybowa",
-  "Brama garażowa z napędem",
+  "Segmentowa brama garażowa sterowana pilotem",
   "Instalacja sieci LAN",
   "Betonowe schody wewnętrzne",
   "Tynki gipsowe",
@@ -169,7 +169,7 @@ const faq = [
   {
     question: "Jakie instalacje przewidziano w lokalach?",
     answer:
-      "Lokale wyposażone są między innymi w powietrzną pompę ciepła, ogrzewanie podłogowe oraz instalację wentylacji mechanicznej z rekuperacją.",
+      "Lokale wyposażone są między innymi w powietrzną pompę ciepła, ogrzewanie podłogowe oraz kompletną wentylację mechaniczną z odzyskiem ciepła i centralą rekuperacji.",
   },
   {
     question: "Gdzie można sprawdzić ceny lokali?",
@@ -181,22 +181,15 @@ const faq = [
 export default function SegmentyPogroszewPage() {
   const structuredData = {
     "@context": "https://schema.org",
-    "@type": "RealEstateListing",
+    "@type": "WebPage",
     name: "Segmenty Pogroszew – NovaDuo",
     description:
       "Nowe segmenty w Pogroszewie z garażem, prywatnym ogrodem, pompą ciepła i rekuperacją.",
     url: "https://www.jpjconcept.pl/segmenty-pogroszew",
     image:
       "https://www.jpjconcept.pl/images/postprodukcja_0001_Scene-7_upscale01.png",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "ul. Nowowiejska 58",
-      addressLocality: "Pogroszew",
-      postalCode: "05-850",
-      addressRegion: "mazowieckie",
-      addressCountry: "PL",
-    },
-    seller: {
+    about: { "@id": estateId },
+    publisher: {
       "@type": "Organization",
       name: "JPJ Concept Sp. z o.o.",
       url: "https://www.jpjconcept.pl",
@@ -449,6 +442,12 @@ export default function SegmentyPogroszewPage() {
             </p>
           </div>
 
+          <div className="mb-7 max-w-3xl rounded-[1.5rem] bg-white/80 p-5 text-sm leading-7 text-black/75">
+            <p>NovaDuo obejmuje osiem lokali na zamkniętym, ogrodzonym terenie. Wjazd otwiera automatyczna brama na pilota, części wspólne są oświetlone, a każdy lokal ma indywidualny wideofon przy bramie.</p>
+            <Link href="/standard" className="mt-2 inline-block font-semibold text-[#1f3d2b] underline underline-offset-4">
+              Sprawdź wyposażenie i przygotowane instalacje w cenie
+            </Link>
+          </div>
           <div className="grid gap-4 sm:grid-cols-2">
             {standard.map((item) => (
               <div
@@ -494,8 +493,7 @@ export default function SegmentyPogroszewPage() {
             <h3 className="text-2xl font-semibold">Garaż</h3>
 
             <p className="mt-3 leading-7 text-black/65">
-              Garaż w bryle każdego lokalu z panelową bramą wyposażoną w
-              napęd.
+              Garaż w bryle każdego lokalu z segmentową bramą z napędem sterowanym pilotem.
             </p>
           </div>
         </div>

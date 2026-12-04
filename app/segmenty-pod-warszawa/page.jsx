@@ -1,3 +1,5 @@
+import { estateId } from "../../lib/novaduo-schema";
+import { withSocialMetadata } from "../../lib/novaduo-metadata";
 import Link from "next/link";
 import SiteHeader from "../../components/SiteHeader";
 import {
@@ -13,10 +15,9 @@ import {
   Wind,
 } from "lucide-react";
 
-export const metadata = {
-  title: "Segmenty pod Warszawą na sprzedaż",
-  description:
-    "Sprawdź ofertę segmentów NovaDuo w Pogroszewie pod Warszawą. Zobacz układy z pełnym piętrem, garażem i prywatnym ogrodem.",
+export const metadata = withSocialMetadata({
+  title: "Segmenty pod Warszawą z sześcioma pokojami",
+  description: "Segmenty NovaDuo w Pogroszewie mają 154,02–154,57 m² netto, sześć pokoi, powietrzną pompę ciepła i kompletną rekuperację z centralą.",
   keywords: [
     "segmenty pod Warszawą",
     "segmenty pod Warszawą na sprzedaż",
@@ -31,9 +32,8 @@ export const metadata = {
     canonical: "https://www.jpjconcept.pl/segmenty-pod-warszawa",
   },
   openGraph: {
-    title: "Segmenty pod Warszawą na sprzedaż | NovaDuo",
-    description:
-      "Sprawdź ofertę segmentów NovaDuo w Pogroszewie pod Warszawą. Zobacz układy z pełnym piętrem, garażem i prywatnym ogrodem.",
+    title: "Segmenty pod Warszawą z sześcioma pokojami | NovaDuo",
+    description: "Segmenty NovaDuo w Pogroszewie mają 154,02–154,57 m² netto, sześć pokoi, powietrzną pompę ciepła i kompletną rekuperację z centralą.",
     url: "https://www.jpjconcept.pl/segmenty-pod-warszawa",
     siteName: "NovaDuo | JPJ Concept",
     locale: "pl_PL",
@@ -47,12 +47,12 @@ export const metadata = {
       },
     ],
   },
-};
+});
 
 const advantages = [
   {
     icon: Ruler,
-    title: "Około 154 m²",
+    title: "154,02–154,57 m² netto",
     description: "Przestronna powierzchnia netto każdego lokalu.",
   },
   {
@@ -74,10 +74,10 @@ const advantages = [
 
 const standard = [
   "Powietrzna pompa ciepła",
-  "Wentylacja mechaniczna z rekuperacją",
+  "Kompletna wentylacja mechaniczna z odzyskiem ciepła i centralą w cenie",
   "Ogrzewanie podłogowe",
   "Stolarka trzyszybowa",
-  "Brama garażowa z napędem",
+  "Segmentowa brama garażowa sterowana pilotem",
   "Instalacja sieci LAN",
   "Betonowe schody wewnętrzne",
   "Tynki gipsowe i szlichty cementowe",
@@ -143,7 +143,7 @@ const faq = [
   {
     question: "Jaką powierzchnię mają segmenty?",
     answer:
-      "Lokale mają około 154 m² powierzchni netto oraz 118,48 m² powierzchni użytkowej. Wyjątkiem jest lokal 58/7, który ma 154,02 m² powierzchni netto oraz 123,62 m² powierzchni użytkowej.",
+      "Siedem lokali ma 154,57 m² powierzchni netto i 118,48 m² powierzchni użytkowej. Lokal 58/7 ma 154,02 m² powierzchni netto i 123,62 m² powierzchni użytkowej.",
   },
   {
     question: "Czy każdy lokal posiada ogród?",
@@ -170,22 +170,15 @@ const faq = [
 export default function SegmentyPodWarszawaPage() {
   const structuredData = {
     "@context": "https://schema.org",
-    "@type": "RealEstateListing",
+    "@type": "WebPage",
     name: "Segmenty pod Warszawą – NovaDuo Pogroszew",
     description:
       "Nowe segmenty z ogrodem i garażem w Pogroszewie, w gminie Ożarów Mazowiecki.",
     url: "https://www.jpjconcept.pl/segmenty-pod-warszawa",
     image:
       "https://www.jpjconcept.pl/images/postprodukcja_0000_Scene-1_upscale01.png",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "ul. Nowowiejska 58",
-      addressLocality: "Pogroszew",
-      postalCode: "05-850",
-      addressRegion: "mazowieckie",
-      addressCountry: "PL",
-    },
-    seller: {
+    about: { "@id": estateId },
+    publisher: {
       "@type": "Organization",
       name: "JPJ Concept Sp. z o.o.",
       url: "https://www.jpjconcept.pl",
@@ -382,10 +375,16 @@ export default function SegmentyPodWarszawaPage() {
             <p className="mt-6 text-lg leading-8 text-black/65">
               Lokale NovaDuo realizowane są w standardzie deweloperskim z
               rozwiązaniami wpływającymi na komfort użytkowania oraz
-              energooszczędność budynku.
+              wygodę codziennego użytkowania.
             </p>
           </div>
 
+          <div className="mb-7 max-w-3xl rounded-[1.5rem] bg-white/80 p-5 text-sm leading-7 text-black/75">
+            <p>Na dwóch pełnych kondygnacjach bez skosów mieści się sześć pokoi. Za ogrzewanie i ciepłą wodę odpowiada powietrzna pompa ciepła, a komfort na co dzień zapewniają podłogówka i wentylacja mechaniczna z centralą rekuperacji. Te elementy są w cenie.</p>
+            <Link href="/standard" className="mt-2 inline-block font-semibold text-[#1f3d2b] underline underline-offset-4">
+              Sprawdź wyposażenie i przygotowane instalacje w cenie
+            </Link>
+          </div>
           <div className="grid gap-4 sm:grid-cols-2">
             {standard.map((item) => (
               <div
@@ -425,8 +424,7 @@ export default function SegmentyPodWarszawaPage() {
             <Car className="mb-5 h-8 w-8 text-[#1f3d2b]" />
             <h3 className="text-2xl font-semibold">Własny garaż</h3>
             <p className="mt-3 leading-7 text-black/65">
-              Garaż w bryle każdego lokalu, wyposażony w panelową bramę z
-              napędem.
+              Garaż w bryle każdego lokalu, wyposażony w segmentową bramę z napędem sterowanym pilotem.
             </p>
           </div>
         </div>

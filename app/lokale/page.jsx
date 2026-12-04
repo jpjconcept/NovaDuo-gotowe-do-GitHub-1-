@@ -4,6 +4,9 @@
 import React, { useEffect, useRef, useState } from "react";
 import SiteHeader from "../../components/SiteHeader";
 import MobileCardViewer from "../../components/MobileCardViewer";
+import { EquipmentLists } from "../../components/NovaDuoStandard";
+import UnitCardCaption from "../../components/UnitCardCaption";
+import { getUnitAreas } from "../../lib/novaduo-standard";
 
 import {
   ArrowLeft,
@@ -136,11 +139,12 @@ function canOpenCard(home) {
 
 function buildHome(unit) {
   const statusType = getStatusType(unit.status);
+  const { netArea, usableArea } = getUnitAreas(unit.id);
 
   return {
     id: unit.id,
-    netArea: Number(unit.net_area),
-    usableArea: Number(unit.usable_area),
+    netArea,
+    usableArea,
     gardenArea: Number(unit.garden_area),
     plotNo: unit.plot_no || "—",
     statusType,
@@ -150,12 +154,12 @@ function buildHome(unit) {
 
     pricePerNetSquareMeter: formatPricePerSquareMeter(
       unit.total_price,
-      unit.net_area
+      netArea
     ),
 
     pricePerUsableSquareMeter: formatPricePerSquareMeter(
       unit.total_price,
-      unit.usable_area
+      usableArea
     ),
   };
 }
@@ -397,6 +401,8 @@ function FullscreenCardViewer({
           </button>
         </div>
       </div>
+
+      <UnitCardCaption home={home} />
 
       <div className="relative min-h-0 flex-1 bg-[#f3f2ed]">
         <div
@@ -738,12 +744,14 @@ export default function LokalePage() {
                 const type = home?.statusType ?? "unknown";
                 const sold = type === "sold";
                 const selected = selectedId === hotspot.id;
+                const areaLabel = `${formatArea(getUnitAreas(hotspot.id).netArea)} m² netto`;
 
                 return (
                   <button
                     key={hotspot.id}
                     type="button"
-                    aria-label={`Lokal ${hotspot.id} – ${getStatusLabel(type)}`}
+                    aria-label={`Lokal ${hotspot.id}, ${areaLabel} – ${getStatusLabel(type)}`}
+                    title={`Lokal ${hotspot.id} · ${areaLabel}`}
                     aria-disabled={sold}
                     onMouseEnter={() =>
                       setSelectedId(hotspot.id)
@@ -783,6 +791,14 @@ export default function LokalePage() {
               Kliknij dostępny lub zarezerwowany lokal,
               aby zobaczyć jego kartę i układ pomieszczeń.
             </p>
+            <dl className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
+              {NOVADUO_UNIT_IDS.map((id) => (
+                <div key={id} id={`lokal-${id.replace("/", "-")}`} className="scroll-mt-32 rounded-xl bg-[#f6f3ec] p-2 text-center text-sm">
+                  <dt className="font-semibold">Lokal {id}</dt>
+                  <dd>{formatArea(getUnitAreas(id).netArea)} m² netto</dd>
+                </div>
+              ))}
+            </dl>
           </div>
 
           {/* PANEL */}
@@ -965,6 +981,17 @@ export default function LokalePage() {
                     Historia ceny
                   </a>
                 </div>
+                <details className="mt-5 rounded-xl bg-[#f6f3ec] p-4">
+                  <summary className="cursor-pointer font-semibold text-[#1f3d2b]">
+                    Wyposażenie i instalacje w cenie lokalu {selectedHome.id}
+                  </summary>
+                  <div className="mt-4">
+                    <EquipmentLists compact />
+                    <a href="/standard" className="mt-4 inline-block font-semibold text-[#1f3d2b] underline">
+                      Pełny standard i technologia budowy
+                    </a>
+                  </div>
+                </details>
               </div>
             )}
           </div>
@@ -979,7 +1006,7 @@ export default function LokalePage() {
               <Ruler className="h-7 w-7 text-[#1f3d2b]" />
 
               <h3 className="mt-5 text-xl font-semibold">
-                Około 154 m² netto
+                154,02–154,57 m² netto
               </h3>
 
               <p className="mt-3 text-sm leading-7 text-black/60">
@@ -997,7 +1024,7 @@ export default function LokalePage() {
 
               <p className="mt-3 text-sm leading-7 text-black/60">
                 Każdy lokal posiada własny garaż
-                z segmentową bramą i napędem.
+                z segmentową bramą i napędem sterowanym pilotem.
               </p>
             </div>
 
@@ -1014,6 +1041,17 @@ export default function LokalePage() {
               </p>
             </div>
           </div>
+          <details className="mt-5 rounded-[2rem] bg-white/75 p-5 md:p-7">
+            <summary className="cursor-pointer font-semibold text-[#1f3d2b]">
+              Standard wyposażenia wszystkich lokali
+            </summary>
+            <div className="mt-4">
+              <EquipmentLists />
+              <a href="/standard" className="mt-4 inline-block font-semibold text-[#1f3d2b] underline">
+                Zobacz także technologię budowy
+              </a>
+            </div>
+          </details>
         </div>
       </section>
 

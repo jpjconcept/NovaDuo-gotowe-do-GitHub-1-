@@ -1,17 +1,19 @@
 import "./globals.css";
 import AnalyticsConsent from "./AnalyticsConsent";
 
+const projectDescription =
+  "NovaDuo w Pogroszewie: 154,02–154,57 m² netto, sześć pokoi, ściany Ytong, powietrzna pompa ciepła i kompletna rekuperacja z centralą w cenie.";
+
 export const metadata = {
   metadataBase: new URL("https://www.jpjconcept.pl"),
 
   title: {
     default:
-      "NovaDuo – domy i segmenty Ożarów Mazowiecki | Stare Babice",
+      "NovaDuo – domy 154,02–154,57 m² netto w Pogroszewie",
     template: "%s | NovaDuo",
   },
 
-  description:
-    "NovaDuo – nowe domy i segmenty w Pogroszewie, na pograniczu gmin Ożarów Mazowiecki i Stare Babice. Ok. 154 m² netto, garaż, ogród, pompa ciepła i rekuperacja.",
+  description: projectDescription,
 
   keywords: [
     "segmenty Ożarów Mazowiecki",
@@ -46,9 +48,8 @@ export const metadata = {
 
   openGraph: {
     title:
-      "NovaDuo – domy i segmenty między Ożarowem Mazowieckim a Starymi Babicami",
-    description:
-      "Kameralna inwestycja NovaDuo w Pogroszewie, na pograniczu gmin Ożarów Mazowiecki i Stare Babice. Ok. 154 m² netto, garaż, ogród, pompa ciepła i rekuperacja.",
+      "NovaDuo – sześć pokoi i bogaty standard w Pogroszewie",
+    description: projectDescription,
     url: "/",
     siteName: "NovaDuo",
     locale: "pl_PL",
@@ -64,9 +65,8 @@ export const metadata = {
   twitter: {
     card: "summary_large_image",
     title:
-      "NovaDuo – domy i segmenty Ożarów Mazowiecki | Stare Babice",
-    description:
-      "Kameralna inwestycja NovaDuo w Pogroszewie. Ok. 154 m² netto, garaż, ogród, pompa ciepła i rekuperacja.",
+      "NovaDuo – domy 154,02–154,57 m² netto w Pogroszewie",
+    description: projectDescription,
     images: ["/images/postprodukcja_0000_Scene-1_upscale01.png"],
   },
 

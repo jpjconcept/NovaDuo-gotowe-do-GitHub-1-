@@ -1,3 +1,5 @@
+import { estateId } from "../../lib/novaduo-schema";
+import { withSocialMetadata } from "../../lib/novaduo-metadata";
 import Link from "next/link";
 import SiteHeader from "../../components/SiteHeader";
 import {
@@ -13,10 +15,9 @@ import {
   Wind,
 } from "lucide-react";
 
-export const metadata = {
-  title: "Domy z garażem pod Warszawą",
-  description:
-    "Sprawdź układy lokali NovaDuo w Pogroszewie z garażem w bryle i poznaj wyposażenie garażu w standardzie inwestycji.",
+export const metadata = withSocialMetadata({
+  title: "Domy z garażem i bramą na pilota pod Warszawą",
+  description: "Lokale NovaDuo 154,02–154,57 m² netto. Każdy ma garaż w bryle i segmentową bramę z napędem sterowanym pilotem w cenie.",
   keywords: [
     "domy z garażem pod Warszawą",
     "dom z garażem pod Warszawą",
@@ -36,9 +37,8 @@ export const metadata = {
     follow: true,
   },
   openGraph: {
-    title: "Domy z garażem pod Warszawą | NovaDuo",
-    description:
-      "Sprawdź układy lokali NovaDuo w Pogroszewie z garażem w bryle i poznaj wyposażenie garażu w standardzie inwestycji.",
+    title: "Domy z garażem i bramą na pilota pod Warszawą | NovaDuo",
+    description: "Lokale NovaDuo 154,02–154,57 m² netto. Każdy ma garaż w bryle i segmentową bramę z napędem sterowanym pilotem w cenie.",
     url: "https://www.jpjconcept.pl/domy-z-garazem-pod-warszawa",
     siteName: "NovaDuo | JPJ Concept",
     locale: "pl_PL",
@@ -50,18 +50,18 @@ export const metadata = {
       },
     ],
   },
-};
+});
 
 const advantages = [
   {
     icon: Car,
     title: "Garaż w każdym lokalu",
     description:
-      "Garaż znajduje się w bryle budynku i jest wyposażony w panelową bramę z napędem.",
+      "Garaż znajduje się w bryle budynku i jest wyposażony w segmentową bramę z napędem sterowanym pilotem.",
   },
   {
     icon: Ruler,
-    title: "Około 154 m² netto",
+    title: "154,02–154,57 m² netto",
     description:
       "Przestronny lokal z garażem zapewnia wygodną przestrzeń dla całej rodziny.",
   },
@@ -93,16 +93,16 @@ const garageBenefits = [
   {
     title: "Brama z napędem",
     description:
-      "Panelowa brama garażowa z napędem zwiększa wygodę codziennego korzystania z miejsca postojowego.",
+      "Segmentowa brama garażowa z napędem sterowanym pilotem zwiększa wygodę codziennego korzystania z miejsca postojowego.",
   },
 ];
 
 const standard = [
   "Powietrzna pompa ciepła",
-  "Wentylacja mechaniczna z rekuperacją",
+  "Kompletna wentylacja mechaniczna z odzyskiem ciepła i centralą w cenie",
   "Ogrzewanie podłogowe",
   "Stolarka okienna trzyszybowa",
-  "Brama garażowa z napędem",
+  "Segmentowa brama garażowa sterowana pilotem",
   "Instalacja sieci LAN",
   "Betonowe schody wewnętrzne",
   "Tynki gipsowe",
@@ -170,7 +170,7 @@ const faq = [
   {
     question: "Jak wyposażona jest brama garażowa?",
     answer:
-      "W standardzie przewidziano panelową bramę garażową z napędem, w kolorze antracytowym.",
+      "W standardzie przewidziano antracytową segmentową bramę garażową z napędem sterowanym pilotem.",
   },
   {
     question: "Gdzie znajdują się domy NovaDuo?",
@@ -195,7 +195,7 @@ const faq = [
   {
     question: "Czy w standardzie znajduje się rekuperacja?",
     answer:
-      "Tak. W lokalach przewidziano instalację wentylacji mechanicznej z rekuperacją, stosownie do przeznaczenia pomieszczeń.",
+      "Tak. Cena każdego lokalu obejmuje kompletną wentylację mechaniczną z odzyskiem ciepła wraz z centralą rekuperacji.",
   },
   {
     question: "Gdzie można sprawdzić ceny i dostępność?",
@@ -218,20 +218,7 @@ export default function DomyZGarazemPodWarszawaPage() {
       name: "NovaDuo | JPJ Concept",
       url: "https://www.jpjconcept.pl",
     },
-    about: {
-      "@type": "Residence",
-      name: "NovaDuo",
-      image:
-        "https://www.jpjconcept.pl/images/postprodukcja_0004_Scene-4_upscale01.png",
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "ul. Nowowiejska 58",
-        addressLocality: "Pogroszew",
-        postalCode: "05-850",
-        addressRegion: "mazowieckie",
-        addressCountry: "PL",
-      },
-    },
+    about: { "@id": estateId },
     publisher: {
       "@type": "Organization",
       name: "JPJ Concept Sp. z o.o.",
@@ -385,7 +372,7 @@ export default function DomyZGarazemPodWarszawaPage() {
 
             <p>
               Garaż stanowi integralną część każdego lokalu i jest wyposażony w
-              panelową bramę z napędem. Ułatwia codzienne parkowanie oraz
+              segmentową bramę z napędem sterowanym pilotem. Ułatwia codzienne parkowanie oraz
               bezpośrednie korzystanie z samochodu niezależnie od pogody.
             </p>
 
@@ -475,6 +462,12 @@ export default function DomyZGarazemPodWarszawaPage() {
             </p>
           </div>
 
+          <div className="mb-7 max-w-3xl rounded-[1.5rem] bg-white/80 p-5 text-sm leading-7 text-black/75">
+            <p>Garaż w bryle każdego lokalu ma segmentową bramę z napędem sterowanym pilotem. Osobna automatyczna brama wjazdowa na teren osiedla również jest sterowana pilotem. W cenie lokalu jest także indywidualny wideofon przy bramie.</p>
+            <Link href="/standard" className="mt-2 inline-block font-semibold text-[#1f3d2b] underline underline-offset-4">
+              Sprawdź wyposażenie i przygotowane instalacje w cenie
+            </Link>
+          </div>
           <div className="grid gap-4 sm:grid-cols-2">
             {standard.map((item) => (
               <div
@@ -496,8 +489,8 @@ export default function DomyZGarazemPodWarszawaPage() {
             <Wind className="mb-5 h-8 w-8 text-[#1f3d2b]" />
             <h3 className="text-2xl font-semibold">Rekuperacja</h3>
             <p className="mt-3 leading-7 text-black/65">
-              Instalacja wentylacji mechanicznej zapewniająca kontrolowaną
-              wymianę powietrza w pomieszczeniach.
+              Kompletna wentylacja mechaniczna z odzyskiem ciepła
+              wraz z centralą rekuperacji jest w cenie lokalu.
             </p>
           </div>
 
@@ -514,8 +507,7 @@ export default function DomyZGarazemPodWarszawaPage() {
             <Car className="mb-5 h-8 w-8 text-[#1f3d2b]" />
             <h3 className="text-2xl font-semibold">Własny garaż</h3>
             <p className="mt-3 leading-7 text-black/65">
-              Garaż w bryle każdego lokalu z panelową bramą wyposażoną w
-              napęd.
+              Garaż w bryle każdego lokalu z segmentową bramą z napędem sterowanym pilotem.
             </p>
           </div>
         </div>

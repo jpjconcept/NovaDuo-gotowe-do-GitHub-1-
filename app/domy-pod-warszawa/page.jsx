@@ -1,3 +1,5 @@
+import { estateId } from "../../lib/novaduo-schema";
+import { withSocialMetadata } from "../../lib/novaduo-metadata";
 import Link from "next/link";
 import SiteHeader from "../../components/SiteHeader";
 import {
@@ -13,10 +15,9 @@ import {
   Wind,
 } from "lucide-react";
 
-export const metadata = {
-  title: "Nowe domy pod Warszawą na sprzedaż",
-  description:
-    "Zobacz inwestycję NovaDuo w Pogroszewie pod Warszawą. Poznaj układy pomieszczeń, pełne piętro bez skosów i standard lokali.",
+export const metadata = withSocialMetadata({
+  title: "Domy pod Warszawą z pompą ciepła",
+  description: "NovaDuo pod Warszawą: 154,02–154,57 m² netto, sześć pokoi, powietrzna pompa ciepła, podłogówka i rekuperacja z centralą w cenie.",
   keywords: [
     "domy pod Warszawą",
     "domy pod Warszawą na sprzedaż",
@@ -37,9 +38,8 @@ export const metadata = {
     follow: true,
   },
   openGraph: {
-    title: "Nowe domy pod Warszawą na sprzedaż | NovaDuo",
-    description:
-      "Zobacz inwestycję NovaDuo w Pogroszewie pod Warszawą. Poznaj układy pomieszczeń, pełne piętro bez skosów i standard lokali.",
+    title: "Domy pod Warszawą z pompą ciepła | NovaDuo",
+    description: "NovaDuo pod Warszawą: 154,02–154,57 m² netto, sześć pokoi, powietrzna pompa ciepła, podłogówka i rekuperacja z centralą w cenie.",
     url: "https://www.jpjconcept.pl/domy-pod-warszawa",
     siteName: "NovaDuo | JPJ Concept",
     locale: "pl_PL",
@@ -51,12 +51,12 @@ export const metadata = {
       },
     ],
   },
-};
+});
 
 const advantages = [
   {
     icon: Ruler,
-    title: "Około 154 m² netto",
+    title: "154,02–154,57 m² netto",
     description:
       "Przestronna powierzchnia i funkcjonalny układ pomieszczeń dla całej rodziny.",
   },
@@ -64,7 +64,7 @@ const advantages = [
     icon: Car,
     title: "Garaż w bryle",
     description:
-      "Każdy lokal posiada własny garaż z panelową bramą wyposażoną w napęd.",
+      "Każdy lokal posiada własny garaż z segmentową bramą z napędem sterowanym pilotem.",
   },
   {
     icon: Trees,
@@ -82,10 +82,10 @@ const advantages = [
 
 const standard = [
   "Powietrzna pompa ciepła",
-  "Wentylacja mechaniczna z rekuperacją",
+  "Kompletna wentylacja mechaniczna z odzyskiem ciepła i centralą w cenie",
   "Ogrzewanie podłogowe",
   "Stolarka okienna trzyszybowa",
-  "Brama garażowa z napędem",
+  "Segmentowa brama garażowa sterowana pilotem",
   "Instalacja sieci LAN",
   "Betonowe schody wewnętrzne",
   "Tynki gipsowe",
@@ -178,7 +178,7 @@ const faq = [
   {
     question: "Czy w lokalach przewidziano rekuperację?",
     answer:
-      "Tak. W standardzie przewidziano instalację wentylacji mechanicznej z rekuperacją, stosownie do przeznaczenia pomieszczeń.",
+      "Tak. Cena każdego lokalu obejmuje kompletną wentylację mechaniczną z odzyskiem ciepła wraz z centralą rekuperacji.",
   },
   {
     question: "Gdzie można sprawdzić aktualne ceny?",
@@ -201,20 +201,7 @@ export default function DomyPodWarszawaPage() {
       name: "NovaDuo | JPJ Concept",
       url: "https://www.jpjconcept.pl",
     },
-    about: {
-      "@type": "Residence",
-      name: "NovaDuo",
-      image:
-        "https://www.jpjconcept.pl/images/postprodukcja_0004_Scene-4_upscale01.png",
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "ul. Nowowiejska 58",
-        addressLocality: "Pogroszew",
-        postalCode: "05-850",
-        addressRegion: "mazowieckie",
-        addressCountry: "PL",
-      },
-    },
+    about: { "@id": estateId },
     publisher: {
       "@type": "Organization",
       name: "JPJ Concept Sp. z o.o.",
@@ -458,6 +445,12 @@ export default function DomyPodWarszawaPage() {
             </p>
           </div>
 
+          <div className="mb-7 max-w-3xl rounded-[1.5rem] bg-white/80 p-5 text-sm leading-7 text-black/75">
+            <p>W cenie każdego lokalu są powietrzna pompa ciepła do ogrzewania i ciepłej wody, podłogówka oraz kompletna wentylacja mechaniczna z odzyskiem ciepła i centralą. Instalacje pod trzy klimatyzatory i pod alarm są przygotowane do późniejszego montażu urządzeń.</p>
+            <Link href="/standard" className="mt-2 inline-block font-semibold text-[#1f3d2b] underline underline-offset-4">
+              Sprawdź wyposażenie i przygotowane instalacje w cenie
+            </Link>
+          </div>
           <div className="grid gap-4 sm:grid-cols-2">
             {standard.map((item) => (
               <div
@@ -479,8 +472,8 @@ export default function DomyPodWarszawaPage() {
             <Wind className="mb-5 h-8 w-8 text-[#1f3d2b]" />
             <h3 className="text-2xl font-semibold">Rekuperacja</h3>
             <p className="mt-3 leading-7 text-black/65">
-              Instalacja wentylacji mechanicznej zapewniająca kontrolowaną
-              wymianę powietrza w pomieszczeniach.
+              Kompletna wentylacja mechaniczna z odzyskiem ciepła
+              wraz z centralą rekuperacji jest w cenie lokalu.
             </p>
           </div>
 
@@ -497,8 +490,7 @@ export default function DomyPodWarszawaPage() {
             <Car className="mb-5 h-8 w-8 text-[#1f3d2b]" />
             <h3 className="text-2xl font-semibold">Własny garaż</h3>
             <p className="mt-3 leading-7 text-black/65">
-              Garaż w bryle każdego lokalu z panelową bramą wyposażoną w
-              napęd.
+              Garaż w bryle każdego lokalu z segmentową bramą z napędem sterowanym pilotem.
             </p>
           </div>
         </div>

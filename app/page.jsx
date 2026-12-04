@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
+import NovaDuoStandard from "../components/NovaDuoStandard";
+import NovaDuoStructuredData from "../components/NovaDuoStructuredData";
 import SiteHeader from "../components/SiteHeader";
 import MobileHomeWithPrice from "../components/MobileHomeWithPrice";
 import HomeDesktopCarousel from "../components/HomeDesktopCarousel";
@@ -18,10 +20,7 @@ import {
   Maximize2,
   Phone,
   Ruler,
-  ShieldCheck,
-  ThermometerSun,
   Trees,
-  Wind,
 } from "lucide-react";
 
 export default function Page() {
@@ -44,7 +43,7 @@ export default function Page() {
   const advantages = [
     {
       icon: Ruler,
-      title: "Około 154 m² powierzchni netto",
+      title: "154,02–154,57 m² powierzchni netto",
       text: "Duża i funkcjonalna przestrzeń domu, pokazana w sposób czytelny i przejrzysty.",
     },
     {
@@ -79,43 +78,11 @@ export default function Page() {
     },
   ];
 
-  const standardItems = [
-    {
-      icon: ThermometerSun,
-      title: "Pompa ciepła w cenie",
-      text: "Każdy lokal otrzymuje pompę ciepła w standardzie. Bez dodatkowej dopłaty za urządzenie.",
-    },
-    {
-      icon: Wind,
-      title: "Rekuperator w cenie",
-      text: "Rekuperator również znajduje się w cenie lokalu. Klient nie musi kupować go dodatkowo.",
-    },
-    {
-      icon: ThermometerSun,
-      title: "Ogrzewanie podłogowe",
-      text: "Komfortowe ogrzewanie podłogowe współpracujące z pompą ciepła.",
-    },
-    {
-      icon: Wind,
-      title: "Przygotowanie pod 3 klimatyzatory",
-      text: "Instalacja przygotowana pod późniejszy montaż trzech jednostek klimatyzacji.",
-    },
-    {
-      icon: ShieldCheck,
-      title: "Przygotowanie pod system bezpieczeństwa",
-      text: "Instalacja pod alarm, okablowanie pod kamery zewnętrzne oraz indywidualny wideofon przy bramie.",
-    },
-    {
-      icon: Trees,
-      title: "Zamknięte, kameralne osiedle",
-      text: "Tylko 8 lokali, brama wjazdowa sterowana pilotem oraz własne oświetlenie części wspólnej.",
-    },
-  ];
-
   return (
     <main className="min-h-screen bg-[#f6f3ec] text-[#1f241f] pb-32 md:pb-0">
       {/* WSPÓLNE MENU */}
       <SiteHeader />
+      <NovaDuoStructuredData />
       <MobileHomeWithPrice />
 
       {/* HERO */}
@@ -139,7 +106,7 @@ export default function Page() {
             </h1>
 
             <p className="mt-7 max-w-2xl text-xl font-medium leading-8 text-[#1f3d2b] md:text-2xl">
-              Około 154 m² powierzchni netto.
+              154,02–154,57 m² powierzchni netto.
               <br />
               <strong>Bez skosów.</strong>
               <br />
@@ -147,7 +114,7 @@ export default function Page() {
             </p>
 
             <p className="mt-5 max-w-2xl text-lg leading-8 text-black/65">
-              Garaż w bryle, działka do wyłącznego użytkowania
+              Sześć pokoi, garaż w bryle, działka do wyłącznego użytkowania
               od <strong>255 do 424 m²</strong> oraz
               <strong>
                 {" "}
@@ -185,7 +152,7 @@ export default function Page() {
 
             <div className="mt-9 flex flex-wrap gap-3">
               <span className="rounded-full bg-white/80 px-4 py-2 text-sm font-medium shadow-sm">
-                ok. 154 m² netto
+                154,02–154,57 m² netto
               </span>
 
               <span className="rounded-full bg-[#1f3d2b] px-5 py-2 text-sm font-semibold text-white shadow-sm">
@@ -210,7 +177,7 @@ export default function Page() {
 
             <div className="absolute -bottom-6 left-6 right-6 rounded-[1.5rem] bg-[#1f3d2b]/95 p-5 text-white shadow-xl backdrop-blur md:left-10 md:right-auto md:max-w-sm">
               <div className="text-xs uppercase tracking-[0.2em] text-white/65">
-                Jedna z głównych przewag NovaDuo
+                154,02–154,57 m² netto
               </div>
 
               <div className="mt-2 text-2xl font-semibold">
@@ -218,7 +185,7 @@ export default function Page() {
               </div>
 
               <div className="mt-2 text-sm leading-6 text-white/70">
-                Więcej ustawnej i rzeczywiście użytecznej przestrzeni.
+                Sześć pokoi na dwóch pełnych kondygnacjach.
               </div>
             </div>
           </div>
@@ -232,7 +199,7 @@ export default function Page() {
             <Ruler className="h-7 w-7 text-[#1f3d2b]" />
 
             <div className="mt-5 text-3xl font-semibold">
-              ok. 154 m²
+              154,02–154,57 m²
             </div>
 
             <div className="mt-2 text-sm leading-6 text-black/55">
@@ -287,10 +254,10 @@ export default function Page() {
             </div>
 
             <h2 className="mt-6 text-4xl font-semibold leading-tight tracking-tight md:text-6xl">
-              154 m² to nie tylko liczba.
+              Sześć pokoi na dwóch pełnych kondygnacjach.
               <br />
               <span className="text-[#e7c46a]">
-                Liczy się, jak możesz je wykorzystać.
+                Przestrzeń, którą możesz urządzić bez ograniczeń skosami.
               </span>
             </h2>
 
@@ -399,61 +366,20 @@ export default function Page() {
         </div>
       </section>
 
-      {/* STANDARD */}
-      <section className="border-y border-black/5 bg-white/70 py-20">
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="max-w-4xl">
-            <div className="text-sm uppercase tracking-[0.28em] text-[#1f3d2b]/55">
-              Standard NovaDuo
-            </div>
-
-            <h2 className="mt-4 text-4xl font-semibold tracking-tight md:text-5xl">
-              Podwyższony standard NovaDuo.
-            </h2>
-
-            <p className="mt-5 max-w-3xl text-lg leading-8 text-black/65">
-              Elementy, za które w innych inwestycjach trzeba dopłacać,
-              tutaj są częścią domu.
-            </p>
-          </div>
-
-          <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {standardItems.map((item) => {
-              const Icon = item.icon;
-
-              return (
-                <div
-                  key={item.title}
-                  className="rounded-[2rem] border border-black/5 bg-[#f6f3ec] p-7"
-                >
-                  <Icon className="h-7 w-7 text-[#1f3d2b]" />
-
-                  <h3 className="mt-5 text-xl font-semibold">
-                    {item.title}
-                  </h3>
-
-                  <p className="mt-3 text-sm leading-7 text-black/60">
-                    {item.text}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-
-          <a
-            href="/standard"
-            onClick={() =>
-              trackEvent("click_standard", {
-                location: "standard_section",
-              })
-            }
-            className="mt-10 inline-flex h-12 items-center justify-center rounded-full border border-[#1f3d2b]/20 px-7 font-medium text-[#1f3d2b] transition hover:bg-[#1f3d2b] hover:text-white"
-          >
-            Zobacz pełny standard techniczny
-            <ArrowRight className="ml-2 h-4 w-4" />
-          </a>
-        </div>
-      </section>
+      <NovaDuoStandard showConstruction>
+        <a
+          href="/standard"
+          onClick={() =>
+            trackEvent("click_standard", {
+              location: "standard_section",
+            })
+          }
+          className="mt-6 inline-flex min-h-12 items-center justify-center rounded-full border border-[#1f3d2b]/20 px-5 py-2 font-medium text-[#1f3d2b] transition hover:bg-[#1f3d2b] hover:text-white"
+        >
+          Zobacz pełny standard techniczny
+          <ArrowRight className="ml-2 h-4 w-4 shrink-0" />
+        </a>
+      </NovaDuoStandard>
 
       {/* DZIAŁKI */}
       <section className="mx-auto max-w-7xl px-6 py-20">

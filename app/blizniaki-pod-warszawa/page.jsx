@@ -1,3 +1,5 @@
+import { estateId } from "../../lib/novaduo-schema";
+import { withSocialMetadata } from "../../lib/novaduo-metadata";
 import Link from "next/link";
 import SiteHeader from "../../components/SiteHeader";
 import {
@@ -14,10 +16,9 @@ import {
   Wind,
 } from "lucide-react";
 
-export const metadata = {
-  title: "Bliźniaki pod Warszawą na sprzedaż",
-  description:
-    "Poznaj zabudowę NovaDuo w Pogroszewie pod Warszawą. Zobacz plan osiedla, usytuowanie budynków i układy lokali z garażami.",
+export const metadata = withSocialMetadata({
+  title: "Bliźniaki pod Warszawą z pełnym piętrem",
+  description: "Bliźniaki NovaDuo mają 154,02–154,57 m² netto, pełne piętro bez skosów, ściany międzylokalowe Silka E24S i żelbetowe stropy 18 cm.",
   keywords: [
     "bliźniaki pod Warszawą",
     "bliźniaki pod Warszawą na sprzedaż",
@@ -37,9 +38,8 @@ export const metadata = {
     follow: true,
   },
   openGraph: {
-    title: "Bliźniaki pod Warszawą na sprzedaż | NovaDuo",
-    description:
-      "Poznaj zabudowę NovaDuo w Pogroszewie pod Warszawą. Zobacz plan osiedla, usytuowanie budynków i układy lokali z garażami.",
+    title: "Bliźniaki pod Warszawą z pełnym piętrem | NovaDuo",
+    description: "Bliźniaki NovaDuo mają 154,02–154,57 m² netto, pełne piętro bez skosów, ściany międzylokalowe Silka E24S i żelbetowe stropy 18 cm.",
     url: "https://www.jpjconcept.pl/blizniaki-pod-warszawa",
     siteName: "NovaDuo | JPJ Concept",
     locale: "pl_PL",
@@ -53,12 +53,12 @@ export const metadata = {
       },
     ],
   },
-};
+});
 
 const advantages = [
   {
     icon: Ruler,
-    title: "Około 154 m² netto",
+    title: "154,02–154,57 m² netto",
     description:
       "Przestrzeń zapewniająca wygodny układ pomieszczeń dla całej rodziny.",
   },
@@ -66,7 +66,7 @@ const advantages = [
     icon: Car,
     title: "Garaż w bryle",
     description:
-      "Każdy lokal posiada własny garaż z panelową bramą wyposażoną w napęd.",
+      "Każdy lokal posiada własny garaż z segmentową bramą z napędem sterowanym pilotem.",
   },
   {
     icon: Trees,
@@ -84,10 +84,10 @@ const advantages = [
 
 const standard = [
   "Powietrzna pompa ciepła",
-  "Wentylacja mechaniczna z rekuperacją",
+  "Kompletna wentylacja mechaniczna z odzyskiem ciepła i centralą w cenie",
   "Ogrzewanie podłogowe",
   "Stolarka okienna trzyszybowa",
-  "Brama garażowa z napędem",
+  "Segmentowa brama garażowa sterowana pilotem",
   "Instalacja sieci LAN",
   "Betonowe schody wewnętrzne",
   "Tynki gipsowe",
@@ -180,7 +180,7 @@ const faq = [
   {
     question: "Czy w lokalach przewidziano rekuperację?",
     answer:
-      "Tak. W standardzie przewidziano instalację wentylacji mechanicznej z rekuperacją, stosownie do przeznaczenia pomieszczeń.",
+      "Tak. Cena każdego lokalu obejmuje kompletną wentylację mechaniczną z odzyskiem ciepła wraz z centralą rekuperacji.",
   },
   {
     question: "Gdzie można sprawdzić aktualne ceny?",
@@ -203,20 +203,7 @@ export default function BlizniakiPodWarszawaPage() {
       name: "NovaDuo | JPJ Concept",
       url: "https://www.jpjconcept.pl",
     },
-    about: {
-      "@type": "Residence",
-      name: "NovaDuo",
-      image:
-        "https://www.jpjconcept.pl/images/postprodukcja_0002_Scene-2_upscale01.png",
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "ul. Nowowiejska 58",
-        addressLocality: "Pogroszew",
-        postalCode: "05-850",
-        addressRegion: "mazowieckie",
-        addressCountry: "PL",
-      },
-    },
+    about: { "@id": estateId },
     publisher: {
       "@type": "Organization",
       name: "JPJ Concept Sp. z o.o.",
@@ -456,6 +443,12 @@ export default function BlizniakiPodWarszawaPage() {
             </p>
           </div>
 
+          <div className="mb-7 max-w-3xl rounded-[1.5rem] bg-white/80 p-5 text-sm leading-7 text-black/75">
+            <p>W budynkach dwulokalowych zastosowano ściany międzylokalowe Silka E24S, monolityczne stropy żelbetowe 18 cm i trzyszybową stolarkę okienną. Dwie pełne kondygnacje mieszczą sześć pokoi bez skosów.</p>
+            <Link href="/standard" className="mt-2 inline-block font-semibold text-[#1f3d2b] underline underline-offset-4">
+              Sprawdź wyposażenie i przygotowane instalacje w cenie
+            </Link>
+          </div>
           <div className="grid gap-4 sm:grid-cols-2">
             {standard.map((item) => (
               <div
@@ -477,8 +470,8 @@ export default function BlizniakiPodWarszawaPage() {
             <Wind className="mb-5 h-8 w-8 text-[#1f3d2b]" />
             <h3 className="text-2xl font-semibold">Rekuperacja</h3>
             <p className="mt-3 leading-7 text-black/65">
-              Instalacja wentylacji mechanicznej zapewniająca kontrolowaną
-              wymianę powietrza w pomieszczeniach.
+              Kompletna wentylacja mechaniczna z odzyskiem ciepła
+              wraz z centralą rekuperacji jest w cenie lokalu.
             </p>
           </div>
 

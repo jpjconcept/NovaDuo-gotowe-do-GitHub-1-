@@ -1,3 +1,5 @@
+import { estateId } from "../../lib/novaduo-schema";
+import { withSocialMetadata } from "../../lib/novaduo-metadata";
 import Link from "next/link";
 import SiteHeader from "../../components/SiteHeader";
 import {
@@ -15,10 +17,9 @@ import {
   Wind,
 } from "lucide-react";
 
-export const metadata = {
-  title: "Nowe domy w gminie Ożarów Mazowiecki",
-  description:
-    "Poznaj inwestycję NovaDuo w Pogroszewie, w gminie Ożarów Mazowiecki. Sprawdź lokalizację, dojazd i ofertę lokali z ogrodem.",
+export const metadata = withSocialMetadata({
+  title: "Domy w gminie Ożarów Mazowiecki",
+  description: "Nowe domy NovaDuo w Pogroszewie. 154,02–154,57 m² netto, ściany nośne Ytong 24 cm, pompa ciepła i rekuperacja z centralą w cenie.",
   keywords: [
     "domy Ożarów Mazowiecki",
     "domy na sprzedaż Ożarów Mazowiecki",
@@ -38,9 +39,8 @@ export const metadata = {
     follow: true,
   },
   openGraph: {
-    title: "Nowe domy w gminie Ożarów Mazowiecki | NovaDuo",
-    description:
-      "Poznaj inwestycję NovaDuo w Pogroszewie, w gminie Ożarów Mazowiecki. Sprawdź lokalizację, dojazd i ofertę lokali z ogrodem.",
+    title: "Domy w gminie Ożarów Mazowiecki | NovaDuo",
+    description: "Nowe domy NovaDuo w Pogroszewie. 154,02–154,57 m² netto, ściany nośne Ytong 24 cm, pompa ciepła i rekuperacja z centralą w cenie.",
     url: "https://www.jpjconcept.pl/domy-ozarow-mazowiecki",
     siteName: "NovaDuo | JPJ Concept",
     locale: "pl_PL",
@@ -54,12 +54,12 @@ export const metadata = {
       },
     ],
   },
-};
+});
 
 const advantages = [
   {
     icon: Ruler,
-    title: "Około 154 m² netto",
+    title: "154,02–154,57 m² netto",
     description:
       "Przestronna powierzchnia i funkcjonalny układ pomieszczeń dla całej rodziny.",
   },
@@ -67,7 +67,7 @@ const advantages = [
     icon: Car,
     title: "Garaż w bryle",
     description:
-      "Każdy lokal posiada własny garaż z panelową bramą wyposażoną w napęd.",
+      "Każdy lokal posiada własny garaż z segmentową bramą z napędem sterowanym pilotem.",
   },
   {
     icon: Trees,
@@ -85,10 +85,10 @@ const advantages = [
 
 const standard = [
   "Powietrzna pompa ciepła",
-  "Wentylacja mechaniczna z rekuperacją",
+  "Kompletna wentylacja mechaniczna z odzyskiem ciepła i centralą w cenie",
   "Ogrzewanie podłogowe",
   "Stolarka okienna trzyszybowa",
-  "Brama garażowa z napędem",
+  "Segmentowa brama garażowa sterowana pilotem",
   "Instalacja sieci LAN",
   "Betonowe schody wewnętrzne",
   "Tynki gipsowe",
@@ -181,7 +181,7 @@ const faq = [
   {
     question: "Czy lokale posiadają rekuperację?",
     answer:
-      "Tak. W standardzie przewidziano instalację wentylacji mechanicznej z rekuperacją, stosownie do przeznaczenia pomieszczeń.",
+      "Tak. Cena każdego lokalu obejmuje kompletną wentylację mechaniczną z odzyskiem ciepła wraz z centralą rekuperacji.",
   },
   {
     question: "Gdzie można sprawdzić aktualne ceny?",
@@ -204,20 +204,7 @@ export default function DomyOzarowMazowieckiPage() {
       name: "NovaDuo | JPJ Concept",
       url: "https://www.jpjconcept.pl",
     },
-    about: {
-      "@type": "Residence",
-      name: "NovaDuo",
-      image:
-        "https://www.jpjconcept.pl/images/postprodukcja_0003_Scene-3_upscale01.png",
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "ul. Nowowiejska 58",
-        addressLocality: "Pogroszew",
-        postalCode: "05-850",
-        addressRegion: "mazowieckie",
-        addressCountry: "PL",
-      },
-    },
+    about: { "@id": estateId },
     publisher: {
       "@type": "Organization",
       name: "JPJ Concept Sp. z o.o.",
@@ -488,6 +475,12 @@ export default function DomyOzarowMazowieckiPage() {
             </p>
           </div>
 
+          <div className="mb-7 max-w-3xl rounded-[1.5rem] bg-white/80 p-5 text-sm leading-7 text-black/75">
+            <p>W standardzie lokali są ściany nośne Ytong 24 cm i izolacja elewacji 18 cm. Pod fotowoltaikę przygotowujemy przepust z dachu do kotłowni, układamy przewody i przygotowujemy rozdzielnicę. Panele i falownik są poza zakresem standardu.</p>
+            <Link href="/standard" className="mt-2 inline-block font-semibold text-[#1f3d2b] underline underline-offset-4">
+              Sprawdź wyposażenie i przygotowane instalacje w cenie
+            </Link>
+          </div>
           <div className="grid gap-4 sm:grid-cols-2">
             {standard.map((item) => (
               <div
@@ -509,8 +502,8 @@ export default function DomyOzarowMazowieckiPage() {
             <Wind className="mb-5 h-8 w-8 text-[#1f3d2b]" />
             <h3 className="text-2xl font-semibold">Rekuperacja</h3>
             <p className="mt-3 leading-7 text-black/65">
-              Instalacja wentylacji mechanicznej zapewniająca kontrolowaną
-              wymianę powietrza w pomieszczeniach.
+              Kompletna wentylacja mechaniczna z odzyskiem ciepła
+              wraz z centralą rekuperacji jest w cenie lokalu.
             </p>
           </div>
 
@@ -527,8 +520,7 @@ export default function DomyOzarowMazowieckiPage() {
             <Car className="mb-5 h-8 w-8 text-[#1f3d2b]" />
             <h3 className="text-2xl font-semibold">Własny garaż</h3>
             <p className="mt-3 leading-7 text-black/65">
-              Garaż w bryle każdego lokalu z panelową bramą wyposażoną w
-              napęd.
+              Garaż w bryle każdego lokalu z segmentową bramą z napędem sterowanym pilotem.
             </p>
           </div>
         </div>

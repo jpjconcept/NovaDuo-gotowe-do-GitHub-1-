@@ -1,3 +1,4 @@
+import { cardVisualizationNote } from "../../lib/novaduo-standard";
 import SiteHeader from "../../components/SiteHeader";
 import TrackedDocumentLink from "../../components/TrackedDocumentLink";
 
@@ -258,6 +259,9 @@ export default function DokumentyPage() {
             <p className="mt-5 max-w-3xl text-lg leading-8 text-black/65">
               Wybierz numer lokalu, aby otworzyć jego kartę
               z układem funkcjonalnym i podstawowymi informacjami.
+            </p>
+            <p className="mt-3 text-sm leading-6 text-black/70">
+              {cardVisualizationNote} <a href="/standard" className="font-semibold underline">Zobacz pełny standard techniczny</a>.
             </p>
           </div>
 
