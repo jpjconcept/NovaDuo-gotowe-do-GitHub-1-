@@ -1,4 +1,18 @@
 import {
+  CarFront,
+  Cctv,
+  Fence,
+  KeyRound,
+  Lightbulb,
+  ShieldCheck,
+  Snowflake,
+  Sun,
+  Thermometer,
+  Video,
+  Waves,
+  Wind,
+} from "lucide-react";
+import {
   commonEquipment,
   construction,
   equipmentExclusions,
@@ -6,6 +20,32 @@ import {
   installationPreparation,
   netAreaRange,
 } from "../lib/novaduo-standard";
+
+const installedIcons = [Thermometer, Waves, Wind, Video, CarFront];
+const commonIcons = [Fence, KeyRound, Lightbulb];
+const preparationIcons = [Snowflake, ShieldCheck, Cctv, Sun];
+
+function EquipmentList({ items, icons }) {
+  return (
+    <ul role="list" className="space-y-2 text-sm leading-6 text-black/75">
+      {items.map((item, index) => {
+        const Icon = icons[index];
+
+        return (
+          <li key={item} className="flex items-start gap-3">
+            <Icon
+              aria-hidden="true"
+              size={28}
+              strokeWidth={1.75}
+              className="box-content shrink-0 rounded-lg bg-[#1f3d2b] p-1 text-[#e7c46a]"
+            />
+            <span className="self-center">{item}</span>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
 
 function StandardList({ items }) {
   return (
@@ -20,13 +60,13 @@ export function EquipmentLists({ compact = false }) {
     <div className={compact ? "space-y-5" : "grid gap-5 md:grid-cols-2"}>
       <div>
         <h3 className="mb-3 text-lg font-semibold">Gotowe wyposażenie w cenie</h3>
-        <StandardList items={installedEquipment} />
+        <EquipmentList items={installedEquipment} icons={installedIcons} />
         <h4 className="mb-2 mt-4 font-semibold">Części wspólne osiedla</h4>
-        <StandardList items={commonEquipment} />
+        <EquipmentList items={commonEquipment} icons={commonIcons} />
       </div>
       <div>
         <h3 className="mb-3 text-lg font-semibold">Przygotowane instalacje w cenie</h3>
-        <StandardList items={installationPreparation} />
+        <EquipmentList items={installationPreparation} icons={preparationIcons} />
         <p className="mt-4 text-sm leading-6 text-black/70">{equipmentExclusions}</p>
       </div>
     </div>
