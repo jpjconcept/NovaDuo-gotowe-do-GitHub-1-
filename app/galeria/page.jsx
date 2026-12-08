@@ -44,7 +44,6 @@ const exteriorImages = [
   "/images/postprodukcja_0006_Scene-6_upscale01.png",
   "/images/postprodukcja_0007_Scene-8_upscale01.png",
   "/images/postprodukcja_0008_Scene-9_upscale01.png",
-  "/images/postprodukcja_0009_Scene-10_upscale01.png",
   "/images/postprodukcja_0010_Scene-11_upscale01.png",
 
   "/images/postprodukcja_0003_Scene-27_upscale01.webp",
