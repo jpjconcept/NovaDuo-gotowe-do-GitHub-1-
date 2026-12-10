@@ -40,10 +40,10 @@ const HERO_IMAGES = [
   "/images/04.jpg",
   "/images/05.png",
   "/images/06.jpg",
-  "/images/07.jpg",
+  "/images/07.png",
   "/images/08.jpg",
   "/images/09.jpg",
-  "/images/10.jpg",
+  "/images/10.png",
   "/images/11.jpg",
 ];
 
