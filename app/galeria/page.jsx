@@ -73,7 +73,7 @@ const interiorImages = [
   "/images/02.jpg",
   "/images/03.jpg",
   "/images/04.jpg",
-  "/images/05.jpg",
+  "/images/05.png",
   "/images/06.jpg",
   "/images/07.jpg",
   "/images/08.jpg",
