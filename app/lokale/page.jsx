@@ -756,7 +756,7 @@ export default function LokalePage() {
                   const type = home?.statusType ?? PUBLIC_UNIT_STATUS[hotspot.id] ?? "unknown";
                   const sold = type === "sold";
                   const clearsPanel = PUBLIC_UNIT_STATUS[hotspot.id] === "sold";
-                  const orangeRoof = PUBLIC_UNIT_STATUS[hotspot.id] === "reserved";
+                  const orangeRoof = hotspot.id === "58/7" || PUBLIC_UNIT_STATUS[hotspot.id] === "reserved";
                   const selected = selectedId === hotspot.id;
                   const areaLabel = `${formatArea(getUnitAreas(hotspot.id).netArea)} m² netto`;
 
@@ -793,7 +793,7 @@ export default function LokalePage() {
                         cursor: sold && !clearsPanel
                           ? "not-allowed"
                           : "pointer",
-                        ...getHotspotStyle(type, selected && !clearsPanel),
+                        ...getHotspotStyle(orangeRoof ? "reserved" : type, selected && !clearsPanel),
                         ...(orangeRoof && { backgroundColor: "transparent" }),
                       }}
                       className={`focus:outline-none focus:ring-2 focus:ring-offset-2 ${orangeRoof ? "focus:ring-[#e1841c]" : clearsPanel ? "focus:ring-[#b92d2d]" : "focus:ring-[#1f3d2b]"}`}
