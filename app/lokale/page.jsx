@@ -809,8 +809,10 @@ export default function LokalePage() {
             </p>
             <ul className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
               {NOVADUO_UNIT_IDS.map((id) => {
-                const status = PUBLIC_UNIT_STATUS[id];
+                // 58/7 is marked as reserved on the plan image.
+                const status = id === "58/7" ? "reserved" : PUBLIC_UNIT_STATUS[id];
                 const sold = status === "sold";
+                const reserved = status === "reserved";
                 return (
                   <li key={id} id={`lokal-${id.replace("/", "-")}`} className="scroll-mt-32">
                     <button
@@ -818,10 +820,14 @@ export default function LokalePage() {
                       onMouseEnter={() => selectHome(id)}
                       onFocus={() => selectHome(id)}
                       onClick={() => selectHome(id)}
-                      className={`h-full w-full rounded-xl p-2 text-center text-sm ${sold ? "bg-red-100 text-red-800" : status === "reserved" ? "bg-orange-100 text-orange-900" : "bg-[#f6f3ec]"}`}
+                      className={`h-full w-full rounded-xl p-2 text-center text-sm ${sold ? "bg-red-100 text-red-800" : reserved ? "bg-orange-100 text-orange-900" : "bg-[#f6f3ec]"}`}
                     >
                       <span className="block font-semibold">{sold ? id : `Lokal ${id}`}</span>
-                      {status && <span className="block font-semibold">{getStatusLabel(status)}</span>}
+                      {status && (
+                        <span className={`block font-semibold ${reserved ? "text-black" : ""}`}>
+                          {getStatusLabel(status)}
+                        </span>
+                      )}
                       {!sold && <span className="block">{formatArea(getUnitAreas(id).netArea)} m² netto</span>}
                     </button>
                   </li>
