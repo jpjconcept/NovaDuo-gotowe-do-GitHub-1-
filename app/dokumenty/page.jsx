@@ -1,6 +1,8 @@
 import { cardVisualizationNote } from "../../lib/novaduo-standard";
 import SiteHeader from "../../components/SiteHeader";
 import TrackedDocumentLink from "../../components/TrackedDocumentLink";
+import { PUBLIC_UNIT_STATUS } from "../../lib/novaduo-public-status";
+import { getStatusLabel } from "../../lib/novaduo-units";
 
 import {
   ArrowRight,
@@ -44,8 +46,6 @@ const unitCards = [
   },
   {
     id: "58/5",
-    task: "Zadanie nr 1",
-    href: "/karty-lokali/lokal-58-5.png",
   },
   {
     id: "58/7",
@@ -266,7 +266,12 @@ export default function DokumentyPage() {
           </div>
 
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {unitCards.map((unit) => (
+            {unitCards.map((unit) => PUBLIC_UNIT_STATUS[unit.id] === "sold" ? (
+              <div key={unit.id} className="rounded-[1.75rem] bg-red-100 p-6 text-red-800 shadow-sm">
+                <div className="text-3xl font-semibold">{unit.id}</div>
+                <div className="mt-2 text-sm font-semibold">{getStatusLabel("sold")}</div>
+              </div>
+            ) : (
               <TrackedDocumentLink
                 key={unit.id}
                 href={unit.href}
@@ -283,6 +288,12 @@ export default function DokumentyPage() {
                 <div className="mt-2 text-sm text-black/55">
                   {unit.task}
                 </div>
+
+                {PUBLIC_UNIT_STATUS[unit.id] === "reserved" && (
+                  <div className="mt-2 text-sm font-semibold text-[#9a500d]">
+                    {getStatusLabel("reserved")}
+                  </div>
+                )}
 
                 <div className="mt-6 inline-flex items-center text-sm font-semibold text-[#1f3d2b]">
                   Otwórz kartę

@@ -6,7 +6,9 @@ import SiteHeader from "../../components/SiteHeader";
 import MobileCardViewer from "../../components/MobileCardViewer";
 import { EquipmentLists } from "../../components/NovaDuoStandard";
 import UnitCardCaption from "../../components/UnitCardCaption";
+import NovaDuoSitePlan from "../../components/NovaDuoSitePlan";
 import { getUnitAreas } from "../../lib/novaduo-standard";
+import { PUBLIC_UNIT_STATUS } from "../../lib/novaduo-public-status";
 
 import {
   ArrowLeft,
@@ -138,7 +140,10 @@ function canOpenCard(home) {
 }
 
 function buildHome(unit) {
-  const statusType = getStatusType(unit.status);
+  const statusType = PUBLIC_UNIT_STATUS[unit.id] ?? getStatusType(unit.status);
+  if (PUBLIC_UNIT_STATUS[unit.id] === "sold") {
+    return { id: unit.id, statusType, status: getStatusLabel(statusType) };
+  }
   const { netArea, usableArea } = getUnitAreas(unit.id);
 
   return {
@@ -498,6 +503,8 @@ export default function LokalePage() {
   const [loadState, setLoadState] = useState("loading");
   const [loadAttempt, setLoadAttempt] = useState(0);
   const [selectedId, setSelectedId] = useState(null);
+  const [emptyPanelHeight, setEmptyPanelHeight] = useState(0);
+  const panelRef = useRef(null);
   const [openCardId, setOpenCardId] = useState(null);
   const [isMobile, setIsMobile] = useState(false);
 
@@ -524,6 +531,9 @@ export default function LokalePage() {
 
   const selectedHome =
     homes.find((home) => home.id === selectedId) || null;
+  const selectedPublicStatus = PUBLIC_UNIT_STATUS[selectedId];
+  const panelIsEmpty = selectedPublicStatus === "sold";
+  const isPublicReservation = selectedPublicStatus === "reserved";
 
   const openCardHome =
     homes.find((home) => home.id === openCardId) || null;
@@ -570,6 +580,13 @@ export default function LokalePage() {
   function retryLoadHomes() {
     setLoadState("loading");
     setLoadAttempt((attempt) => attempt + 1);
+  }
+
+  function selectHome(id) {
+    if (PUBLIC_UNIT_STATUS[id] === "sold" && !panelIsEmpty) {
+      setEmptyPanelHeight(panelRef.current?.getBoundingClientRect().height ?? 0);
+    }
+    setSelectedId(id);
   }
 
   function openHomeCard(id) {
@@ -730,88 +747,110 @@ export default function LokalePage() {
           {/* PLAN */}
           <div className="overflow-hidden rounded-[2rem] border border-black/5 bg-white p-4 shadow-xl md:p-6">
             <div className="relative mx-auto w-full overflow-hidden rounded-[1.5rem]">
-              <img
-                src="/images/novaduo-usytuowanie-2026.webp"
-                alt="Plan usytuowania lokali NovaDuo"
-                className="block h-auto w-full"
-              />
+              <NovaDuoSitePlan alt="Plan usytuowania lokali NovaDuo">
+                {HOTSPOTS.map((hotspot) => {
+                  const home = homes.find(
+                    (item) => item.id === hotspot.id
+                  );
 
-              {HOTSPOTS.map((hotspot) => {
-                const home = homes.find(
-                  (item) => item.id === hotspot.id
-                );
+                  const type = home?.statusType ?? PUBLIC_UNIT_STATUS[hotspot.id] ?? "unknown";
+                  const sold = type === "sold";
+                  const clearsPanel = PUBLIC_UNIT_STATUS[hotspot.id] === "sold";
+                  const orangeRoof = PUBLIC_UNIT_STATUS[hotspot.id] === "reserved";
+                  const selected = selectedId === hotspot.id;
+                  const areaLabel = `${formatArea(getUnitAreas(hotspot.id).netArea)} m² netto`;
 
-                const type = home?.statusType ?? "unknown";
-                const sold = type === "sold";
-                const selected = selectedId === hotspot.id;
-                const areaLabel = `${formatArea(getUnitAreas(hotspot.id).netArea)} m² netto`;
-
-                return (
-                  <button
-                    key={hotspot.id}
-                    type="button"
-                    aria-label={`Lokal ${hotspot.id}, ${areaLabel} – ${getStatusLabel(type)}`}
-                    title={`Lokal ${hotspot.id} · ${areaLabel}`}
-                    aria-disabled={sold}
-                    onMouseEnter={() =>
-                      setSelectedId(hotspot.id)
-                    }
-                    onFocus={() =>
-                      setSelectedId(hotspot.id)
-                    }
-                    onClick={() => {
-                      setSelectedId(hotspot.id);
-                      openHomeCard(hotspot.id);
-                    }}
-                    style={{
-                      position: "absolute",
-                      left: hotspot.left,
-                      top: hotspot.top,
-                      width: hotspot.width,
-                      height: hotspot.height,
-                      borderWidth: "2px",
-                      borderStyle: "solid",
-                      borderRadius: "6px",
-                      transition:
-                        "background-color 180ms ease, border-color 180ms ease, opacity 180ms ease",
-                      cursor: sold
-                        ? "not-allowed"
-                        : "pointer",
-                      ...getHotspotStyle(type, selected),
-                    }}
-                    className={`focus:outline-none focus:ring-2 focus:ring-[#1f3d2b] focus:ring-offset-2 ${
-                      sold ? "opacity-85" : ""
-                    }`}
-                  />
-                );
-              })}
+                  return (
+                    <button
+                      key={hotspot.id}
+                      type="button"
+                      aria-label={clearsPanel
+                        ? `${hotspot.id} – ${getStatusLabel(type)}`
+                        : `Lokal ${hotspot.id}, ${areaLabel} – ${getStatusLabel(type)}`}
+                      title={clearsPanel ? undefined : `Lokal ${hotspot.id} · ${areaLabel}`}
+                      aria-disabled={sold && !clearsPanel}
+                      onMouseEnter={() =>
+                        selectHome(hotspot.id)
+                      }
+                      onFocus={() =>
+                        selectHome(hotspot.id)
+                      }
+                      onClick={() => {
+                        selectHome(hotspot.id);
+                        if (!clearsPanel) openHomeCard(hotspot.id);
+                      }}
+                      style={{
+                        position: "absolute",
+                        left: hotspot.left,
+                        top: hotspot.top,
+                        width: hotspot.width,
+                        height: hotspot.height,
+                        borderWidth: "2px",
+                        borderStyle: "solid",
+                        borderRadius: "6px",
+                        transition:
+                          "background-color 180ms ease, border-color 180ms ease, opacity 180ms ease",
+                        cursor: sold && !clearsPanel
+                          ? "not-allowed"
+                          : "pointer",
+                        ...getHotspotStyle(type, selected && !clearsPanel),
+                        ...(orangeRoof && { backgroundColor: "transparent" }),
+                      }}
+                      className={`focus:outline-none focus:ring-2 focus:ring-offset-2 ${orangeRoof ? "focus:ring-[#e1841c]" : clearsPanel ? "focus:ring-[#b92d2d]" : "focus:ring-[#1f3d2b]"}`}
+                    />
+                  );
+                })}
+              </NovaDuoSitePlan>
             </div>
 
             <p className="mt-5 text-center text-sm leading-6 text-black/55">
               Kliknij dostępny lub zarezerwowany lokal,
               aby zobaczyć jego kartę i układ pomieszczeń.
             </p>
-            <dl className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
-              {NOVADUO_UNIT_IDS.map((id) => (
-                <div key={id} id={`lokal-${id.replace("/", "-")}`} className="scroll-mt-32 rounded-xl bg-[#f6f3ec] p-2 text-center text-sm">
-                  <dt className="font-semibold">Lokal {id}</dt>
-                  <dd>{formatArea(getUnitAreas(id).netArea)} m² netto</dd>
-                </div>
-              ))}
-            </dl>
+            <ul className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
+              {NOVADUO_UNIT_IDS.map((id) => {
+                const status = PUBLIC_UNIT_STATUS[id];
+                const sold = status === "sold";
+                return (
+                  <li key={id} id={`lokal-${id.replace("/", "-")}`} className="scroll-mt-32">
+                    <button
+                      type="button"
+                      onMouseEnter={() => selectHome(id)}
+                      onFocus={() => selectHome(id)}
+                      onClick={() => selectHome(id)}
+                      className={`h-full w-full rounded-xl p-2 text-center text-sm ${sold ? "bg-red-100 text-red-800" : status === "reserved" ? "bg-orange-100 text-orange-900" : "bg-[#f6f3ec]"}`}
+                    >
+                      <span className="block font-semibold">{sold ? id : `Lokal ${id}`}</span>
+                      {status && <span className="block font-semibold">{getStatusLabel(status)}</span>}
+                      {!sold && <span className="block">{formatArea(getUnitAreas(id).netArea)} m² netto</span>}
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
 
           {/* PANEL */}
-          <div className="lg:sticky lg:top-40">
-            {loadState !== "ready" || !selectedHome ? (
-              <div className="rounded-[2rem] bg-[#1f3d2b] p-8 text-white shadow-xl">
-                <MapPin className="h-8 w-8 text-[#e7c46a]" />
+          <div
+            id="panel-lokalu"
+            ref={panelRef}
+            className="lg:sticky lg:top-40"
+            style={panelIsEmpty ? { minHeight: emptyPanelHeight } : undefined}
+          >
+            {panelIsEmpty ? null : loadState !== "ready" || !selectedHome ? (
+              <div className={`rounded-[2rem] p-8 shadow-xl ${isPublicReservation ? "bg-white" : "bg-[#1f3d2b] text-white"}`}>
+                <MapPin className={`h-8 w-8 ${isPublicReservation ? "text-orange-700" : "text-[#e7c46a]"}`} />
 
                 <h2 className="mt-6 text-3xl font-semibold">
                   {selectedId ? `Lokal ${selectedId}` : "Wybierz lokal"}
                 </h2>
+                {isPublicReservation && (
+                  <span className="mt-3 inline-block rounded-full bg-orange-100 px-4 py-2 text-sm font-semibold text-orange-900">
+                    {getStatusLabel(selectedPublicStatus)}
+                  </span>
+                )}
 
-                <p className="mt-4 leading-7 text-white/70" role="status">
+                <p className={`mt-4 leading-7 ${isPublicReservation ? "text-black/65" : "text-white/70"}`} role="status">
                   {loadState === "error"
                     ? "Trwa aktualizacja danych. Spróbuj ponownie za chwilę"
                     : loadState === "loading"
