@@ -354,7 +354,7 @@ async function getHistory() {
     const { data, error } = await supabase
       .from("unit_price_history")
       .select(
-        "id, unit_id, old_total_price, new_total_price, changed_at"
+        "id, unit_id, old_total_price, new_total_price, old_status, new_status, changed_at"
       )
       .in("unit_id", IDS)
       .order("changed_at", { ascending: true })
@@ -479,6 +479,26 @@ export async function GET(request) {
       }
     }
 
+    const filterByStatus = date >= "2026-12-12";
+    const statusAtCutoff = new Map();
+
+    if (filterByStatus) {
+      for (const event of history) {
+        if (event.old_status === event.new_status) continue;
+        if (historyTime(event.changed_at) <= cutoff) {
+          statusAtCutoff.set(event.unit_id, event.new_status);
+        }
+      }
+    }
+
+    const available = new Set([
+      "dostepny", "dostepne", "wolny", "wolne", "available",
+    ]);
+    const unavailable = new Set([
+      "rezerwacja", "zarezerwowany", "zarezerwowane", "reserved",
+      "sprzedany", "sprzedane", "sold",
+    ]);
+
     const report = IDS.map(id => {
       const unit = units.get(id);
       const current = latest.get(id);
@@ -508,6 +528,14 @@ export async function GET(request) {
       };
     });
 
+    const offered = filterByStatus ? report.filter(unit => {
+      const status = String(statusAtCutoff.get(unit.id) ?? "")
+        .trim().toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
+      if (available.has(status)) return true;
+      if (unavailable.has(status)) return false;
+      throw new Error("Nieznany status lokalu " + unit.id);
+    }) : report;
+
     // Automatyczny wybór formatu
     // na podstawie daty raportu.
     const legacy = date < NEW_FORMAT;
@@ -517,8 +545,8 @@ export async function GET(request) {
 
     const rows =
       legacy
-        ? report.map(legacyRow)
-        : report.flatMap(newRows);
+        ? offered.map(legacyRow)
+        : offered.flatMap(newRows);
 
     if (
       rows.some(
