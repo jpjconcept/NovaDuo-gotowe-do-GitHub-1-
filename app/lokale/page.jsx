@@ -1,7 +1,7 @@
 
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import SiteHeader from "../../components/SiteHeader";
 import MobileCardViewer from "../../components/MobileCardViewer";
 import { EquipmentLists } from "../../components/NovaDuoStandard";
@@ -210,8 +210,8 @@ function FullscreenCardViewer({
   const [dragging, setDragging] = useState(false);
 
   const [imageSize, setImageSize] = useState({
-    width: 1536,
-    height: 1024,
+    width: 1448,
+    height: 1086,
   });
 
   const [viewportSize, setViewportSize] = useState({
@@ -219,7 +219,7 @@ function FullscreenCardViewer({
     height: 1,
   });
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
@@ -228,15 +228,18 @@ function FullscreenCardViewer({
     };
   }, []);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const element = viewportRef.current;
     if (!element) return;
 
     const updateViewport = () => {
-      setViewportSize({
-        width: Math.max(1, element.clientWidth),
-        height: Math.max(1, element.clientHeight),
-      });
+      const width = Math.max(1, element.clientWidth);
+      const height = Math.max(1, element.clientHeight);
+      setViewportSize((current) =>
+        current.width === width && current.height === height
+          ? current
+          : { width, height }
+      );
     };
 
     updateViewport();
@@ -345,7 +348,7 @@ function FullscreenCardViewer({
       role="dialog"
       aria-modal="true"
       aria-label={`Karta lokalu ${home.id}`}
-      className="fixed inset-0 z-[100] flex h-[100dvh] w-screen flex-col bg-white"
+      className="fixed inset-0 z-[100] flex h-[100dvh] w-full flex-col bg-white"
     >
       <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-black/10 bg-white px-3 py-3 sm:px-6">
         <div className="min-w-0">
@@ -412,7 +415,7 @@ function FullscreenCardViewer({
       <div className="relative min-h-0 flex-1 bg-[#f3f2ed]">
         <div
           ref={viewportRef}
-          className="absolute inset-0 overflow-auto overscroll-contain"
+          className="absolute inset-0 overflow-auto overscroll-contain [scrollbar-width:none]"
           style={{
             cursor:
               zoom > 1
@@ -449,12 +452,14 @@ function FullscreenCardViewer({
               alt={`Karta lokalu ${home.id}`}
               draggable={false}
               onLoad={(event) => {
-                const image = event.currentTarget;
-
-                setImageSize({
-                  width: image.naturalWidth || 1536,
-                  height: image.naturalHeight || 1024,
-                });
+                const { naturalWidth: width, naturalHeight: height } = event.currentTarget;
+                if (width && height) {
+                  setImageSize((current) =>
+                    current.width === width && current.height === height
+                      ? current
+                      : { width, height }
+                  );
+                }
               }}
               style={{
                 display: "block",

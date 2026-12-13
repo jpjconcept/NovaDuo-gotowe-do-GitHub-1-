@@ -2,7 +2,7 @@
 
 import UnitCardCaption from "./UnitCardCaption";
 
-import { useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { Minus, Plus, RotateCcw, X } from "lucide-react";
 
 const MIN_ZOOM = 1;
@@ -30,8 +30,8 @@ export default function MobileCardViewer({ home, onClose }) {
   const lastTap = useRef(null);
 
   const imageSize = useRef({
-    width: 1536,
-    height: 1024,
+    width: 1448,
+    height: 1086,
   });
 
   const fittedSize = useRef({
@@ -100,6 +100,11 @@ export default function MobileCardViewer({ home, onClose }) {
       height: imageSize.current.height * scale,
     };
 
+    if (
+      fittedSize.current.width === nextSize.width &&
+      fittedSize.current.height === nextSize.height
+    ) return;
+
     fittedSize.current = nextSize;
     setSize(nextSize);
 
@@ -151,7 +156,7 @@ export default function MobileCardViewer({ home, onClose }) {
     });
   }
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const previousOverflow = document.body.style.overflow;
 
     document.body.style.overflow = "hidden";
