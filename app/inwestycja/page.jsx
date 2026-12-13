@@ -1,6 +1,7 @@
 import { withSocialMetadata } from "../../lib/novaduo-metadata";
 import NovaDuoStandard from "../../components/NovaDuoStandard";
 import NovaDuoStructuredData from "../../components/NovaDuoStructuredData";
+import NovaDuoSitePlan from "../../components/NovaDuoSitePlan";
 import SiteHeader from "../../components/SiteHeader";
 
 import {
@@ -363,11 +364,9 @@ export default function InwestycjaPage() {
             href="/lokale"
             className="group overflow-hidden rounded-[2rem] bg-[#e4e6d7] p-4"
           >
-            <img
-              src="/images/novaduo_rezerwacje_v2.webp"
-              alt="Plan usytuowania lokali NovaDuo"
-              className="w-full rounded-[1.5rem] object-contain transition duration-500 group-hover:scale-[1.02]"
-            />
+            <div className="overflow-hidden rounded-[1.5rem] transition duration-500 group-hover:scale-[1.02]">
+              <NovaDuoSitePlan alt="Plan usytuowania lokali NovaDuo" />
+            </div>
           </a>
         </div>
       </section>
