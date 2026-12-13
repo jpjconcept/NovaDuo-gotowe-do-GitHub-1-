@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { SCENE_18 } from "@/lib/novaduo-images";
 import { HomeImage, MOBILE_IMAGE_MEDIA, preloadHomeImage, useActiveCarousel } from "./HomeImage";
 
 import {
@@ -26,6 +27,7 @@ const MOBILE_IMAGES = [
   "/images/postprodukcja_0003_Scene-3_upscale01.png",
   "/images/postprodukcja_0004_Scene-4_upscale01.png",
   "/images/postprodukcja_0005_Scene-5_upscale01.png",
+  SCENE_18,
 ];
 
 

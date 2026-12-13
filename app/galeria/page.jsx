@@ -1,6 +1,7 @@
 
 import SiteHeader from "../../components/SiteHeader";
 import GalleryGrid from "./GalleryGrid";
+import { SCENE_18 } from "@/lib/novaduo-images";
 import { Camera, Home, Phone } from "lucide-react";
 
 export const metadata = {
@@ -54,7 +55,7 @@ const exteriorImages = [
   "/images/postprodukcja_0008_Scene-22_upscale01.webp",
   "/images/postprodukcja_0009_Scene-21_upscale01.webp",
   "/images/postprodukcja_0011_Scene-19_upscale01.webp",
-  "/images/postprodukcja_0012_Scene-18_upscale01.webp",
+  SCENE_18,
   "/images/postprodukcja_0013_Scene-17_upscale01.webp",
   "/images/postprodukcja_0014_Scene-16_upscale01.webp",
   "/images/postprodukcja_0015_Scene-15_upscale01.webp",

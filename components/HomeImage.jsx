@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { SCENE_18 } from "@/lib/novaduo-images";
 
 export const MOBILE_IMAGE_MEDIA = "(width < 768px)";
 export const DESKTOP_IMAGE_MEDIA = "(min-width: 768px)";
@@ -27,6 +28,8 @@ function imageSource(src, width) {
 }
 
 function getSrcSet(src, widths) {
+  // Scena 18 ma jeden plik dla wszystkich rozmiarów ekranu.
+  if (src === SCENE_18) return src;
   return widths.map((width) => `${imageSource(src, width)} ${width}w`).join(", ");
 }
 
@@ -42,7 +45,7 @@ export function HomeImage({ src, variant = "content", priority, onLoad, sizes: i
           srcSet={getSrcSet(src, mobileContentWidths)}
           sizes={imageSizes ?? sizes}
         />
-        <img {...props} src={imageSource(src, 880)} srcSet={srcSet} sizes={imageSizes ?? sizes} loading="lazy" decoding="async" />
+        <img {...props} src={src === SCENE_18 ? src : imageSource(src, 880)} srcSet={srcSet} sizes={imageSizes ?? sizes} loading="lazy" decoding="async" />
       </picture>
     );
   }

@@ -1,4 +1,5 @@
 import NovaDuoSitePlan from "../../components/NovaDuoSitePlan";
+import { SCENE_18 } from "../../lib/novaduo-images";
 import { estateId } from "../../lib/novaduo-schema";
 import { withSocialMetadata } from "../../lib/novaduo-metadata";
 import Link from "next/link";
@@ -133,7 +134,7 @@ const galleryImages = [
     alt: "Domy z garażami pod Warszawą",
   },
   {
-    src: "/images/postprodukcja_0004_Scene-4_upscale01.png",
+    src: SCENE_18,
     alt: "Wizualizacja domów NovaDuo z garażami",
   },
   {
