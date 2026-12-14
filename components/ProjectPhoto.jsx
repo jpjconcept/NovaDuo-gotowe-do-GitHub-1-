@@ -15,7 +15,7 @@ export function ProjectPhoto({ photo, sizes = "(min-width: 1024px) 620px, calc(1
 }
 
 const highlights = [
-  exteriors.entrance, exteriors.gardens, exteriors.facade,
+  exteriors.entrance, exteriors.terrace, exteriors.gardens, exteriors.facade,
   exteriors.aerial, exteriors.road, exteriors.courtyard,
   interiors.kitchen, interiors.livingRoom, interiors.diningRoom,
   interiors.openPlan, interiors.bedroom, interiors.bathtub,
