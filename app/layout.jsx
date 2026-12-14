@@ -1,3 +1,4 @@
+import { exteriors } from "@/lib/novaduo-images";
 import "./globals.css";
 import AnalyticsConsent from "./AnalyticsConsent";
 
@@ -56,7 +57,7 @@ export const metadata = {
     type: "website",
     images: [
       {
-        url: "/images/postprodukcja_0000_Scene-1_upscale01.png",
+        url: exteriors.entrance.src,
         alt: "NovaDuo – nowe domy i segmenty w Pogroszewie koło Ożarowa Mazowieckiego i Starych Babic",
       },
     ],
@@ -67,7 +68,7 @@ export const metadata = {
     title:
       "NovaDuo – domy 154,02–154,57 m² netto w Pogroszewie",
     description: projectDescription,
-    images: ["/images/postprodukcja_0000_Scene-1_upscale01.png"],
+    images: [exteriors.entrance.src],
   },
 
   robots: {
@@ -109,7 +110,7 @@ export default function RootLayout({ children }) {
       },
     },
     image:
-      "https://www.jpjconcept.pl/images/postprodukcja_0000_Scene-1_upscale01.png",
+      `https://www.jpjconcept.pl${exteriors.entrance.src}`,
   };
 
   return (

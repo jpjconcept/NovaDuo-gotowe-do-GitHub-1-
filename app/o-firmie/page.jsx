@@ -1,3 +1,5 @@
+import { exteriors } from "@/lib/novaduo-images";
+import { ProjectPhoto } from "@/components/ProjectPhoto";
 import Link from "next/link";
 import SiteHeader from "../../components/SiteHeader";
 import {
@@ -45,7 +47,7 @@ export const metadata = {
     type: "website",
     images: [
       {
-        url: "/images/postprodukcja_0005_Scene-5_upscale01.png",
+        url: exteriors.entrance.src,
         alt: "Inwestycja NovaDuo realizowana przez JPJ Concept w Pogroszewie",
       },
     ],
@@ -293,12 +295,12 @@ export default function OFirmiePage() {
             </div>
           </div>
 
-          <div className="grid gap-4">
+          <div className="grid gap-4 self-center">
             <div className="overflow-hidden rounded-[2rem] shadow-2xl">
-              <img
-                src="/images/postprodukcja_0005_Scene-5_upscale01.png"
-                alt="Inwestycja NovaDuo realizowana przez JPJ Concept w Pogroszewie"
-                className="h-[460px] w-full object-cover"
+              <ProjectPhoto
+                photo={exteriors.driveway}
+                loading="eager"
+                className="aspect-[3/2] w-full object-cover"
               />
             </div>
 
@@ -373,10 +375,9 @@ export default function OFirmiePage() {
       <section id="novaduo" className="scroll-mt-36 bg-[#1f3d2b] py-20 text-white">
         <div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
           <div className="overflow-hidden rounded-[2rem] shadow-2xl">
-            <img
-              src="/images/postprodukcja_0000_Scene-1_upscale01.png"
-              alt="NovaDuo – domy i segmenty w Pogroszewie"
-              className="h-[500px] w-full object-cover"
+            <ProjectPhoto
+              photo={exteriors.facade}
+              className="aspect-[3/2] w-full object-cover"
             />
           </div>
 

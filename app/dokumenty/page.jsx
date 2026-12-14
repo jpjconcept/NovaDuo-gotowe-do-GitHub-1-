@@ -1,3 +1,4 @@
+import { exteriors } from "@/lib/novaduo-images";
 import { cardVisualizationNote } from "../../lib/novaduo-standard";
 import SiteHeader from "../../components/SiteHeader";
 import TrackedDocumentLink from "../../components/TrackedDocumentLink";
@@ -29,7 +30,7 @@ export const metadata = {
     siteName: "NovaDuo",
     locale: "pl_PL",
     type: "website",
-    images: ["/images/postprodukcja_0000_Scene-1_upscale01.png"],
+    images: [exteriors.entrance.src],
   },
 };
 

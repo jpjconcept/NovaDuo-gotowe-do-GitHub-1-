@@ -1,3 +1,4 @@
+import { exteriors } from "@/lib/novaduo-images";
 import { withSocialMetadata } from "../../lib/novaduo-metadata";
 import NovaDuoStructuredData from "../../components/NovaDuoStructuredData";
 export const metadata = withSocialMetadata({
@@ -11,7 +12,7 @@ export const metadata = withSocialMetadata({
     siteName: "NovaDuo",
     locale: "pl_PL",
     type: "website",
-    images: ["/images/postprodukcja_0000_Scene-1_upscale01.png"],
+    images: [exteriors.entrance.src],
   },
 });
 

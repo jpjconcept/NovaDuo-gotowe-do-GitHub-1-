@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ProjectPhoto } from "@/components/ProjectPhoto";
 
 const buttonClass =
   "absolute z-10 inline-flex h-11 w-11 items-center justify-center rounded-full bg-black/55 text-white hover:bg-black/75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
@@ -143,22 +144,21 @@ export default function GalleryGrid({ images, altPrefix }) {
   return (
     <>
       <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
-        {images.map((src, index) => (
+        {images.map((photo, index) => (
           <a
-            key={src}
-            href={src}
+            key={photo.src}
+            href={photo.src}
             target="_blank"
             rel="noopener noreferrer"
             onClick={(event) => open(event, index)}
             className="group overflow-hidden rounded-2xl bg-white shadow-sm transition hover:shadow-lg"
-            aria-label={`Otwórz zdjęcie ${index + 1}`}
+            aria-label={`Otwórz zdjęcie ${index + 1} – ${photo.alt}`}
             aria-haspopup="dialog"
           >
-            <img
-              src={src}
-              alt={`${altPrefix} ${index + 1}`}
-              loading="lazy"
-              className="h-44 w-full object-cover transition duration-500 group-hover:scale-[1.03] sm:h-64 lg:h-72"
+            <ProjectPhoto
+              photo={photo}
+              sizes="(min-width: 1280px) 400px, (min-width: 1024px) 33vw, calc(50vw - 30px)"
+              className="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-[1.03]"
             />
           </a>
         ))}
@@ -186,8 +186,8 @@ export default function GalleryGrid({ images, altPrefix }) {
             {selectedIndex !== null && (
               <img
                 ref={imageRef}
-                src={images[selectedIndex]}
-                alt={`${altPrefix} ${selectedIndex + 1}`}
+                src={images[selectedIndex].src}
+                alt={images[selectedIndex].alt}
                 className="h-full w-full object-contain"
                 style={{ transform: `translate(${view.x}px, ${view.y}px) scale(${view.scale})` }}
                 draggable={false}

@@ -1,3 +1,5 @@
+import { exteriors } from "@/lib/novaduo-images";
+import { ProjectPhoto } from "@/components/ProjectPhoto";
 import SiteHeader from "../../components/SiteHeader";
 
 import {
@@ -29,7 +31,7 @@ export const metadata = {
     siteName: "NovaDuo",
     locale: "pl_PL",
     type: "website",
-    images: ["/images/postprodukcja_0000_Scene-1_upscale01.png"],
+    images: [exteriors.entrance.src],
   },
 };
 
@@ -87,10 +89,10 @@ export default function LokalizacjaPage() {
           </div>
 
           <div className="overflow-hidden rounded-[2rem] shadow-2xl">
-            <img
-              src="/images/postprodukcja_0005_Scene-25_upscale01.webp"
-              alt="NovaDuo w Pogroszewie"
-              className="h-[420px] w-full object-cover md:h-[540px]"
+            <ProjectPhoto
+              photo={exteriors.road}
+              loading="eager"
+              className="aspect-[3/2] w-full object-cover"
             />
           </div>
         </div>

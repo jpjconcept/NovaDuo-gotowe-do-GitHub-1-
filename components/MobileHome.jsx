@@ -1,13 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { SCENE_18 } from "@/lib/novaduo-images";
+import { carouselImages } from "@/lib/novaduo-images";
 import { HomeImage, MOBILE_IMAGE_MEDIA, preloadHomeImage, useActiveCarousel } from "./HomeImage";
 
 import {
   ArrowRight,
   CalendarDays,
   Car,
+  ChevronLeft,
+  ChevronRight,
   Home,
   Mail,
   MapPin,
@@ -16,19 +18,6 @@ import {
   Play,
   Trees,
 } from "lucide-react";
-
-
-const MOBILE_IMAGES = [
-  "/images/1796220974400.png",
-  "/images/1796221293374.jpg",
-  "/images/postprodukcja_0000_Scene-1_upscale01.png",
-  "/images/postprodukcja_0001_Scene-7_upscale01.png",
-  "/images/postprodukcja_0002_Scene-2_upscale01.png",
-  "/images/postprodukcja_0003_Scene-3_upscale01.png",
-  "/images/postprodukcja_0004_Scene-4_upscale01.png",
-  "/images/postprodukcja_0005_Scene-5_upscale01.png",
-  SCENE_18,
-];
 
 
 const PHONE = "+48600397399";
@@ -87,7 +76,7 @@ export default function MobileHome({ minPrice, trackEvent }) {
     const timer = setTimeout(() => {
       setSlide((old) => ({
         previous: old.current,
-        current: (old.current + 1) % MOBILE_IMAGES.length,
+        current: (old.current + 1) % carouselImages.length,
       }));
     }, 3000);
 
@@ -95,9 +84,9 @@ export default function MobileHome({ minPrice, trackEvent }) {
   }, [slide.current, paused, active, started]);
 
   useEffect(() => {
-    if (active && !paused && loadedImage === MOBILE_IMAGES[slide.current]) {
-      const nextIndex = (slide.current + 1) % MOBILE_IMAGES.length;
-      return preloadHomeImage(MOBILE_IMAGES[nextIndex], "mobile");
+    if (active && !paused && loadedImage === carouselImages[slide.current]) {
+      const nextIndex = (slide.current + 1) % carouselImages.length;
+      return preloadHomeImage(carouselImages[nextIndex].src, "mobile");
     }
   }, [active, paused, loadedImage, slide.current]);
 
@@ -105,15 +94,8 @@ export default function MobileHome({ minPrice, trackEvent }) {
     setSlide((old) => ({
       previous: old.current,
       current:
-        (old.current + direction + MOBILE_IMAGES.length) %
-        MOBILE_IMAGES.length,
-    }));
-  };
-
-  const selectSlide = (index) => {
-    setSlide((old) => ({
-      previous: old.current,
-      current: index,
+        (old.current + direction + carouselImages.length) %
+        carouselImages.length,
     }));
   };
 
@@ -169,7 +151,7 @@ export default function MobileHome({ minPrice, trackEvent }) {
       ? new Intl.NumberFormat("pl-PL").format(minPrice)
       : null;
 
-  const currentImage = MOBILE_IMAGES[slide.current];
+  const currentImage = carouselImages[slide.current];
   const isTransitioning = slide.previous !== slide.current;
 
   return (
@@ -178,29 +160,27 @@ export default function MobileHome({ minPrice, trackEvent }) {
       {/* ROTUJĄCE WIZUALIZACJE */}
 
       <div
-        className="relative aspect-[16/10] w-full overflow-hidden bg-[#e4e6d7]"
+        className="relative aspect-[3/2] w-full overflow-hidden bg-[#e4e6d7]"
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
         style={{ touchAction: "pan-y" }}
       >
         {isTransitioning && (
           <HomeImage
-            src={MOBILE_IMAGES[slide.previous]}
+            photo={carouselImages[slide.previous]}
             variant="mobile"
-            alt=""
             aria-hidden="true"
-            className="absolute inset-0 h-full w-full object-cover"
+            className="absolute inset-0 h-full w-full overflow-hidden"
           />
         )}
 
         <HomeImage
-          key={currentImage}
-          src={currentImage}
+          key={currentImage.src}
+          photo={currentImage}
           variant="mobile"
           priority={slide.current === 0}
-          alt={`NovaDuo – wizualizacja inwestycji ${slide.current + 1}`}
           onLoad={() => setLoadedImage(currentImage)}
-          className={`absolute inset-0 h-full w-full object-cover ${
+          className={`absolute inset-0 h-full w-full overflow-hidden ${
             isTransitioning
               ? `transition-opacity duration-700 motion-reduce:transition-none ${
                   loadedImage === currentImage ? "opacity-100" : "opacity-0"
@@ -215,27 +195,16 @@ export default function MobileHome({ minPrice, trackEvent }) {
           154,02–154,57 m² netto
         </div>
 
-        {/* WSKAŹNIKI ZDJĘĆ */}
-
-        <div className="absolute inset-x-12 bottom-1 flex items-center justify-center">
-          {MOBILE_IMAGES.map((image, index) => (
-            <button
-              key={image}
-              type="button"
-              onClick={() => selectSlide(index)}
-              aria-label={`Pokaż zdjęcie ${index + 1}`}
-              aria-pressed={slide.current === index}
-              className="flex h-9 w-7 items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white"
-            >
-              <span
-                className={`h-2 rounded-full transition-all ${
-                  slide.current === index
-                    ? "w-5 bg-white"
-                    : "w-2 bg-white/50"
-                }`}
-              />
-            </button>
-          ))}
+        <div className="absolute bottom-2 left-1/2 flex -translate-x-1/2 items-center rounded-full bg-black/60 text-white">
+          <button type="button" aria-label="Poprzednie zdjęcie" onClick={() => changeSlide(-1)} className="grid h-11 w-11 place-items-center">
+            <ChevronLeft className="h-5 w-5" />
+          </button>
+          <span className="text-sm tabular-nums">
+            {slide.current + 1} / {carouselImages.length}
+          </span>
+          <button type="button" aria-label="Następne zdjęcie" onClick={() => changeSlide(1)} className="grid h-11 w-11 place-items-center">
+            <ChevronRight className="h-5 w-5" />
+          </button>
         </div>
 
         <button
@@ -246,7 +215,7 @@ export default function MobileHome({ minPrice, trackEvent }) {
               ? "Wznów pokaz zdjęć"
               : "Zatrzymaj pokaz zdjęć"
           }
-          className="absolute bottom-2 right-3 flex h-9 w-9 items-center justify-center rounded-full bg-black/60 text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          className="absolute bottom-2 right-3 flex h-11 w-11 items-center justify-center rounded-full bg-black/60 text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
           {paused ? (
             <Play className="h-4 w-4" />

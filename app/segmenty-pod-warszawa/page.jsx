@@ -1,3 +1,5 @@
+import { exteriors, interiors } from "@/lib/novaduo-images";
+import { ProjectPhoto, ProjectGallery } from "@/components/ProjectPhoto";
 import { estateId } from "../../lib/novaduo-schema";
 import { withSocialMetadata } from "../../lib/novaduo-metadata";
 import Link from "next/link";
@@ -41,9 +43,7 @@ export const metadata = withSocialMetadata({
     type: "website",
     images: [
       {
-        url: "/images/postprodukcja_0000_Scene-1_upscale01.png",
-        width: 1200,
-        height: 630,
+        url: exteriors.facade.src,
         alt: "Segmenty NovaDuo pod Warszawą",
       },
     ],
@@ -82,57 +82,6 @@ const standard = [
   "Instalacja sieci LAN",
   "Betonowe schody wewnętrzne",
   "Tynki gipsowe i szlichty cementowe",
-];
-
-const galleryImages = [
-  {
-    src: "/images/postprodukcja_0000_Scene-1_upscale01.png",
-    alt: "Wizualizacja zewnętrzna segmentów NovaDuo pod Warszawą",
-  },
-  {
-    src: "/images/postprodukcja_0001_Scene-7_upscale01.png",
-    alt: "Elewacja inwestycji NovaDuo w Pogroszewie",
-  },
-  {
-    src: "/images/postprodukcja_0002_Scene-2_upscale01.png",
-    alt: "Nowoczesne segmenty NovaDuo z ogrodami",
-  },
-  {
-    src: "/images/postprodukcja_0003_Scene-3_upscale01.png",
-    alt: "Widok inwestycji NovaDuo w Pogroszewie",
-  },
-  {
-    src: "/images/postprodukcja_0004_Scene-4_upscale01.png",
-    alt: "Segmenty z garażami w inwestycji NovaDuo",
-  },
-  {
-    src: "/images/postprodukcja_0005_Scene-5_upscale01.png",
-    alt: "Kameralna zabudowa NovaDuo pod Warszawą",
-  },
-  {
-    src: "/images/postprodukcja_0004_Scene-26_upscale01.webp",
-    alt: "Przykładowa aranżacja salonu w segmencie NovaDuo",
-  },
-  {
-    src: "/images/postprodukcja_0005_Scene-25_upscale01.webp",
-    alt: "Nowoczesne wnętrze lokalu NovaDuo",
-  },
-  {
-    src: "/images/postprodukcja_0006_Scene-24_upscale01.webp",
-    alt: "Przykładowe wykończenie wnętrza NovaDuo",
-  },
-  {
-    src: "/images/postprodukcja_0007_Scene-23_upscale01.webp",
-    alt: "Wizualizacja pomieszczenia w lokalu NovaDuo",
-  },
-  {
-    src: "/images/postprodukcja_0008_Scene-22_upscale01.webp",
-    alt: "Inspiracja wnętrza segmentu NovaDuo",
-  },
-  {
-    src: "/images/postprodukcja_0009_Scene-21_upscale01.webp",
-    alt: "Przykładowa aranżacja domu NovaDuo",
-  },
 ];
 
 const faq = [
@@ -177,7 +126,7 @@ export default function SegmentyPodWarszawaPage() {
       "Nowe segmenty z ogrodem i garażem w Pogroszewie, w gminie Ożarów Mazowiecki.",
     url: "https://www.jpjconcept.pl/segmenty-pod-warszawa",
     image:
-      "https://www.jpjconcept.pl/images/postprodukcja_0000_Scene-1_upscale01.png",
+      `https://www.jpjconcept.pl${exteriors.facade.src}`,
     about: { "@id": estateId },
     publisher: {
       "@type": "Organization",
@@ -258,26 +207,26 @@ export default function SegmentyPodWarszawaPage() {
             </div>
           </div>
 
-          <div className="grid gap-4">
+          <div className="grid gap-4 self-center">
             <div className="overflow-hidden rounded-[2rem] shadow-2xl">
-              <img
-                src="/images/postprodukcja_0000_Scene-1_upscale01.png"
-                alt="Nowe segmenty pod Warszawą – NovaDuo w Pogroszewie"
-                className="h-[460px] w-full object-cover"
+              <ProjectPhoto
+                photo={exteriors.facade}
+                loading="eager"
+                className="aspect-[3/2] w-full object-cover"
               />
             </div>
 
             <div className="grid grid-cols-2 gap-4">
-              <img
-                src="/images/postprodukcja_0004_Scene-26_upscale01.webp"
-                alt="Wnętrze segmentu NovaDuo"
-                className="h-40 w-full rounded-3xl object-cover"
+              <ProjectPhoto
+                photo={interiors.kitchen}
+                sizes="(min-width: 1024px) 300px, calc(50vw - 32px)"
+                className="aspect-[4/3] lg:h-40 w-full rounded-3xl object-cover"
               />
 
-              <img
-                src="/images/postprodukcja_0005_Scene-25_upscale01.webp"
-                alt="Przykładowa aranżacja wnętrza NovaDuo"
-                className="h-40 w-full rounded-3xl object-cover"
+              <ProjectPhoto
+                photo={interiors.livingRoom}
+                sizes="(min-width: 1024px) 300px, calc(50vw - 32px)"
+                className="aspect-[4/3] lg:h-40 w-full rounded-3xl object-cover"
               />
             </div>
           </div>
@@ -533,21 +482,7 @@ export default function SegmentyPodWarszawaPage() {
             </p>
           </div>
 
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {galleryImages.map((image) => (
-              <div
-                key={image.src}
-                className="overflow-hidden rounded-3xl bg-white shadow-md"
-              >
-                <img
-                  src={image.src}
-                  alt={image.alt}
-                  loading="lazy"
-                  className="h-72 w-full object-cover transition duration-500 hover:scale-[1.03]"
-                />
-              </div>
-            ))}
-          </div>
+          <ProjectGallery />
         </div>
       </section>
 

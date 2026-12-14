@@ -1,70 +1,44 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { SCENE_18 } from "@/lib/novaduo-images";
+import { photoSrcSet } from "@/lib/novaduo-images";
 
-export const MOBILE_IMAGE_MEDIA = "(width < 768px)";
+export const MOBILE_IMAGE_MEDIA = "(max-width: 767.98px)";
 export const DESKTOP_IMAGE_MEDIA = "(min-width: 768px)";
-const COMPACT_MOBILE_MEDIA = "(max-width: 480px)";
-const compactWidths = [480, 768];
-const mobileContentWidths = [480, 880];
 
 const imageOptions = {
-  mobile: { media: MOBILE_IMAGE_MEDIA, widths: [480, 768, 1248], sizes: "100vw" },
+  mobile: { media: MOBILE_IMAGE_MEDIA, sizes: "100vw" },
   desktop: {
     media: DESKTOP_IMAGE_MEDIA,
-    widths: [880, 1248],
-    sizes: "(min-width: 1024px) 840px, (min-width: 888px) calc(100vw - 48px), 840px",
-  },
-  content: {
-    widths: [480, 880, 1248],
-    sizes: "(min-width: 1024px) 880px, 100vw",
+    sizes: "(min-width: 1280px) 700px, (min-width: 1024px) 55vw, calc(100vw - 48px)",
   },
 };
 
-function imageSource(src, width) {
-  const filename = src.slice("/images/".length);
-  return `/images/home/${filename}-${width}.webp`;
-}
-
-function getSrcSet(src, widths) {
-  // Scena 18 ma jeden plik dla wszystkich rozmiarów ekranu.
-  if (src === SCENE_18) return src;
-  return widths.map((width) => `${imageSource(src, width)} ${width}w`).join(", ");
-}
-
-export function HomeImage({ src, variant = "content", priority, onLoad, sizes: imageSizes, ...props }) {
-  const { media, widths, sizes } = imageOptions[variant];
-  const srcSet = getSrcSet(src, widths);
-
-  if (!media) {
-    return (
-      <picture className="contents">
-        <source
-          media={MOBILE_IMAGE_MEDIA}
-          srcSet={getSrcSet(src, mobileContentWidths)}
-          sizes={imageSizes ?? sizes}
-        />
-        <img {...props} src={src === SCENE_18 ? src : imageSource(src, 880)} srcSet={srcSet} sizes={imageSizes ?? sizes} loading="lazy" decoding="async" />
-      </picture>
-    );
-  }
+export function HomeImage({ photo, variant, priority, onLoad, className, ...props }) {
+  const { media, sizes } = imageOptions[variant];
+  const srcSet = photoSrcSet(photo.src);
 
   return (
-    <picture className="contents">
-      {variant === "mobile" && (
-        <source media={COMPACT_MOBILE_MEDIA} srcSet={getSrcSet(src, compactWidths)} sizes={sizes} />
+    <div className={className} {...props}>
+      {photo.portrait && (
+        <picture className="contents">
+          <source media={media} srcSet={srcSet} sizes={sizes} />
+          <img alt="" className="absolute inset-0 h-full w-full scale-110 object-cover blur-xl brightness-75" />
+        </picture>
       )}
-      <source media={media} srcSet={srcSet} sizes={sizes} />
-      <img
-        {...props}
-        fetchPriority={priority ? "high" : "auto"}
-        onLoad={onLoad}
-        ref={onLoad && ((image) => {
-          if (image?.complete && image.naturalWidth > 0) onLoad();
-        })}
-      />
-    </picture>
+      <picture className="contents">
+        <source media={media} srcSet={srcSet} sizes={sizes} />
+        <img
+          alt={photo.alt}
+          className={photo.portrait ? "relative h-full w-full object-contain" : "h-full w-full object-cover"}
+          fetchPriority={priority ? "high" : "auto"}
+          onLoad={onLoad}
+          ref={onLoad && ((image) => {
+            if (image?.complete && image.naturalWidth > 0) onLoad();
+          })}
+        />
+      </picture>
+    </div>
   );
 }
 
@@ -88,7 +62,7 @@ export function useActiveCarousel(media) {
 }
 
 export function preloadHomeImage(src, variant) {
-  const { media, widths, sizes } = imageOptions[variant];
+  const { media, sizes } = imageOptions[variant];
   let paintFrame;
   let timer;
   const frame = window.requestAnimationFrame(() => {
@@ -96,13 +70,10 @@ export function preloadHomeImage(src, variant) {
       timer = setTimeout(() => {
         if (document.hidden || !window.matchMedia(media).matches) return;
 
-        const selectedWidths = variant === "mobile" && window.matchMedia(COMPACT_MOBILE_MEDIA).matches
-          ? compactWidths
-          : widths;
         const image = new window.Image();
         image.fetchPriority = "low";
         image.sizes = sizes;
-        image.srcset = getSrcSet(src, selectedWidths);
+        image.srcset = photoSrcSet(src);
       }, 650);
     });
   });

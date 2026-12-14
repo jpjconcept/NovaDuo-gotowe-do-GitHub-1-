@@ -1,3 +1,4 @@
+import { exteriors } from "@/lib/novaduo-images";
 export const metadata = {
   title: "Historia cen lokali",
   description:
@@ -10,7 +11,7 @@ export const metadata = {
     siteName: "NovaDuo",
     locale: "pl_PL",
     type: "website",
-    images: ["/images/postprodukcja_0000_Scene-1_upscale01.png"],
+    images: [exteriors.entrance.src],
   },
 };
 

@@ -1,3 +1,5 @@
+import { exteriors } from "@/lib/novaduo-images";
+import { ProjectPhoto } from "@/components/ProjectPhoto";
 import { withSocialMetadata } from "../../lib/novaduo-metadata";
 import NovaDuoStandard from "../../components/NovaDuoStandard";
 import NovaDuoStructuredData from "../../components/NovaDuoStructuredData";
@@ -28,7 +30,7 @@ export const metadata = withSocialMetadata({
     siteName: "NovaDuo",
     locale: "pl_PL",
     type: "website",
-    images: ["/images/postprodukcja_0000_Scene-1_upscale01.png"],
+    images: [exteriors.entrance.src],
   },
 });
 
@@ -122,10 +124,10 @@ export default function InwestycjaPage() {
           </div>
 
           <div className="overflow-hidden rounded-[2rem] shadow-2xl">
-            <img
-              src="/images/postprodukcja_0000_Scene-1_upscale01.png"
-              alt="Inwestycja NovaDuo w Pogroszewie"
-              className="h-[430px] w-full object-cover md:h-[560px]"
+            <ProjectPhoto
+              photo={exteriors.entrance}
+              loading="eager"
+              className="aspect-[3/2] w-full object-cover"
             />
           </div>
         </div>
@@ -225,10 +227,9 @@ export default function InwestycjaPage() {
           </div>
 
           <div className="overflow-hidden rounded-[2rem] bg-white/5 p-3 shadow-2xl">
-            <img
-              src="/images/postprodukcja_0006_Scene-24_upscale01.webp"
-              alt="Przestrzeń pomiędzy budynkami NovaDuo"
-              className="h-[440px] w-full rounded-[1.5rem] object-cover md:h-[580px]"
+            <ProjectPhoto
+              photo={exteriors.aerial}
+              className="aspect-[3/2] w-full rounded-[1.5rem] object-cover"
             />
           </div>
         </div>
@@ -324,10 +325,9 @@ export default function InwestycjaPage() {
           </div>
 
           <div className="overflow-hidden rounded-[2rem] shadow-xl">
-            <img
-              src="/images/postprodukcja_0005_Scene-25_upscale01.webp"
-              alt="NovaDuo w Pogroszewie"
-              className="h-[380px] w-full object-cover md:h-[460px]"
+            <ProjectPhoto
+              photo={exteriors.road}
+              className="aspect-[3/2] w-full object-cover"
             />
           </div>
         </div>

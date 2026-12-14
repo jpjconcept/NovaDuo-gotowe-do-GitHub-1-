@@ -1,3 +1,5 @@
+import { exteriors } from "@/lib/novaduo-images";
+import { ProjectPhoto } from "@/components/ProjectPhoto";
 import { withSocialMetadata } from "../../lib/novaduo-metadata";
 import NovaDuoStandard from "../../components/NovaDuoStandard";
 import NovaDuoStructuredData from "../../components/NovaDuoStructuredData";
@@ -22,7 +24,7 @@ export const metadata = withSocialMetadata({
     siteName: "NovaDuo",
     locale: "pl_PL",
     type: "website",
-    images: ["/images/postprodukcja_0000_Scene-1_upscale01.png"],
+    images: [exteriors.entrance.src],
   },
 });
 
@@ -91,10 +93,10 @@ export default function StandardPage() {
           </div>
 
           <div className="overflow-hidden rounded-[2rem] shadow-2xl">
-            <img
-              src="/images/postprodukcja_0004_Scene-26_upscale01.webp"
-              alt="Standard NovaDuo"
-              className="h-[430px] w-full object-cover md:h-[560px]"
+            <ProjectPhoto
+              photo={exteriors.facade}
+              loading="eager"
+              className="aspect-[3/2] w-full object-cover"
             />
           </div>
         </div>

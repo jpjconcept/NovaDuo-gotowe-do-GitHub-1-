@@ -1,5 +1,6 @@
+import { exteriors, interiors } from "@/lib/novaduo-images";
+import { ProjectPhoto, ProjectGallery } from "@/components/ProjectPhoto";
 import NovaDuoSitePlan from "../../components/NovaDuoSitePlan";
-import { SCENE_18 } from "../../lib/novaduo-images";
 import { estateId } from "../../lib/novaduo-schema";
 import { withSocialMetadata } from "../../lib/novaduo-metadata";
 import Link from "next/link";
@@ -47,7 +48,7 @@ export const metadata = withSocialMetadata({
     type: "website",
     images: [
       {
-        url: "/images/postprodukcja_0004_Scene-4_upscale01.png",
+        url: exteriors.garages.src,
         alt: "Domy NovaDuo z garażami pod Warszawą",
       },
     ],
@@ -110,57 +111,6 @@ const standard = [
   "Tynki gipsowe",
   "Szlichty cementowe",
   "Drzwi wejściowe klasy C",
-];
-
-const galleryImages = [
-  {
-    src: "/images/postprodukcja_0000_Scene-1_upscale01.png",
-    alt: "Domy NovaDuo z garażami pod Warszawą",
-  },
-  {
-    src: "/images/postprodukcja_0001_Scene-7_upscale01.png",
-    alt: "Kameralna inwestycja NovaDuo w Pogroszewie",
-  },
-  {
-    src: "/images/postprodukcja_0002_Scene-2_upscale01.png",
-    alt: "Nowe domy z garażami w Pogroszewie",
-  },
-  {
-    src: "/images/postprodukcja_0003_Scene-3_upscale01.png",
-    alt: "Domy dwulokalowe NovaDuo z garażami",
-  },
-  {
-    src: "/images/postprodukcja_0004_Scene-4_upscale01.png",
-    alt: "Domy z garażami pod Warszawą",
-  },
-  {
-    src: SCENE_18,
-    alt: "Wizualizacja domów NovaDuo z garażami",
-  },
-  {
-    src: "/images/postprodukcja_0004_Scene-26_upscale01.webp",
-    alt: "Przykładowe wnętrze domu NovaDuo",
-  },
-  {
-    src: "/images/postprodukcja_0005_Scene-25_upscale01.webp",
-    alt: "Nowoczesna aranżacja salonu NovaDuo",
-  },
-  {
-    src: "/images/postprodukcja_0006_Scene-24_upscale01.webp",
-    alt: "Wnętrze domu z garażem NovaDuo",
-  },
-  {
-    src: "/images/postprodukcja_0007_Scene-23_upscale01.webp",
-    alt: "Przykładowa aranżacja lokalu NovaDuo",
-  },
-  {
-    src: "/images/postprodukcja_0008_Scene-22_upscale01.webp",
-    alt: "Inspiracja wykończenia wnętrza NovaDuo",
-  },
-  {
-    src: "/images/postprodukcja_0009_Scene-21_upscale01.webp",
-    alt: "Przestronne wnętrze domu NovaDuo",
-  },
 ];
 
 const faq = [
@@ -325,26 +275,26 @@ export default function DomyZGarazemPodWarszawaPage() {
             </div>
           </div>
 
-          <div className="grid gap-4">
+          <div className="grid gap-4 self-center">
             <div className="overflow-hidden rounded-[2rem] shadow-2xl">
-              <img
-                src="/images/postprodukcja_0004_Scene-4_upscale01.png"
-                alt="Domy NovaDuo z garażami pod Warszawą"
-                className="h-[460px] w-full object-cover"
+              <ProjectPhoto
+                photo={exteriors.garages}
+                loading="eager"
+                className="aspect-[3/2] w-full object-cover"
               />
             </div>
 
             <div className="grid grid-cols-2 gap-4">
-              <img
-                src="/images/postprodukcja_0002_Scene-2_upscale01.png"
-                alt="Nowe domy z garażem w Pogroszewie"
-                className="h-40 w-full rounded-3xl object-cover"
+              <ProjectPhoto
+                photo={exteriors.facade}
+                sizes="(min-width: 1024px) 300px, calc(50vw - 32px)"
+                className="aspect-[4/3] lg:h-40 w-full rounded-3xl object-cover"
               />
 
-              <img
-                src="/images/postprodukcja_0005_Scene-25_upscale01.webp"
-                alt="Przykładowe wnętrze domu NovaDuo"
-                className="h-40 w-full rounded-3xl object-cover"
+              <ProjectPhoto
+                photo={interiors.diningRoom}
+                sizes="(min-width: 1024px) 300px, calc(50vw - 32px)"
+                className="aspect-[4/3] lg:h-40 w-full rounded-3xl object-cover"
               />
             </div>
           </div>
@@ -621,21 +571,7 @@ export default function DomyZGarazemPodWarszawaPage() {
             </p>
           </div>
 
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {galleryImages.map((image) => (
-              <div
-                key={image.src}
-                className="overflow-hidden rounded-3xl bg-white shadow-md"
-              >
-                <img
-                  src={image.src}
-                  alt={image.alt}
-                  loading="lazy"
-                  className="h-72 w-full object-cover transition duration-500 hover:scale-[1.03]"
-                />
-              </div>
-            ))}
-          </div>
+          <ProjectGallery />
         </div>
       </section>
 

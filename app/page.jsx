@@ -1,12 +1,13 @@
 "use client";
 
+import { exteriors, interiors } from "@/lib/novaduo-images";
+import { ProjectPhoto } from "@/components/ProjectPhoto";
 import React, { useState } from "react";
 import NovaDuoStandard from "../components/NovaDuoStandard";
 import NovaDuoStructuredData from "../components/NovaDuoStructuredData";
 import SiteHeader from "../components/SiteHeader";
 import MobileHomeWithPrice from "../components/MobileHomeWithPrice";
 import HomeDesktopCarousel from "../components/HomeDesktopCarousel";
-import { HomeImage } from "../components/HomeImage";
 
 import {
   ArrowRight,
@@ -305,11 +306,9 @@ export default function Page() {
           </div>
 
           <div className="overflow-hidden rounded-[2rem] bg-white/5 p-3 shadow-2xl">
-            <HomeImage
-              src="/images/postprodukcja_0005_Scene-25_upscale01.webp"
-              sizes="(max-width: 767px) calc(100vw - 72px), (min-width: 1024px) 880px, 100vw"
-              alt="NovaDuo – pełnowartościowe piętro bez skosów"
-              className="h-[440px] w-full rounded-[1.5rem] object-cover md:h-[580px]"
+            <ProjectPhoto
+              photo={interiors.bedroom}
+              className="aspect-[3/2] w-full rounded-[1.5rem] object-cover"
             />
           </div>
         </div>
@@ -460,11 +459,9 @@ export default function Page() {
           </div>
 
           <div className="overflow-hidden rounded-[2rem] shadow-xl">
-            <HomeImage
-              src="/images/postprodukcja_0006_Scene-24_upscale01.webp"
-              sizes="(max-width: 767px) calc(100vw - 48px), (min-width: 1024px) 880px, 100vw"
-              alt="NovaDuo w Pogroszewie"
-              className="h-[380px] w-full object-cover md:h-[460px]"
+            <ProjectPhoto
+              photo={exteriors.aerial}
+              className="aspect-[3/2] w-full object-cover"
             />
           </div>
         </div>
