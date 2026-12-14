@@ -7,6 +7,7 @@ export const revalidate = 0;
 const START = "2026-07-23";
 const NEW_FORMAT = "2026-11-11";
 const INITIAL_TIME = `${START} 00:00:00`;
+const STATUS_START = "2026-12-12 00:00:00"; // Europe/Warsaw
 
 const IDS = [
   "58/1", "58/3", "58/5", "58/7",
@@ -200,6 +201,11 @@ function historyTime(value) {
   // Znacznik bez strefy czasowej traktujemy
   // jako lokalny czas zapisany w bazie.
   return text.replace("T", " ").slice(0, 19);
+}
+
+function normalizeStatus(value) {
+  return String(value ?? "")
+    .trim().toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
 }
 
 function validDate(date) {
@@ -479,14 +485,18 @@ export async function GET(request) {
       }
     }
 
-    const filterByStatus = date >= "2026-12-12";
     const statusAtCutoff = new Map();
 
-    if (filterByStatus) {
+    if (cutoff >= STATUS_START) {
       for (const event of history) {
-        if (event.old_status === event.new_status) continue;
-        if (historyTime(event.changed_at) <= cutoff) {
-          statusAtCutoff.set(event.unit_id, event.new_status);
+        const previous = normalizeStatus(event.old_status);
+        const next = normalizeStatus(event.new_status);
+        // Wpis początkowy i sama zmiana ceny nie zmieniają statusu.
+        if (!previous || !next || previous === next) continue;
+
+        const time = historyTime(event.changed_at);
+        if (time >= STATUS_START && time <= cutoff) {
+          statusAtCutoff.set(event.unit_id, next);
         }
       }
     }
@@ -528,13 +538,12 @@ export async function GET(request) {
       };
     });
 
-    const offered = filterByStatus ? report.filter(unit => {
-      const status = String(statusAtCutoff.get(unit.id) ?? "")
-        .trim().toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
-      if (available.has(status)) return true;
+    const offered = report.filter(unit => {
+      const status = statusAtCutoff.get(unit.id);
+      if (status === undefined || available.has(status)) return true;
       if (unavailable.has(status)) return false;
       throw new Error("Nieznany status lokalu " + unit.id);
-    }) : report;
+    });
 
     // Automatyczny wybór formatu
     // na podstawie daty raportu.
