@@ -1,6 +1,7 @@
 "use client";
 
 import { exteriors, interiors } from "@/lib/novaduo-images";
+import ConstructionProgress from "@/components/ConstructionProgress";
 import { ProjectPhoto } from "@/components/ProjectPhoto";
 import React, { useState } from "react";
 import NovaDuoStandard from "../components/NovaDuoStandard";
@@ -466,6 +467,8 @@ export default function Page() {
           </div>
         </div>
       </section>
+
+      <ConstructionProgress />
 
       {/* SEO */}
       <section className="mx-auto max-w-5xl px-6 py-16">

@@ -3,8 +3,8 @@ import { exteriors, interiors, photoSrcSet } from "@/lib/novaduo-images";
 export function ProjectPhoto({ photo, sizes = "(min-width: 1024px) 620px, calc(100vw - 48px)", ...props }) {
   return (
     <img
-      src={photo.src}
-      srcSet={photoSrcSet(photo.src)}
+      src={photo.thumbnail ?? photo.src}
+      srcSet={photo.srcSet ?? photoSrcSet(photo.src)}
       sizes={sizes}
       alt={photo.alt}
       loading="lazy"

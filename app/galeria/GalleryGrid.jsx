@@ -18,7 +18,7 @@ function getPinch(first, second, viewport) {
   };
 }
 
-export default function GalleryGrid({ images, altPrefix }) {
+export default function GalleryGrid({ images, altPrefix, featured = false }) {
   const [selectedIndex, setSelectedIndex] = useState(null);
   const [view, setView] = useState(initialView);
   const dialogRef = useRef(null);
@@ -143,7 +143,10 @@ export default function GalleryGrid({ images, altPrefix }) {
 
   return (
     <>
-      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
+      <div className={featured
+        ? "grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5"
+        : "grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3"
+      }>
         {images.map((photo, index) => (
           <a
             key={photo.src}
@@ -151,13 +154,17 @@ export default function GalleryGrid({ images, altPrefix }) {
             target="_blank"
             rel="noopener noreferrer"
             onClick={(event) => open(event, index)}
-            className="group overflow-hidden rounded-2xl bg-white shadow-sm transition hover:shadow-lg"
+            className={`group overflow-hidden rounded-2xl bg-white shadow-sm transition hover:shadow-lg ${
+              featured && index === 0 ? "col-span-2 sm:col-span-1" : ""
+            }`}
             aria-label={`Otwórz zdjęcie ${index + 1} – ${photo.alt}`}
             aria-haspopup="dialog"
           >
             <ProjectPhoto
               photo={photo}
-              sizes="(min-width: 1280px) 400px, (min-width: 1024px) 33vw, calc(50vw - 30px)"
+              sizes={featured
+                ? `(min-width: 1280px) 398px, (min-width: 640px) 33vw, ${index === 0 ? "calc(100vw - 48px)" : "calc(50vw - 30px)"}`
+                : "(min-width: 1280px) 400px, (min-width: 1024px) 33vw, calc(50vw - 30px)"}
               className="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-[1.03]"
             />
           </a>

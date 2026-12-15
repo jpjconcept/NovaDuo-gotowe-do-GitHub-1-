@@ -1,4 +1,5 @@
 import { exteriors, exteriorImages, interiorImages } from "@/lib/novaduo-images";
+import constructionImages from "@/lib/generated-construction/gallery.json";
 import SiteHeader from "../../components/SiteHeader";
 import GalleryGrid from "./GalleryGrid";
 import { Camera, Home, Phone } from "lucide-react";
@@ -26,11 +27,6 @@ export const metadata = {
     ],
   },
 };
-
-// ZDJĘCIA Z BUDOWY
-// Tutaj będziemy później dodawać rzeczywiste fotografie.
-
-const constructionImages = [];
 
 export default function GaleriaPage() {
   return (
@@ -158,25 +154,10 @@ export default function GaleriaPage() {
           </p>
         </div>
 
-        {constructionImages.length > 0 ? (
-          <GalleryGrid
-            images={constructionImages}
-            altPrefix="Zdjęcie z realizacji NovaDuo"
-          />
-        ) : (
-          <div className="rounded-2xl border border-[#1f3d2b]/10 bg-white p-8 text-center shadow-sm md:p-12">
-            <Camera className="mx-auto h-9 w-9 text-[#1f3d2b]/50" />
-
-            <h3 className="mt-4 text-xl font-semibold text-[#1f3d2b]">
-              Zdjęcia z realizacji inwestycji
-            </h3>
-
-            <p className="mx-auto mt-3 max-w-xl leading-7 text-black/55">
-              Galerię będziemy sukcesywnie uzupełniać
-              o fotografie dokumentujące postęp budowy NovaDuo.
-            </p>
-          </div>
-        )}
+        <GalleryGrid
+          images={constructionImages}
+          altPrefix="Zdjęcia z budowy NovaDuo"
+        />
       </section>
 
       {/* CTA */}

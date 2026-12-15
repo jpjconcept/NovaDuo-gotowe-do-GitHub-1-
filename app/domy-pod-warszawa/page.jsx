@@ -1,5 +1,6 @@
 import { exteriors, interiors } from "@/lib/novaduo-images";
 import { ProjectPhoto, ProjectGallery } from "@/components/ProjectPhoto";
+import ConstructionProgress from "@/components/ConstructionProgress";
 import NovaDuoSitePlan from "../../components/NovaDuoSitePlan";
 import { estateId } from "../../lib/novaduo-schema";
 import { withSocialMetadata } from "../../lib/novaduo-metadata";
@@ -639,6 +640,8 @@ export default function DomyPodWarszawaPage() {
           </div>
         </div>
       </section>
+
+      <ConstructionProgress />
 
       <section
         id="kontakt"
