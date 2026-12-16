@@ -1,5 +1,7 @@
 "use client";
 
+import { trackEvent } from "@/lib/analytics";
+
 import React, { useId, useRef, useState } from "react";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
@@ -26,16 +28,9 @@ export default function SiteHeader() {
       ? "#kontakt-deweloper"
       : "/#kontakt-deweloper";
 
-  const trackEvent = (name, params = {}) => {
-    if (
-      typeof window !== "undefined" &&
-      typeof window.gtag === "function"
-    ) {
-      window.gtag("event", name, params);
-    }
-  };
 
   const handleNavigation = (label, href, location) => {
+    if (href === "/lokale") return;
     trackEvent("click_navigation", {
       navigation_item: label,
       destination: href,
@@ -63,11 +58,11 @@ export default function SiteHeader() {
       }}
     >
 
-      <div className="mx-auto max-w-7xl px-4 md:px-6">
+      <div className="mx-auto max-w-7xl px-4 lg:px-6">
 
         {/* GÓRNY PASEK Z LOGO */}
 
-        <div className="flex items-center justify-between gap-3 py-1.5 md:gap-6 md:py-4">
+        <div className="flex items-center justify-between gap-3 py-1.5 lg:gap-6 lg:py-2">
 
           <a
             href="/"
@@ -84,27 +79,31 @@ export default function SiteHeader() {
             <img
               src="/images/logo-novaduo-96.webp"
               srcSet="/images/logo-novaduo-40.webp 40w, /images/logo-novaduo-80.webp 80w, /images/logo-novaduo-96.webp 96w, /images/logo-novaduo-120.webp 120w, /images/logo-novaduo-192.webp 192w, /images/logo-novaduo-288.webp 288w"
-              sizes="(min-width: 768px) 96px, 40px"
+              sizes="(min-width: 1024px) 64px, 40px"
               width={96}
               height={96}
               alt="NovaDuo"
-              className="h-10 w-auto md:h-24"
+              className="h-10 w-auto lg:h-16"
             />
           </a>
 
-          {/* KONTAKT – WERSJA KOMPUTEROWA */}
+          <div className="ml-auto hidden items-center gap-6 text-sm font-semibold text-[#1f3d2b] lg:flex">
+            <a href="/segmenty-pod-warszawa" className="hover:underline">Segmenty pod Warszawą</a>
+            <a href="/o-firmie" className="hover:underline">O deweloperze</a>
+          </div>
 
           <a
             href={contactHref}
             onClick={() =>
               handleContact("header_desktop")
             }
-            className="hidden shrink-0 items-center justify-center rounded-full bg-[#1f3d2b] px-6 py-3 text-sm font-medium text-white transition hover:bg-[#152b1e] md:inline-flex"
+            className="hidden shrink-0 items-center justify-center rounded-full bg-[#1f3d2b] px-6 py-3 text-sm font-medium text-white transition hover:bg-[#152b1e] lg:inline-flex"
           >
             Kontakt
             <ArrowRight className="ml-2 h-4 w-4" />
           </a>
 
+          <a href="/segmenty-pod-warszawa" className="flex min-h-11 items-center text-center text-sm font-semibold text-[#1f3d2b] lg:hidden">Segmenty pod Warszawą</a>
           {/* PRZYCISK MENU – TELEFON */}
 
           <button
@@ -127,7 +126,7 @@ export default function SiteHeader() {
                 });
               }
             }}
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-black/10 bg-white/70 text-[#1f3d2b] md:hidden"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-black/10 bg-white/70 text-[#1f3d2b] lg:hidden"
           >
             {mobileOpen ? (
               <X aria-hidden="true" className="h-5 w-5" />
@@ -138,14 +137,15 @@ export default function SiteHeader() {
 
         </div>
 
-        {/* MENU KOMPUTEROWE – BEZ ZMIAN */}
+        {/* MENU KOMPUTEROWE */}
 
-        <nav className="hidden items-center justify-center gap-7 border-t border-black/8 py-4 text-sm text-black/65 md:flex">
+        <nav className="hidden items-center justify-center gap-7 border-t border-black/8 py-4 text-sm text-black/65 lg:flex">
 
           {menuItems.map((item) => (
             <a
               key={item.href}
               href={item.href}
+              data-location="header_desktop"
               aria-current={isActive(item.href) ? "page" : undefined}
               onClick={() =>
                 handleNavigation(
@@ -171,14 +171,15 @@ export default function SiteHeader() {
       {/* ROZWIJANE MENU MOBILNE */}
 
       {mobileOpen && (
-        <div id={mobileMenuId} className="max-h-[calc(100dvh-57px)] overflow-y-auto overscroll-contain border-t border-black/10 bg-[#f6f3ec] md:hidden">
+        <div id={mobileMenuId} className="absolute inset-x-0 top-full max-h-[calc(100dvh-57px)] overflow-y-auto overscroll-contain border-t border-black/10 bg-[#f6f3ec] lg:hidden">
 
           <nav className="mx-auto flex max-w-7xl flex-col px-5 py-3">
 
-            {menuItems.map((item) => (
+            {[...menuItems, { label: "O deweloperze", href: "/o-firmie" }].map((item) => (
               <a
                 key={item.href}
                 href={item.href}
+                data-location="header_mobile"
                 aria-current={isActive(item.href) ? "page" : undefined}
                 onClick={() => {
                   handleNavigation(

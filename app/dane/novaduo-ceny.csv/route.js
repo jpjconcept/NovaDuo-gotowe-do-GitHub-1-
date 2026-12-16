@@ -1,4 +1,5 @@
 
+import { publicStatuses, STATUS_DATE } from "@/lib/novaduo-public-status";
 import { supabase } from "@/lib/supabase";
 
 export const dynamic = "force-dynamic";
@@ -538,7 +539,17 @@ export async function GET(request) {
       };
     });
 
+    // Zachowaj archiwalne raporty. Od dnia potwierdzenia oferty stosuj
+    // te same statusy co na planie, uwzględniając czas raportu.
+    const statuses = date >= STATUS_DATE
+      ? publicStatuses(history.filter(event => {
+          const time = historyTime(event.changed_at);
+          return time.slice(0, 10) >= STATUS_DATE && time <= cutoff;
+        }))
+      : null;
+
     const offered = report.filter(unit => {
+      if (statuses) return statuses[unit.id] === "available";
       const status = statusAtCutoff.get(unit.id);
       if (status === undefined || available.has(status)) return true;
       if (unavailable.has(status)) return false;

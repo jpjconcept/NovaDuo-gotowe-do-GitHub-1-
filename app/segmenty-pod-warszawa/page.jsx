@@ -1,3 +1,6 @@
+import ContactForm from "@/components/ContactForm";
+import { getMinimumAvailablePrice } from "@/lib/novaduo-units";
+import { getOffer } from "@/lib/novaduo-offer";
 import { exteriors, interiors } from "@/lib/novaduo-images";
 import { ProjectPhoto, ProjectGallery } from "@/components/ProjectPhoto";
 import ConstructionProgress from "@/components/ConstructionProgress";
@@ -65,7 +68,7 @@ const advantages = [
   {
     icon: Trees,
     title: "Prywatny ogród",
-    description: "Ogrody o powierzchni od około 255 do 424 m².",
+    description: "Teren do wyłącznego użytkowania od 255 do 424 m².",
   },
   {
     icon: Home,
@@ -99,7 +102,7 @@ const faq = [
   {
     question: "Czy każdy lokal posiada ogród?",
     answer:
-      "Tak. Do każdego lokalu przypisana jest przestrzeń ogrodowa przeznaczona do wyłącznego użytkowania. Powierzchnie ogrodów wynoszą od około 255 do 424 m².",
+      "Tak. Do każdego lokalu przypisana jest przestrzeń ogrodowa przeznaczona do wyłącznego użytkowania. Powierzchnia terenu do wyłącznego użytkowania wynosi od 255 do 424 m².",
   },
   {
     question: "Czy segmenty posiadają garaż?",
@@ -118,7 +121,9 @@ const faq = [
   },
 ];
 
-export default function SegmentyPodWarszawaPage() {
+export default async function SegmentyPodWarszawaPage() {
+  const offer = await getOffer();
+  const minPrice = getMinimumAvailablePrice(offer);
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "WebPage",
@@ -172,38 +177,35 @@ export default function SegmentyPodWarszawaPage() {
       <section className="relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_20%,rgba(78,113,76,0.22),transparent_38%),linear-gradient(120deg,#f6f3ec,#e8eadb)]" />
 
-        <div className="relative mx-auto grid max-w-7xl gap-12 px-6 py-20 lg:grid-cols-[1.05fr_0.95fr] lg:py-28">
+        <div className="relative mx-auto grid max-w-7xl gap-7 px-5 py-7 md:grid-cols-2 md:items-center md:py-12 lg:gap-10 lg:py-16">
           <div className="flex flex-col justify-center">
             <div className="mb-6 inline-flex w-fit items-center gap-2 rounded-full border border-[#1f3d2b]/20 bg-white/60 px-4 py-2 text-sm text-[#1f3d2b] shadow-sm">
               <MapPin className="h-4 w-4" />
               Pogroszew, gmina Ożarów Mazowiecki
             </div>
 
-            <h1 className="max-w-4xl text-5xl font-semibold leading-[1.04] tracking-tight md:text-7xl">
+            <h1 className="max-w-4xl text-[clamp(2rem,5vw,4.5rem)] font-semibold leading-[1.06] tracking-tight">
               Nowe segmenty pod Warszawą z ogrodem i garażem
             </h1>
 
-            <p className="mt-7 max-w-2xl text-lg leading-8 text-black/65">
-              NovaDuo to kameralna inwestycja w Pogroszewie, przygotowana dla
-              osób poszukujących przestronnego segmentu pod Warszawą,
-              prywatnego ogrodu, garażu oraz nowoczesnych rozwiązań
-              technicznych.
+            <p className="mt-4 max-w-2xl leading-7 text-black/70 lg:text-lg">
+              6 pokoi na dwóch kondygnacjach, 154,02–154,57 m² netto. W cenie pompa ciepła i kompletna rekuperacja.
             </p>
-
-            <div className="mt-10 flex flex-col gap-4 sm:flex-row">
+            {minPrice && <p className="mt-4 text-xl font-semibold text-[#1f3d2b]">Ceny lokali od {minPrice.toLocaleString("pl-PL")} zł</p>}
+            <div className="mt-5 flex flex-wrap gap-3">
               <a
-                href="#oferta"
+                href="/lokale"
                 className="inline-flex h-12 items-center justify-center rounded-full bg-[#1f3d2b] px-7 text-white transition hover:bg-[#152b1e]"
               >
-                Sprawdź dostępne segmenty
+                Lokale i ceny
                 <ArrowRight className="ml-2 h-4 w-4" />
               </a>
 
               <a
-                href="#galeria"
+                href="#oferta"
                 className="inline-flex h-12 items-center justify-center rounded-full border border-black/20 bg-white/50 px-7"
               >
-                Zobacz galerię
+                Plan osiedla
               </a>
             </div>
           </div>
@@ -212,6 +214,7 @@ export default function SegmentyPodWarszawaPage() {
             <div className="overflow-hidden rounded-[2rem] shadow-2xl">
               <ProjectPhoto
                 photo={exteriors.facade}
+                fetchPriority="high"
                 loading="eager"
                 className="aspect-[3/2] w-full object-cover"
               />
@@ -432,7 +435,7 @@ export default function SegmentyPodWarszawaPage() {
       >
         <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
           <div className="overflow-hidden rounded-[2rem] bg-white shadow-2xl">
-            <NovaDuoSitePlan alt="Plan usytuowania segmentów NovaDuo w Pogroszewie" />
+            <NovaDuoSitePlan offer={offer} alt="Plan usytuowania segmentów NovaDuo w Pogroszewie" />
           </div>
 
           <div>
@@ -446,7 +449,7 @@ export default function SegmentyPodWarszawaPage() {
 
             <p className="mt-6 text-lg leading-8 text-black/65">
               Poszczególne lokale różnią się położeniem oraz wielkością
-              przypisanych ogrodów. Szczegółowe i aktualne ceny, statusy
+              przypisanych terenów. Szczegółowe i aktualne ceny, statusy
               sprzedaży, powierzchnie oraz karty lokali znajdują się w głównej
               ofercie inwestycji NovaDuo.
             </p>
@@ -460,7 +463,7 @@ export default function SegmentyPodWarszawaPage() {
             </Link>
 
             <p className="mt-3 text-sm leading-6 text-black/50">
-              Ten przycisk prowadzi do tabeli cen na głównej stronie NovaDuo.
+              Wybierz numer lokalu, aby zobaczyć cenę i szczegóły.
             </p>
           </div>
         </div>
@@ -561,64 +564,7 @@ export default function SegmentyPodWarszawaPage() {
             </div>
           </div>
 
-          <form
-            action="https://formspree.io/f/mdabrvqe"
-            method="POST"
-            className="rounded-[2rem] bg-white p-8 text-[#1f241f] shadow-2xl"
-          >
-            <input
-              type="hidden"
-              name="source"
-              value="Podstrona: segmenty pod Warszawą"
-            />
-
-            <div className="space-y-4">
-              <input
-                name="name"
-                aria-label="Imię i nazwisko"
-                required
-                className="w-full rounded-2xl border border-black/10 px-5 py-4 placeholder:text-black/55 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f3d2b]"
-                placeholder="Imię i nazwisko"
-              />
-
-              <input
-                name="contact"
-                aria-label="Telefon lub e-mail"
-                required
-                className="w-full rounded-2xl border border-black/10 px-5 py-4 placeholder:text-black/55 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f3d2b]"
-                placeholder="Telefon lub e-mail"
-              />
-
-              <textarea
-                name="message"
-                aria-label="Wiadomość"
-                required
-                className="min-h-32 w-full rounded-2xl border border-black/10 px-5 py-4 placeholder:text-black/55 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f3d2b]"
-                placeholder="Wiadomość"
-              />
-
-              <label className="flex items-start gap-3 text-xs leading-5 text-black/55">
-                <input
-                  type="checkbox"
-                  name="rodo"
-                  required
-                  className="mt-1 h-4 w-4"
-                />
-
-                <span>
-                  Wyrażam zgodę na kontakt telefoniczny lub mailowy w celu
-                  przedstawienia informacji dotyczących inwestycji NovaDuo.
-                </span>
-              </label>
-
-              <button
-                type="submit"
-                className="h-12 w-full rounded-full bg-[#1f3d2b] px-5 font-medium text-white transition hover:bg-[#152b1e]"
-              >
-                Wyślij zapytanie
-              </button>
-            </div>
-          </form>
+          <ContactForm source="Podstrona: segmenty pod Warszawą" />
         </div>
       </section>
 

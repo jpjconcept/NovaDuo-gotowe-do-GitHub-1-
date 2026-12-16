@@ -1,3 +1,5 @@
+import ContactForm from "@/components/ContactForm";
+import { getOffer } from "@/lib/novaduo-offer";
 import { exteriors, interiors } from "@/lib/novaduo-images";
 import { ProjectPhoto, ProjectGallery } from "@/components/ProjectPhoto";
 import ConstructionProgress from "@/components/ConstructionProgress";
@@ -110,7 +112,7 @@ const faq = [
   {
     question: "Czy każdy segment posiada własny ogród?",
     answer:
-      "Tak. Do każdego lokalu przypisana jest przestrzeń ogrodowa przeznaczona do wyłącznego użytkowania. Powierzchnie ogrodów wynoszą od 255 do 424 m².",
+      "Tak. Do każdego lokalu przypisana jest przestrzeń ogrodowa przeznaczona do wyłącznego użytkowania. Powierzchnia terenu do wyłącznego użytkowania wynosi od 255 do 424 m².",
   },
   {
     question: "Czy każdy lokal posiada garaż?",
@@ -125,11 +127,12 @@ const faq = [
   {
     question: "Gdzie można sprawdzić ceny lokali?",
     answer:
-      "Aktualne ceny, statusy sprzedaży, powierzchnie ogrodów, karty lokali oraz historię cen publikujemy na głównej stronie inwestycji NovaDuo.",
+      "Aktualne ceny, statusy sprzedaży, powierzchnie terenów do wyłącznego użytkowania, karty lokali oraz historię cen publikujemy w sekcji „Lokale”.",
   },
 ];
 
-export default function SegmentyPogroszewPage() {
+export default async function SegmentyPogroszewPage() {
+  const offer = await getOffer();
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "WebPage",
@@ -456,7 +459,7 @@ export default function SegmentyPogroszewPage() {
       >
         <div className="mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-2 lg:items-center">
           <div className="overflow-hidden rounded-[2rem] bg-white shadow-2xl">
-            <NovaDuoSitePlan alt="Usytuowanie segmentów NovaDuo w Pogroszewie" />
+            <NovaDuoSitePlan offer={offer} alt="Usytuowanie segmentów NovaDuo w Pogroszewie" />
           </div>
 
           <div>
@@ -470,7 +473,7 @@ export default function SegmentyPogroszewPage() {
 
             <p className="mt-6 text-lg leading-8 text-black/65">
               Lokale różnią się położeniem w inwestycji oraz powierzchnią
-              przypisanych ogrodów. Aktualne ceny, statusy sprzedaży, daty
+              przypisanych terenów. Aktualne ceny, statusy sprzedaży, daty
               obowiązywania cen i karty lokali publikujemy na głównej stronie
               NovaDuo.
             </p>
@@ -484,7 +487,7 @@ export default function SegmentyPogroszewPage() {
             </Link>
 
             <p className="mt-3 text-sm leading-6 text-black/50">
-              Przycisk prowadzi do tabeli cen na głównej stronie inwestycji.
+              Wybierz numer lokalu, aby zobaczyć cenę i szczegóły.
             </p>
           </div>
         </div>
@@ -620,64 +623,7 @@ export default function SegmentyPogroszewPage() {
             </div>
           </div>
 
-          <form
-            action="https://formspree.io/f/mdabrvqe"
-            method="POST"
-            className="rounded-[2rem] bg-white p-8 text-[#1f241f] shadow-2xl"
-          >
-            <input
-              type="hidden"
-              name="source"
-              value="Podstrona: segmenty Pogroszew"
-            />
-
-            <div className="space-y-4">
-              <input
-                name="name"
-                aria-label="Imię i nazwisko"
-                required
-                className="w-full rounded-2xl border border-black/10 px-5 py-4 placeholder:text-black/55 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f3d2b]"
-                placeholder="Imię i nazwisko"
-              />
-
-              <input
-                name="contact"
-                aria-label="Telefon lub e-mail"
-                required
-                className="w-full rounded-2xl border border-black/10 px-5 py-4 placeholder:text-black/55 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f3d2b]"
-                placeholder="Telefon lub e-mail"
-              />
-
-              <textarea
-                name="message"
-                aria-label="Wiadomość"
-                required
-                className="min-h-32 w-full rounded-2xl border border-black/10 px-5 py-4 placeholder:text-black/55 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f3d2b]"
-                placeholder="Wiadomość"
-              />
-
-              <label className="flex items-start gap-3 text-xs leading-5 text-black/55">
-                <input
-                  type="checkbox"
-                  name="rodo"
-                  required
-                  className="mt-1 h-4 w-4"
-                />
-
-                <span>
-                  Wyrażam zgodę na kontakt telefoniczny lub mailowy w celu
-                  przedstawienia informacji dotyczących inwestycji NovaDuo.
-                </span>
-              </label>
-
-              <button
-                type="submit"
-                className="h-12 w-full rounded-full bg-[#1f3d2b] px-5 font-medium text-white transition hover:bg-[#152b1e]"
-              >
-                Wyślij zapytanie
-              </button>
-            </div>
-          </form>
+          <ContactForm source="Podstrona: segmenty Pogroszew" />
         </div>
       </section>
 

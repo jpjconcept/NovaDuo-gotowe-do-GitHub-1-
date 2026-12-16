@@ -1,3 +1,4 @@
+import { getOffer } from "@/lib/novaduo-offer";
 import { exteriors } from "@/lib/novaduo-images";
 import { ProjectPhoto } from "@/components/ProjectPhoto";
 import { withSocialMetadata } from "../../lib/novaduo-metadata";
@@ -34,7 +35,8 @@ export const metadata = withSocialMetadata({
   },
 });
 
-export default function InwestycjaPage() {
+export default async function InwestycjaPage() {
+  const offer = await getOffer();
   const advantages = [
     {
       icon: Home,
@@ -53,7 +55,7 @@ export default function InwestycjaPage() {
     },
     {
       icon: Trees,
-      title: "Działka do wyłącznego użytkowania",
+      title: "Teren do wyłącznego użytkowania",
       text: "Do każdego lokalu przypisana jest własna przestrzeń zewnętrzna do wyłącznego użytkowania o powierzchni od 255 do 424 m².",
     },
     {
@@ -96,13 +98,14 @@ export default function InwestycjaPage() {
               NovaDuo to niewielka inwestycja obejmująca
               <strong> tylko 8 lokali</strong>, zaprojektowana
               dla osób, które szukają przestrzeni domu,
-              własnego garażu, działki oraz większej prywatności.
+              własnego garażu, ogrodu oraz większej prywatności.
             </p>
 
             <p className="mt-4 max-w-2xl leading-7 text-black/60">
               Inwestycja powstaje przy ul. Nowowiejskiej 58
               w Pogroszewie, na granicy gmin Ożarów Mazowiecki
               i Stare Babice.
+              Planowane zakończenie budowy w 2027 r.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -180,7 +183,7 @@ export default function InwestycjaPage() {
             </div>
 
             <div className="mt-2 text-sm leading-6 text-black/55">
-              Działki do wyłącznego użytkowania.
+              Teren do wyłącznego użytkowania.
             </div>
           </div>
         </div>
@@ -347,7 +350,7 @@ export default function InwestycjaPage() {
 
             <p className="mt-6 max-w-2xl text-lg leading-8 text-black/65">
               Na interaktywnym planie możesz sprawdzić aktualną
-              dostępność, powierzchnię netto, cenę, wielkość działki
+              dostępność, powierzchnię netto, cenę, powierzchnię terenu
               do wyłącznego użytkowania oraz kartę konkretnego lokalu.
             </p>
 
@@ -365,7 +368,7 @@ export default function InwestycjaPage() {
             className="group overflow-hidden rounded-[2rem] bg-[#e4e6d7] p-4"
           >
             <div className="overflow-hidden rounded-[1.5rem] transition duration-500 group-hover:scale-[1.02]">
-              <NovaDuoSitePlan alt="Plan usytuowania lokali NovaDuo" />
+              <NovaDuoSitePlan offer={offer} alt="Plan usytuowania lokali NovaDuo" />
             </div>
           </a>
         </div>

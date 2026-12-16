@@ -1,5 +1,7 @@
 "use client";
 
+import { trackEvent } from "@/lib/analytics";
+
 import React, { useState } from "react";
 import SiteHeader from "../../components/SiteHeader";
 
@@ -18,14 +20,6 @@ import {
 export default function FinansowaniePage() {
   const [showFinanceContact, setShowFinanceContact] = useState(false);
 
-  const trackEvent = (name, params = {}) => {
-    if (
-      typeof window !== "undefined" &&
-      typeof window.gtag === "function"
-    ) {
-      window.gtag("event", name, params);
-    }
-  };
 
   return (
     <main className="min-h-screen bg-[#f6f3ec] text-[#1f241f]">
@@ -242,12 +236,7 @@ export default function FinansowaniePage() {
                 <div className="mt-8 space-y-4 rounded-[1.75rem] bg-[#f6f3ec] p-6">
                   <a
                     href="tel:+48882111807"
-                    onClick={() =>
-                      trackEvent("click_phone", {
-                        contact_type: "credit_broker",
-                        page: "finansowanie",
-                      })
-                    }
+                    data-location="finansowanie" data-contact-type="credit_broker"
                     className="flex items-center gap-4 text-lg font-semibold text-[#1f3d2b] transition hover:opacity-70"
                   >
                     <Phone className="h-5 w-5" />
@@ -256,12 +245,7 @@ export default function FinansowaniePage() {
 
                   <a
                     href="mailto:maciej.zielinski@notus.pl"
-                    onClick={() =>
-                      trackEvent("click_email", {
-                        contact_type: "credit_broker",
-                        page: "finansowanie",
-                      })
-                    }
+                    data-location="finansowanie" data-contact-type="credit_broker"
                     className="flex items-center gap-4 break-all text-[#1f3d2b] transition hover:opacity-70"
                   >
                     <Mail className="h-5 w-5 shrink-0" />

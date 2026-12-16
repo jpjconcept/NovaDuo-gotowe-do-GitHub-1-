@@ -1,3 +1,5 @@
+import ContactForm from "@/components/ContactForm";
+import { getOffer } from "@/lib/novaduo-offer";
 import { exteriors, interiors } from "@/lib/novaduo-images";
 import { ProjectPhoto, ProjectGallery } from "@/components/ProjectPhoto";
 import ConstructionProgress from "@/components/ConstructionProgress";
@@ -73,7 +75,7 @@ const advantages = [
     icon: Trees,
     title: "Prywatny ogród",
     description:
-      "Każdy lokal ma również przestrzeń ogrodową do wyłącznego użytkowania od 255 do 424 m².",
+      "Teren do wyłącznego użytkowania od 255 do 424 m².",
   },
   {
     icon: Home,
@@ -138,7 +140,7 @@ const faq = [
   {
     question: "Czy każdy lokal posiada również prywatny ogród?",
     answer:
-      "Tak. Do każdego lokalu przypisana jest przestrzeń ogrodowa przeznaczona do wyłącznego użytkowania. Powierzchnie ogrodów wynoszą od 255 do 424 m².",
+      "Tak. Do każdego lokalu przypisana jest przestrzeń ogrodowa przeznaczona do wyłącznego użytkowania. Powierzchnia terenu do wyłącznego użytkowania wynosi od 255 do 424 m².",
   },
   {
     question: "Jak ogrzewane są budynki?",
@@ -153,11 +155,12 @@ const faq = [
   {
     question: "Gdzie można sprawdzić ceny i dostępność?",
     answer:
-      "Aktualne ceny, statusy sprzedaży, daty obowiązywania cen, powierzchnie ogrodów i karty lokali publikujemy w głównej ofercie inwestycji NovaDuo.",
+      "Aktualne ceny, statusy sprzedaży, daty obowiązywania cen, powierzchnie terenów do wyłącznego użytkowania i karty lokali publikujemy w głównej ofercie inwestycji NovaDuo.",
   },
 ];
 
-export default function DomyZGarazemPodWarszawaPage() {
+export default async function DomyZGarazemPodWarszawaPage() {
+  const offer = await getOffer();
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "WebPage",
@@ -521,7 +524,7 @@ export default function DomyZGarazemPodWarszawaPage() {
       >
         <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
           <div className="overflow-hidden rounded-[2rem] bg-white shadow-2xl">
-            <NovaDuoSitePlan alt="Usytuowanie lokali z garażami NovaDuo" />
+            <NovaDuoSitePlan offer={offer} alt="Usytuowanie lokali z garażami NovaDuo" />
           </div>
 
           <div>
@@ -549,7 +552,7 @@ export default function DomyZGarazemPodWarszawaPage() {
             </Link>
 
             <p className="mt-3 text-sm leading-6 text-black/50">
-              Przycisk prowadzi do tabeli cen na głównej stronie inwestycji.
+              Wybierz numer lokalu, aby zobaczyć cenę i szczegóły.
             </p>
           </div>
         </div>
@@ -726,64 +729,7 @@ export default function DomyZGarazemPodWarszawaPage() {
             </div>
           </div>
 
-          <form
-            action="https://formspree.io/f/mdabrvqe"
-            method="POST"
-            className="rounded-[2rem] bg-white p-8 text-[#1f241f] shadow-2xl"
-          >
-            <input
-              type="hidden"
-              name="source"
-              value="Podstrona: domy z garażem pod Warszawą"
-            />
-
-            <div className="space-y-4">
-              <input
-                name="name"
-                aria-label="Imię i nazwisko"
-                required
-                className="w-full rounded-2xl border border-black/10 px-5 py-4 placeholder:text-black/55 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f3d2b]"
-                placeholder="Imię i nazwisko"
-              />
-
-              <input
-                name="contact"
-                aria-label="Telefon lub e-mail"
-                required
-                className="w-full rounded-2xl border border-black/10 px-5 py-4 placeholder:text-black/55 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f3d2b]"
-                placeholder="Telefon lub e-mail"
-              />
-
-              <textarea
-                name="message"
-                aria-label="Wiadomość"
-                required
-                className="min-h-32 w-full rounded-2xl border border-black/10 px-5 py-4 placeholder:text-black/55 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f3d2b]"
-                placeholder="Wiadomość"
-              />
-
-              <label className="flex items-start gap-3 text-xs leading-5 text-black/55">
-                <input
-                  type="checkbox"
-                  name="rodo"
-                  required
-                  className="mt-1 h-4 w-4"
-                />
-
-                <span>
-                  Wyrażam zgodę na kontakt telefoniczny lub mailowy w celu
-                  przedstawienia informacji dotyczących inwestycji NovaDuo.
-                </span>
-              </label>
-
-              <button
-                type="submit"
-                className="h-12 w-full rounded-full bg-[#1f3d2b] px-5 font-medium text-white transition hover:bg-[#152b1e]"
-              >
-                Wyślij zapytanie
-              </button>
-            </div>
-          </form>
+          <ContactForm source="Podstrona: domy z garażem pod Warszawą" />
         </div>
       </section>
 

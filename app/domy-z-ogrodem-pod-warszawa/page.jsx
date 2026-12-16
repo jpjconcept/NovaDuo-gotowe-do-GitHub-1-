@@ -1,3 +1,5 @@
+import ContactForm from "@/components/ContactForm";
+import { getOffer } from "@/lib/novaduo-offer";
 import { exteriors, interiors } from "@/lib/novaduo-images";
 import { ProjectPhoto, ProjectGallery } from "@/components/ProjectPhoto";
 import ConstructionProgress from "@/components/ConstructionProgress";
@@ -59,7 +61,7 @@ export const metadata = withSocialMetadata({
 const advantages = [
   {
     icon: Trees,
-    title: "Ogrody 255–424 m²",
+    title: "Teren 255–424 m²",
     description:
       "Każdy lokal ma przypisaną przestrzeń ogrodową przeznaczoną do wyłącznego użytkowania.",
   },
@@ -116,9 +118,9 @@ const standard = [
 
 const faq = [
   {
-    question: "Jaką powierzchnię mają ogrody w NovaDuo?",
+    question: "Jak duży teren jest przypisany do lokalu?",
     answer:
-      "Przestrzenie ogrodowe przypisane do poszczególnych lokali mają od 255 do 424 m². Dokładna powierzchnia zależy od wybranego lokalu.",
+      "Tereny do wyłącznego użytkowania mają od 255 do 424 m². Dokładna powierzchnia zależy od wybranego lokalu.",
   },
   {
     question: "Czy ogród jest przeznaczony do wyłącznego użytkowania?",
@@ -153,17 +155,18 @@ const faq = [
   {
     question: "Gdzie można sprawdzić ceny i dostępność?",
     answer:
-      "Aktualne ceny, statusy sprzedaży, daty obowiązywania cen, powierzchnie ogrodów i karty lokali publikujemy w głównej ofercie inwestycji NovaDuo.",
+      "Aktualne ceny, statusy sprzedaży, daty obowiązywania cen, powierzchnie terenów do wyłącznego użytkowania i karty lokali publikujemy w głównej ofercie inwestycji NovaDuo.",
   },
 ];
 
-export default function DomyZOgrodemPodWarszawaPage() {
+export default async function DomyZOgrodemPodWarszawaPage() {
+  const offer = await getOffer();
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "WebPage",
     name: "Domy z ogrodem pod Warszawą – NovaDuo Pogroszew",
     description:
-      "Nowe lokale w budynkach dwulokalowych z prywatnymi ogrodami od 255 do 424 m², garażem, pompą ciepła i rekuperacją.",
+      "Nowe lokale w budynkach dwulokalowych z prywatnymi ogrodami i terenem do wyłącznego użytkowania od 255 do 424 m², garażem, pompą ciepła i rekuperacją.",
     url: "https://www.jpjconcept.pl/domy-z-ogrodem-pod-warszawa",
     inLanguage: "pl-PL",
     isPartOf: {
@@ -253,8 +256,7 @@ export default function DomyZOgrodemPodWarszawaPage() {
             </h1>
 
             <p className="mt-7 max-w-2xl text-lg leading-8 text-black/65">
-              NovaDuo oferuje przestronne lokale z prywatnymi ogrodami od 255
-              do 424 m², garażami oraz nowoczesnymi instalacjami. Inwestycja
+              NovaDuo oferuje przestronne lokale z prywatnymi ogrodami i terenem do wyłącznego użytkowania od 255 do 424 m², garażami oraz nowoczesnymi instalacjami. Inwestycja
               powstaje w Pogroszewie, w gminie Ożarów Mazowiecki.
             </p>
 
@@ -324,7 +326,7 @@ export default function DomyZOgrodemPodWarszawaPage() {
             </p>
 
             <p>
-              Ogrody mają od 255 do 424 m². Dzięki temu mogą pełnić funkcję
+              Teren do wyłącznego użytkowania ma od 255 do 424 m². Ogród może pełnić funkcję
               dodatkowej przestrzeni wypoczynkowej, miejsca zabawy dla dzieci,
               strefy spotkań lub własnego zielonego zakątka.
             </p>
@@ -370,7 +372,7 @@ export default function DomyZOgrodemPodWarszawaPage() {
                 Dla osób, które rozważają zakup większego mieszkania w Warszawie,
                 dom z własnym ogrodem pod Warszawą może oznaczać zupełnie inny
                 sposób korzystania z przestrzeni. W NovaDuo do każdego lokalu
-                przypisana jest prywatna przestrzeń ogrodowa o powierzchni od 255
+                przypisany jest teren do wyłącznego użytkowania o powierzchni od 255
                 do 424 m², a garaż znajduje się bezpośrednio w bryle budynku.
               </p>
 
@@ -411,7 +413,7 @@ export default function DomyZOgrodemPodWarszawaPage() {
               <article className="rounded-3xl border border-black/5 bg-[#f6f3ec] p-7 shadow-sm">
                 <Trees className="mb-5 h-8 w-8 text-[#1f3d2b]" />
                 <h3 className="text-2xl font-semibold">
-                  Prywatny ogród 255–424 m²
+                  Teren 255–424 m²
                 </h3>
                 <p className="mt-3 leading-7 text-black/60">
                   Miejsce na taras, wypoczynek, zabawę dzieci, nasadzenia i własną
@@ -647,7 +649,7 @@ export default function DomyZOgrodemPodWarszawaPage() {
       >
         <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
           <div className="overflow-hidden rounded-[2rem] bg-white shadow-2xl">
-            <NovaDuoSitePlan alt="Usytuowanie lokali i ogrodów NovaDuo" />
+            <NovaDuoSitePlan offer={offer} alt="Usytuowanie lokali i ogrodów NovaDuo" />
           </div>
 
           <div>
@@ -656,13 +658,13 @@ export default function DomyZOgrodemPodWarszawaPage() {
             </div>
 
             <h2 className="text-4xl font-semibold tracking-tight md:text-5xl">
-              Wybierz lokal z odpowiednią powierzchnią ogrodu
+              Porównaj wielkość terenu przy każdym lokalu
             </h2>
 
             <p className="mt-6 text-lg leading-8 text-black/65">
               Poszczególne lokale różnią się położeniem oraz powierzchnią
-              przypisanej przestrzeni ogrodowej. Aktualne ceny, statusy
-              sprzedaży, dokładne powierzchnie ogrodów i karty lokali
+              terenu do wyłącznego użytkowania. Aktualne ceny, statusy
+              sprzedaży, dokładne powierzchnie terenów do wyłącznego użytkowania i karty lokali
               publikujemy w głównej ofercie NovaDuo.
             </p>
 
@@ -670,12 +672,12 @@ export default function DomyZOgrodemPodWarszawaPage() {
               href="/lokale"
               className="mt-8 inline-flex h-12 items-center justify-center rounded-full bg-[#1f3d2b] px-7 text-white transition hover:bg-[#152b1e]"
             >
-              Sprawdź lokale i powierzchnie ogrodów
+              Porównaj lokale i teren
               <ArrowRight className="ml-2 h-4 w-4" />
             </Link>
 
             <p className="mt-3 text-sm leading-6 text-black/50">
-              Przycisk prowadzi do tabeli cen na głównej stronie inwestycji.
+              Wybierz numer lokalu, aby zobaczyć cenę i szczegóły.
             </p>
           </div>
         </div>
@@ -813,7 +815,7 @@ export default function DomyZOgrodemPodWarszawaPage() {
 
             <p className="mt-6 max-w-xl text-lg leading-8 text-white/70">
               Skontaktuj się z nami, aby poznać dostępność lokali, dokładne
-              powierzchnie ogrodów, otrzymać dokumenty lub umówić spotkanie w
+              powierzchnie terenów do wyłącznego użytkowania, otrzymać dokumenty lub umówić spotkanie w
               Pogroszewie.
             </p>
 
@@ -841,64 +843,7 @@ export default function DomyZOgrodemPodWarszawaPage() {
             </div>
           </div>
 
-          <form
-            action="https://formspree.io/f/mdabrvqe"
-            method="POST"
-            className="rounded-[2rem] bg-white p-8 text-[#1f241f] shadow-2xl"
-          >
-            <input
-              type="hidden"
-              name="source"
-              value="Podstrona: domy z ogrodem pod Warszawą"
-            />
-
-            <div className="space-y-4">
-              <input
-                name="name"
-                aria-label="Imię i nazwisko"
-                required
-                className="w-full rounded-2xl border border-black/10 px-5 py-4 placeholder:text-black/55 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f3d2b]"
-                placeholder="Imię i nazwisko"
-              />
-
-              <input
-                name="contact"
-                aria-label="Telefon lub e-mail"
-                required
-                className="w-full rounded-2xl border border-black/10 px-5 py-4 placeholder:text-black/55 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f3d2b]"
-                placeholder="Telefon lub e-mail"
-              />
-
-              <textarea
-                name="message"
-                aria-label="Wiadomość"
-                required
-                className="min-h-32 w-full rounded-2xl border border-black/10 px-5 py-4 placeholder:text-black/55 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f3d2b]"
-                placeholder="Wiadomość"
-              />
-
-              <label className="flex items-start gap-3 text-xs leading-5 text-black/55">
-                <input
-                  type="checkbox"
-                  name="rodo"
-                  required
-                  className="mt-1 h-4 w-4"
-                />
-
-                <span>
-                  Wyrażam zgodę na kontakt telefoniczny lub mailowy w celu
-                  przedstawienia informacji dotyczących inwestycji NovaDuo.
-                </span>
-              </label>
-
-              <button
-                type="submit"
-                className="h-12 w-full rounded-full bg-[#1f3d2b] px-5 font-medium text-white transition hover:bg-[#152b1e]"
-              >
-                Wyślij zapytanie
-              </button>
-            </div>
-          </form>
+          <ContactForm source="Podstrona: domy z ogrodem pod Warszawą" />
         </div>
       </section>
 

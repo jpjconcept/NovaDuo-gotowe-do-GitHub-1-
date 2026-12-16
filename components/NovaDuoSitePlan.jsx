@@ -1,5 +1,4 @@
 import { getStatusLabel } from "../lib/novaduo-units";
-import { PUBLIC_UNIT_STATUS } from "../lib/novaduo-public-status";
 
 // Coordinates in the 900 × 675 reference view of the shared plan.
 const roofs = [
@@ -37,7 +36,16 @@ const roofs = [
   },
 ];
 
-export default function NovaDuoSitePlan({ alt, children }) {
+// Na zdjęciu bazowym część dachów ma nadrukowany dawny status.
+// Nadpisujemy również lokale dostępne, np. po zwolnieniu rezerwacji.
+roofs.push(
+  { id: "58/4", x: 334, y: 151, width: 76, height: 77, shape: "polygon(0 10%, 53% 10%, 53% 0, 100% 0, 100% 100%, 53% 100%, 53% 89%, 0 89%)" },
+  { id: "58/8", x: 490, y: 151, width: 77, height: 77, shape: "polygon(0 10%, 53% 10%, 53% 0, 100% 0, 100% 100%, 53% 100%, 53% 89%, 0 89%)" },
+  { id: "58/1", x: 254, y: 445, width: 77, height: 77, shape: roofs[1].shape },
+  { id: "58/3", x: 334, y: 445, width: 76, height: 77, shape: roofs[3].shape },
+);
+
+export default function NovaDuoSitePlan({ alt, children, offer }) {
   return (
     <div className="relative [container-type:inline-size]">
       <img
@@ -48,9 +56,11 @@ export default function NovaDuoSitePlan({ alt, children }) {
         className="block h-auto w-full"
       />
       {roofs.map(({ id, x, y, width, height, shape }) => {
-        const status = id === "58/7" ? "reserved" : PUBLIC_UNIT_STATUS[id];
-        const sold = status === "sold";
-        const background = sold ? "bg-[#d81515] text-white" : "bg-[#fdd474] text-[#18271b]";
+        const status = offer.find(unit => unit.id === id)?.status;
+        const background = status === "sold" ? "bg-[#d81515] text-white"
+          : status === "reserved" ? "bg-[#fdd474] text-[#18271b]"
+          : status === "available" ? "bg-[#fffdf8] text-[#18271b]"
+          : "bg-stone-200 text-stone-800";
         return (
           <div
             key={id}
@@ -64,9 +74,11 @@ export default function NovaDuoSitePlan({ alt, children }) {
             }}
           >
             <span className="text-[2.25cqw]">{id}</span>
-            <span className={`mt-[0.4cqw] text-[1.14cqw] uppercase ${sold ? "" : "text-[#b5220d]"}`}>
-              {getStatusLabel(status)}
-            </span>
+            {status !== "available" && (
+              <span className={`mt-[0.4cqw] text-[1.14cqw] uppercase ${status === "reserved" ? "text-[#912500]" : ""}`}>
+                {status ? getStatusLabel(status) : "Brak danych"}
+              </span>
+            )}
           </div>
         );
       })}

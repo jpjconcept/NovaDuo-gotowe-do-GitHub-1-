@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { getStatusLabel, getStatusType } from "@/lib/novaduo-units";
+import { publicStatuses, STATUS_DATE } from "@/lib/novaduo-public-status";
 import { supabase } from "@/lib/supabase";
 
 const DISPLAY_ORDER = [
@@ -174,7 +176,7 @@ export default function AdminPage() {
       .select(
         "id, unit_id, old_total_price, new_total_price, old_status, new_status, changed_at"
       )
-      .order("changed_at", { ascending: false });
+      .order("changed_at", { ascending: false }).order("id", { ascending: false });
 
     if (error) {
       throw new Error(error.message);
@@ -204,7 +206,7 @@ export default function AdminPage() {
           .select(
             "id, unit_id, old_total_price, new_total_price, old_status, new_status, changed_at"
           )
-          .order("changed_at", { ascending: false }),
+          .order("changed_at", { ascending: false }).order("id", { ascending: false }),
       ]);
 
       if (unitsResult.error) {
@@ -254,6 +256,15 @@ export default function AdminPage() {
 
     loadData();
   }, [user]);
+
+  // W panelu pozostają faktyczne wartości z bazy. Ujawnij ewentualne
+  // rozbieżności, bez samoczynnego zapisywania czegokolwiek.
+  const published = useMemo(() => {
+    const changes = history.filter(event =>
+      Date.parse(event.changed_at) >= Date.parse(STATUS_DATE + "T00:00:00+01:00")
+    );
+    return publicStatuses(changes.reverse());
+  }, [history]);
 
   const priceHistory = useMemo(
     () =>
@@ -761,6 +772,12 @@ export default function AdminPage() {
                             Sprzedany
                           </option>
                         </select>
+                        {getStatusType(savedUnits[unit.id]?.status) !== published[unit.id] && (
+                          <p className="mt-2 max-w-44 text-xs leading-5 text-amber-900">
+                            Na stronie: <strong>{getStatusLabel(published[unit.id])}</strong>.
+                            W bazie: {savedUnits[unit.id]?.status}.
+                          </p>
+                        )}
                       </td>
 
                       <td className="px-3 py-4 text-right">

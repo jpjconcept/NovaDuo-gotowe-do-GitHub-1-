@@ -1,8 +1,8 @@
+import { getOffer } from "@/lib/novaduo-offer";
 import { exteriors } from "@/lib/novaduo-images";
 import { cardVisualizationNote } from "../../lib/novaduo-standard";
 import SiteHeader from "../../components/SiteHeader";
 import TrackedDocumentLink from "../../components/TrackedDocumentLink";
-import { PUBLIC_UNIT_STATUS } from "../../lib/novaduo-public-status";
 import { getStatusLabel } from "../../lib/novaduo-units";
 
 import {
@@ -47,6 +47,8 @@ const unitCards = [
   },
   {
     id: "58/5",
+    task: "Zadanie nr 1",
+    href: "/karty-lokali/lokal-58-5.png",
   },
   {
     id: "58/7",
@@ -75,7 +77,9 @@ const unitCards = [
   },
 ];
 
-export default function DokumentyPage() {
+export default async function DokumentyPage() {
+  const offer = await getOffer();
+  const statuses = Object.fromEntries(offer.map(unit => [unit.id, unit.status]));
   return (
     <main className="min-h-screen bg-[#f6f3ec] text-[#1f241f]">
       <SiteHeader />
@@ -267,7 +271,8 @@ export default function DokumentyPage() {
           </div>
 
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {unitCards.map((unit) => PUBLIC_UNIT_STATUS[unit.id] === "sold" ? (
+            {!offer.length && <p role="status">Nie udało się potwierdzić dostępności. <a className="underline" href="/dokumenty">Spróbuj ponownie</a></p>}
+            {offer.length > 0 && unitCards.map((unit) => statuses[unit.id] === "sold" ? (
               <div key={unit.id} className="rounded-[1.75rem] bg-red-100 p-6 text-red-800 shadow-sm">
                 <div className="text-3xl font-semibold">{unit.id}</div>
                 <div className="mt-2 text-sm font-semibold">{getStatusLabel("sold")}</div>
@@ -290,11 +295,11 @@ export default function DokumentyPage() {
                   {unit.task}
                 </div>
 
-                {PUBLIC_UNIT_STATUS[unit.id] === "reserved" && (
+                {statuses[unit.id] === "reserved" ? (
                   <div className="mt-2 text-sm font-semibold text-[#9a500d]">
                     {getStatusLabel("reserved")}
                   </div>
-                )}
+                ) : <div className="mt-2 text-sm font-semibold text-[#1f3d2b]">Dostępny</div>}
 
                 <div className="mt-6 inline-flex items-center text-sm font-semibold text-[#1f3d2b]">
                   Otwórz kartę
@@ -393,8 +398,7 @@ export default function DokumentyPage() {
             </h3>
 
             <p className="mt-3 text-sm leading-7 text-white/65">
-              Plik z aktualnymi danymi dotyczącymi cen
-              i parametrów lokali NovaDuo.
+              Ceny dostępnych lokali. Każdy lokal ma dwa wpisy, po jednym dla każdego udziału drogowego.
             </p>
 
             <span className="mt-6 inline-flex items-center text-sm font-semibold text-[#e7c46a]">

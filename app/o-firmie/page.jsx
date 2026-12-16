@@ -105,7 +105,7 @@ const offerLinks = [
     href: "/domy-z-ogrodem-pod-warszawa",
     eyebrow: "Prywatna zieleń",
     title: "Domy z ogrodem",
-    text: "Ogrody od 255 do 424 m² przeznaczone do wyłącznego użytkowania.",
+    text: "Teren do wyłącznego użytkowania od 255 do 424 m².",
   },
   {
     href: "/domy-z-garazem-pod-warszawa",
@@ -140,7 +140,7 @@ const faq = [
   {
     question: "Gdzie można sprawdzić aktualne ceny NovaDuo?",
     answer:
-      "Aktualne ceny, statusy sprzedaży, powierzchnie lokali, ogrody i historię cen publikujemy na głównej stronie inwestycji NovaDuo.",
+      "Aktualne ceny, statusy sprzedaży, powierzchnie lokali, przypisane tereny i historię cen znajdziesz w sekcjach „Lokale” oraz „Ceny i historia cen”.",
   },
 ];
 
@@ -391,7 +391,7 @@ export default function OFirmiePage() {
 
             <p className="mt-6 text-lg leading-8 text-white/70">
               NovaDuo powstaje w spokojnej części Pogroszewa. Lokale oferują
-              154,02–154,57 m² powierzchni netto, garaż w bryle budynku oraz prywatne ogrody
+              154,02–154,57 m² powierzchni netto, garaż w bryle budynku oraz teren do wyłącznego użytkowania
               o powierzchni od 255 do 424 m².
             </p>
 
@@ -634,7 +634,7 @@ export default function OFirmiePage() {
               href="/#kontakt-deweloper"
               className="mt-3 inline-flex h-12 w-full items-center justify-center rounded-full border border-black/15 px-6"
             >
-              Formularz kontaktowy
+              Kontakt z deweloperem
             </Link>
           </div>
         </div>

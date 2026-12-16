@@ -1,6 +1,4 @@
-"use client";
-
-import { useEffect, useMemo, useState } from "react";
+import { connection } from "next/server";
 import SiteHeader from "../../components/SiteHeader";
 
 import {
@@ -71,89 +69,50 @@ function polishDate(value) {
   );
 }
 
-export default function PriceHistoryPage() {
-  const [history, setHistory] = useState([]);
-  const [message, setMessage] = useState(
-    "Wczytywanie historii cen..."
-  );
+export default async function PriceHistoryPage() {
+  await connection();
+  const { data: history, error } = await supabase
+    .from("unit_price_history")
+    .select("id, unit_id, old_total_price, new_total_price, changed_at")
+    .in("unit_id", DISPLAY_ORDER)
+    .gte("changed_at", INITIAL_DATE + "T00:00:00+02:00")
+    .order("changed_at", { ascending: false })
+    .order("id", { ascending: false })
+    .abortSignal(AbortSignal.timeout(6000));
 
-  useEffect(() => {
-    let active = true;
+  const initialRows = DISPLAY_ORDER.map((unitId) => ({
+    key: `initial-${unitId}`,
+    unitId,
+    date: INITIAL_DATE,
+    oldPrice: null,
+    newPrice: INITIAL_PRICES[unitId],
+    kind: "Cena początkowa",
+  }));
 
-    async function loadHistory() {
-      const { data, error } = await supabase
-        .from("unit_price_history")
-        .select(
-          "id, unit_id, old_total_price, new_total_price, changed_at"
-        )
-        .gte("changed_at", `${INITIAL_DATE}T00:00:00`)
-        .order("changed_at", { ascending: true });
-
-      if (!active) {
-        return;
-      }
-
-      if (error) {
-        setMessage(
-          `Nie udało się pobrać historii cen: ${error.message}`
-        );
-        return;
-      }
-
-      setHistory(data ?? []);
-      setMessage("");
-    }
-
-    loadHistory();
-
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  const rows = useMemo(() => {
-    const initialRows = DISPLAY_ORDER.map((unitId) => ({
-      key: `initial-${unitId}`,
-      unitId,
-      date: INITIAL_DATE,
-      oldPrice: null,
-      newPrice: INITIAL_PRICES[unitId],
-      kind: "Cena początkowa",
+  const changedRows = (history ?? [])
+    .filter(
+      (entry) =>
+        entry.old_total_price !== null &&
+        Number(entry.old_total_price) !==
+          Number(entry.new_total_price)
+    )
+    .map((entry) => ({
+      key: entry.id,
+      unitId: entry.unit_id,
+      date: new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Warsaw" }).format(new Date(entry.changed_at)),
+      oldPrice: Number(entry.old_total_price),
+      newPrice: Number(entry.new_total_price),
+      kind: "Zmiana ceny",
     }));
 
-    const changedRows = history
-      .filter(
-        (entry) =>
-          entry.old_total_price !== null &&
-          Number(entry.old_total_price) !==
-            Number(entry.new_total_price)
-      )
-      .map((entry) => ({
-        key: entry.id,
-        unitId: entry.unit_id,
-        date: entry.changed_at.slice(0, 10),
-        oldPrice: Number(entry.old_total_price),
-        newPrice: Number(entry.new_total_price),
-        kind: "Zmiana ceny",
-      }));
-
-    return [...initialRows, ...changedRows].sort((a, b) => {
-      const dateResult = a.date.localeCompare(b.date);
-
-      if (dateResult !== 0) {
-        return dateResult;
-      }
-
-      return (
-        DISPLAY_ORDER.indexOf(a.unitId) -
-        DISPLAY_ORDER.indexOf(b.unitId)
-      );
-    });
-  }, [history]);
-
-  const changedRowsCount = rows.filter(
-    (row) => row.kind === "Zmiana ceny"
-  ).length;
+  // Najnowszy wpis otrzymuje stały adres lokalu, starsze mają własne identyfikatory.
+  const seen = new Set();
+  const rows = error ? [] : [...changedRows, ...initialRows].map(row => {
+    const anchor = "lokal-" + row.unitId.replace("/", "-");
+    const id = seen.has(anchor) ? anchor + "-" + row.key.replace("/", "-") : anchor;
+    seen.add(anchor);
+    return { ...row, id };
+  });
 
   return (
     <main className="min-h-screen bg-[#f6f3ec] text-[#1f241f]">
@@ -182,7 +141,7 @@ export default function PriceHistoryPage() {
             <p className="mt-7 max-w-3xl text-lg leading-8 text-black/65">
               Publikujemy historię cen lokali od rozpoczęcia
               raportowania, czyli od 23 lipca 2026 r.
-              Poniższa tabela pokazuje ceny początkowe
+              Poniższe zestawienie pokazuje ceny początkowe
               oraz późniejsze rzeczywiste zmiany cen.
             </p>
 
@@ -238,12 +197,11 @@ export default function PriceHistoryPage() {
             <FileSpreadsheet className="h-7 w-7 text-[#e7c46a]" />
 
             <div className="mt-5 text-3xl font-semibold">
-              {changedRowsCount}
+              {error ? "—" : changedRows.length}
             </div>
 
             <p className="mt-2 text-sm leading-6 text-white/65">
-              Zarejestrowanych zmian cen
-              od początku raportowania.
+              Liczba zmian cen od początku raportowania.
             </p>
           </div>
         </div>
@@ -256,7 +214,7 @@ export default function PriceHistoryPage() {
 
           <div className="leading-7 text-black/65">
             <strong className="text-[#1f3d2b]">
-              Jak czytać tabelę?
+              Jak czytać historię?
             </strong>
 
             <p className="mt-2">
@@ -282,53 +240,51 @@ export default function PriceHistoryPage() {
           </h2>
 
           <p className="mt-3 max-w-3xl leading-7 text-black/60">
-            Cena za 1 m² w tej tabeli obliczana jest
+            Cena za 1 m² obliczana jest
             na podstawie powierzchni użytkowej lokalu.
           </p>
         </div>
 
-        {message && (
-          <div className="mb-6 rounded-[1.5rem] bg-white p-5 shadow-sm">
-            {message}
-          </div>
+        {error && (
+          <p role="alert">Nie udało się pobrać historii. <a className="underline" href="/historia-cen">Spróbuj ponownie</a></p>
         )}
 
-        <div className="overflow-x-auto rounded-[2rem] bg-white shadow-xl">
-          <table className="w-full min-w-[1080px] border-collapse">
+        <div className="xl:overflow-hidden xl:rounded-[2rem] xl:bg-white xl:shadow-xl">
+          <table className="price-history w-full border-collapse text-sm">
             <thead className="bg-[#e4e6d7] text-left text-xs uppercase tracking-[0.12em] text-black/55">
               <tr>
-                <th className="px-5 py-5">
+                <th className="px-3 py-5">
                   Data
                 </th>
 
-                <th className="px-5 py-5">
+                <th className="px-3 py-5">
                   Lokal
                 </th>
 
-                <th className="px-5 py-5">
+                <th className="px-3 py-5">
                   Rodzaj wpisu
                 </th>
 
-                <th className="px-5 py-5">
+                <th className="px-3 py-5">
                   Poprzednia cena
                 </th>
 
-                <th className="px-5 py-5">
+                <th className="px-3 py-5">
                   Cena lokalu
                 </th>
 
-                <th className="px-5 py-5">
+                <th className="px-3 py-5">
                   Cena za 1 m²
                   <span className="mt-1 block normal-case tracking-normal text-black/55">
                     pow. użytkowej
                   </span>
                 </th>
 
-                <th className="px-5 py-5">
+                <th className="px-3 py-5">
                   Udziały drogowe
                 </th>
 
-                <th className="px-5 py-5">
+                <th className="px-3 py-5">
                   Cena łączna
                 </th>
               </tr>
@@ -338,20 +294,20 @@ export default function PriceHistoryPage() {
               {rows.map((row) => (
                 <tr
                   key={row.key}
-                  id={`lokal-${row.unitId.replace("/", "-")}`}
-                  className="border-t border-black/10 transition hover:bg-[#f8f7f2]"
+                  id={row.id}
+                  className="scroll-mt-24 border-t border-black/10 transition hover:bg-[#f8f7f2] lg:scroll-mt-52"
                 >
-                  <td className="whitespace-nowrap px-5 py-5">
+                  <td data-label="Data" className="whitespace-nowrap px-3 py-5">
                     {polishDate(row.date)}
                   </td>
 
-                  <td className="px-5 py-5">
+                  <td data-label="Lokal" className="px-3 py-5">
                     <span className="rounded-full bg-[#f6f3ec] px-3 py-2 font-semibold">
                       {row.unitId}
                     </span>
                   </td>
 
-                  <td className="px-5 py-5">
+                  <td data-label="Rodzaj wpisu" className="px-3 py-5">
                     <span
                       className={`rounded-full px-3 py-2 text-xs font-medium ${
                         row.kind === "Cena początkowa"
@@ -363,28 +319,28 @@ export default function PriceHistoryPage() {
                     </span>
                   </td>
 
-                  <td className="whitespace-nowrap px-5 py-5 text-black/55">
+                  <td data-label="Poprzednia cena" className="whitespace-nowrap px-3 py-5 text-black/55">
                     {row.oldPrice === null
                       ? "—"
                       : money(row.oldPrice)}
                   </td>
 
-                  <td className="whitespace-nowrap px-5 py-5 font-semibold">
+                  <td data-label="Cena lokalu" className="whitespace-nowrap px-3 py-5 font-semibold">
                     {money(row.newPrice)}
                   </td>
 
-                  <td className="whitespace-nowrap px-5 py-5">
+                  <td data-label="1 m² pow. użytkowej" className="whitespace-nowrap px-3 py-5">
                     {pricePerM2(
                       row.newPrice,
                       row.unitId
                     )}
                   </td>
 
-                  <td className="whitespace-nowrap px-5 py-5">
+                  <td data-label="Udziały drogowe" className="whitespace-nowrap px-3 py-5">
                     {money(ROAD_PRICE)}
                   </td>
 
-                  <td className="whitespace-nowrap px-5 py-5 text-lg font-semibold text-[#1f3d2b]">
+                  <td data-label="Cena łączna" className="whitespace-nowrap px-3 py-5 text-lg font-semibold text-[#1f3d2b]">
                     {money(
                       row.newPrice + ROAD_PRICE
                     )}
@@ -414,7 +370,7 @@ export default function PriceHistoryPage() {
               </h2>
 
               <p className="mt-3 max-w-3xl leading-7 text-black/60">
-                Aktualne dane dotyczące cen lokali
+                Aktualne dane dotyczące cen dostępnych lokali
                 udostępniamy również w formacie CSV.
               </p>
             </div>

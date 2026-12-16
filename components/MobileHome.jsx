@@ -1,5 +1,6 @@
 "use client";
 
+import { trackEvent as track } from "@/lib/analytics";
 import { useEffect, useRef, useState } from "react";
 import { carouselImages } from "@/lib/novaduo-images";
 import { HomeImage, MOBILE_IMAGE_MEDIA, preloadHomeImage, useActiveCarousel } from "./HomeImage";
@@ -12,7 +13,6 @@ import {
   ChevronRight,
   Home,
   Mail,
-  MapPin,
   Pause,
   Phone,
   Play,
@@ -32,7 +32,7 @@ const PARAMETERS = [
   {
     icon: Trees,
     title: "255–424 m²",
-    description: "Działki",
+    description: "Teren do wyłącznego użytkowania",
   },
   {
     icon: Car,
@@ -42,11 +42,11 @@ const PARAMETERS = [
   {
     icon: CalendarDays,
     title: "2027",
-    description: "Zakończenie budowy",
+    description: "Planowane zakończenie budowy",
   },
 ];
 
-export default function MobileHome({ minPrice, trackEvent }) {
+export default function MobileHome({ minPrice }) {
   const active = useActiveCarousel(MOBILE_IMAGE_MEDIA);
 
   const [slide, setSlide] = useState({
@@ -125,23 +125,6 @@ export default function MobileHome({ minPrice, trackEvent }) {
     }
 
     touchStart.current = null;
-  };
-
-  const track = (name, params = {}) => {
-    if (typeof trackEvent === "function") {
-      trackEvent(name, params);
-      return;
-    }
-
-    if (
-      typeof window !== "undefined" &&
-      typeof window.gtag === "function" &&
-      window.localStorage.getItem(
-        "novaduo-analytics-consent"
-      ) === "granted"
-    ) {
-      window.gtag("event", name, params);
-    }
   };
 
   const price =
@@ -229,11 +212,7 @@ export default function MobileHome({ minPrice, trackEvent }) {
 
       <a
         href="/lokale"
-        onClick={() =>
-          track("click_units", {
-            location: "mobile_price",
-          })
-        }
+        data-location="mobile_price"
         className="flex min-h-[62px] items-center justify-between gap-3 bg-[#1f3d2b] px-5 py-3 text-white"
       >
         <div>
@@ -257,26 +236,14 @@ export default function MobileHome({ minPrice, trackEvent }) {
         <ArrowRight className="h-5 w-5 shrink-0" />
       </a>
 
-      {/* GŁÓWNA TREŚĆ */}
+    </section>
+  );
+}
 
-      <div className="px-5 pb-6 pt-4">
-
-        <div className="flex items-center gap-2 text-xs font-medium text-[#1f3d2b]/75">
-          <MapPin className="h-4 w-4 shrink-0" />
-          Pogroszew • Ożarów Mazowiecki
-        </div>
-
-        <h1 className="mt-3 text-[34px] font-semibold leading-[1.08] tracking-tight text-[#1f3d2b]">
-          Twój dom.
-          <br />
-          Twoja przestrzeń.
-        </h1>
-
-        <p className="mt-3 text-sm leading-6 text-black/65">
-          Kameralne osiedle nowoczesnych domów
-          z własnymi działkami i garażami pod Warszawą.
-        </p>
-
+export function MobileDetails() {
+  return (
+    <section className="md:hidden">
+      <div className="px-5 pb-6">
         {/* PARAMETRY INWESTYCJI */}
 
         <div className="mt-4 grid grid-cols-2 gap-2">
@@ -320,11 +287,7 @@ export default function MobileHome({ minPrice, trackEvent }) {
 
         <a
           href="/lokale"
-          onClick={() =>
-            track("click_units", {
-              location: "mobile_hero",
-            })
-          }
+          data-location="mobile_hero"
           className="mt-4 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#1f3d2b] px-3 text-center text-sm font-semibold text-white shadow-lg"
         >
           Sprawdź dostępne lokale
@@ -354,12 +317,7 @@ export default function MobileHome({ minPrice, trackEvent }) {
 
           <a
             href={`tel:${PHONE}`}
-            onClick={() =>
-              track("click_phone", {
-                contact_type: "developer",
-                location: "mobile_bottom_bar",
-              })
-            }
+            data-location="mobile_bottom_bar" data-contact-type="developer"
             className="flex min-h-[52px] items-center justify-center gap-2 rounded-lg bg-[#1f3d2b] text-white"
           >
             <Phone className="h-5 w-5" />
@@ -373,12 +331,7 @@ export default function MobileHome({ minPrice, trackEvent }) {
 
           <a
             href={`mailto:${EMAIL}`}
-            onClick={() =>
-              track("click_email", {
-                contact_type: "developer",
-                location: "mobile_bottom_bar",
-              })
-            }
+            data-location="mobile_bottom_bar" data-contact-type="developer"
             className="flex min-h-[52px] items-center justify-center gap-2 rounded-lg bg-[#1f3d2b] text-white"
           >
             <Mail className="h-5 w-5" />
