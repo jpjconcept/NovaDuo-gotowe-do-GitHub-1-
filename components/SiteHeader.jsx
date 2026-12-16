@@ -5,6 +5,7 @@ import { trackEvent } from "@/lib/analytics";
 import React, { useId, useRef, useState } from "react";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
+import MobileSalesBar from "./MobileSalesBar";
 
 const menuItems = [
   { label: "Inwestycja", href: "/inwestycja" },
@@ -48,6 +49,7 @@ export default function SiteHeader() {
   const isActive = (href) => pathname === href;
 
   return (
+    <>
     <header
       className="site-header sticky top-0 z-50 border-b border-black/10 bg-[#f6f3ec]/95 backdrop-blur-xl"
       onKeyDown={(event) => {
@@ -217,5 +219,7 @@ export default function SiteHeader() {
       )}
 
     </header>
+    <MobileSalesBar />
+    </>
   );
 }

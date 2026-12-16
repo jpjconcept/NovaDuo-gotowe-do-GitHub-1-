@@ -67,8 +67,8 @@ export default function AnalyticsConsent() {
         </>
       )}
       <div className={open
-        ? `privacy-controls fixed left-3 z-[60] text-[#1f3d2b] ${pathname === "/" ? "bottom-[calc(76px+env(safe-area-inset-bottom))] md:bottom-3" : "bottom-3"}`
-        : `bg-[#f6f3ec] px-5 pb-6 text-center text-[#1f3d2b] ${pathname === "/" ? "max-md:pb-24" : ""}`
+        ? "privacy-controls fixed left-3 z-[60] text-[#1f3d2b]"
+        : "bg-[#f6f3ec] px-5 pb-6 text-center text-[#1f3d2b]"
       }>
         {open ? (
           <section aria-label="Prywatność i analityka" className="max-h-[55dvh] w-[min(22rem,calc(100vw-24px))] overflow-auto rounded-2xl border border-black/10 bg-white p-4 shadow-xl">

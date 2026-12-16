@@ -15,8 +15,38 @@ body {
   outline-offset: 3px;
 }
 
-/* The menu and the full-screen viewer need the entire touch area. */
-body:has(.site-header button[aria-expanded="true"], [aria-modal="true"]) .privacy-controls {
+.mobile-sales-bar {
+  display: none;
+}
+
+.privacy-controls {
+  bottom: calc(var(--sales-bar-height, 0px) + 0.75rem);
+}
+
+@media (max-width: 1023px), (max-width: 1366px) and (pointer: coarse) {
+  html:has(.mobile-sales-bar) {
+    --sales-bar-height: calc(4.5rem + env(safe-area-inset-bottom, 0px));
+    scroll-padding-bottom: var(--sales-bar-height);
+  }
+
+  body:has(.mobile-sales-bar) {
+    padding-bottom: var(--sales-bar-height);
+    background: #f6f3ec;
+  }
+
+  .mobile-sales-bar {
+    display: block;
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 40;
+    padding: 0.5rem max(0.5rem, env(safe-area-inset-right)) calc(0.5rem + env(safe-area-inset-bottom)) max(0.5rem, env(safe-area-inset-left));
+    background: #fff;
+    box-shadow: 0 -3px 16px #132f231a;
+  }
+}
+
+body:has(.site-header button[aria-expanded="true"], [aria-modal="true"], dialog[open], form:focus-within)
+  :is(.privacy-controls, .mobile-sales-bar) {
   display: none;
 }
 

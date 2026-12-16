@@ -756,7 +756,7 @@ export default function UnitPicker({ offer }) {
             {!homes.length && (
               <p role="status" className="my-4">Nie udało się potwierdzić cen i dostępności. <a className="underline" href="/lokale">Spróbuj ponownie</a></p>
             )}
-            <ul className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
+            <ul id="lista-lokali" aria-label="Lokale i ceny" className="mt-4 grid scroll-mt-20 grid-cols-2 gap-2 sm:grid-cols-4 lg:scroll-mt-40 lg:grid-cols-2 xl:grid-cols-4">
               {homes.map(({ id, statusType: status, price }) => {
                 const sold = status === "sold";
                 const reserved = status === "reserved";
