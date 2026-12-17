@@ -1,5 +1,4 @@
 
-import { publicStatuses, STATUS_DATE } from "@/lib/novaduo-public-status";
 import { supabase } from "@/lib/supabase";
 
 export const dynamic = "force-dynamic";
@@ -8,7 +7,6 @@ export const revalidate = 0;
 const START = "2026-07-23";
 const NEW_FORMAT = "2026-11-11";
 const INITIAL_TIME = `${START} 00:00:00`;
-const STATUS_START = "2026-12-12 00:00:00"; // Europe/Warsaw
 
 const IDS = [
   "58/1", "58/3", "58/5", "58/7",
@@ -204,11 +202,6 @@ function historyTime(value) {
   return text.replace("T", " ").slice(0, 19);
 }
 
-function normalizeStatus(value) {
-  return String(value ?? "")
-    .trim().toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
-}
-
 function validDate(date) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
     return false;
@@ -361,7 +354,7 @@ async function getHistory() {
     const { data, error } = await supabase
       .from("unit_price_history")
       .select(
-        "id, unit_id, old_total_price, new_total_price, old_status, new_status, changed_at"
+        "id, unit_id, old_total_price, new_total_price, changed_at"
       )
       .in("unit_id", IDS)
       .order("changed_at", { ascending: true })
@@ -486,30 +479,6 @@ export async function GET(request) {
       }
     }
 
-    const statusAtCutoff = new Map();
-
-    if (cutoff >= STATUS_START) {
-      for (const event of history) {
-        const previous = normalizeStatus(event.old_status);
-        const next = normalizeStatus(event.new_status);
-        // Wpis początkowy i sama zmiana ceny nie zmieniają statusu.
-        if (!previous || !next || previous === next) continue;
-
-        const time = historyTime(event.changed_at);
-        if (time >= STATUS_START && time <= cutoff) {
-          statusAtCutoff.set(event.unit_id, next);
-        }
-      }
-    }
-
-    const available = new Set([
-      "dostepny", "dostepne", "wolny", "wolne", "available",
-    ]);
-    const unavailable = new Set([
-      "rezerwacja", "zarezerwowany", "zarezerwowane", "reserved",
-      "sprzedany", "sprzedane", "sold",
-    ]);
-
     const report = IDS.map(id => {
       const unit = units.get(id);
       const current = latest.get(id);
@@ -539,23 +508,6 @@ export async function GET(request) {
       };
     });
 
-    // Zachowaj archiwalne raporty. Od dnia potwierdzenia oferty stosuj
-    // te same statusy co na planie, uwzględniając czas raportu.
-    const statuses = date >= STATUS_DATE
-      ? publicStatuses(history.filter(event => {
-          const time = historyTime(event.changed_at);
-          return time.slice(0, 10) >= STATUS_DATE && time <= cutoff;
-        }))
-      : null;
-
-    const offered = report.filter(unit => {
-      if (statuses) return statuses[unit.id] === "available";
-      const status = statusAtCutoff.get(unit.id);
-      if (status === undefined || available.has(status)) return true;
-      if (unavailable.has(status)) return false;
-      throw new Error("Nieznany status lokalu " + unit.id);
-    });
-
     // Automatyczny wybór formatu
     // na podstawie daty raportu.
     const legacy = date < NEW_FORMAT;
@@ -565,8 +517,8 @@ export async function GET(request) {
 
     const rows =
       legacy
-        ? offered.map(legacyRow)
-        : offered.flatMap(newRows);
+        ? report.map(legacyRow)
+        : report.flatMap(newRows);
 
     if (
       rows.some(
