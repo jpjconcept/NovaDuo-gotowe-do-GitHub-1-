@@ -5,7 +5,6 @@ import ConstructionProgress from "@/components/ConstructionProgress";
 import { ProjectPhoto } from "@/components/ProjectPhoto";
 import React, { useState } from "react";
 import NovaDuoStandard from "../components/NovaDuoStandard";
-import NovaDuoStructuredData from "../components/NovaDuoStructuredData";
 import SiteHeader from "../components/SiteHeader";
 import MobileHome, { MobileDetails } from "../components/MobileHome";
 import { trackEvent } from "@/lib/analytics";
@@ -26,7 +25,7 @@ import {
   Trees,
 } from "lucide-react";
 
-export default function HomeContent({ minPrice }) {
+export default function HomeContent({ prices }) {
   const [showDeveloperContact, setShowDeveloperContact] = useState(false);
   const handleDeveloperContactClick = (location) => {
     trackEvent("click_developer_contact", {
@@ -76,8 +75,7 @@ export default function HomeContent({ minPrice }) {
     <main className="min-h-screen bg-[#f6f3ec] text-[#1f241f] pb-0">
       {/* WSPÓLNE MENU */}
       <SiteHeader />
-      <NovaDuoStructuredData />
-      <MobileHome minPrice={minPrice} />
+      <MobileHome prices={prices} />
 
       {/* HERO */}
       <section className="relative overflow-hidden">
@@ -91,6 +89,7 @@ export default function HomeContent({ minPrice }) {
             </h1>
             <p className="mt-3 text-sm leading-6 text-black/70 md:hidden">Osiem lokali z ogrodem, garażem i osobnym wejściem. Pełne piętro bez skosów.</p>
             <div className="hidden md:block">
+              {prices && <div className="mt-5 text-[#1f3d2b]">{prices}</div>}
               <p className="mt-5 text-lg font-semibold">Więcej domu. Więcej przestrzeni. Więcej w standardzie.</p>
               <p className="mt-4 max-w-2xl text-xl font-medium leading-8 text-[#1f3d2b] md:text-2xl">
                 154,02–154,57 m² powierzchni netto.
@@ -111,7 +110,6 @@ export default function HomeContent({ minPrice }) {
               </p>
 
               <p className="mt-5 font-medium text-[#1f3d2b]">Planowane zakończenie budowy w 2027 r.</p>
-              {minPrice && <p className="mt-2 text-2xl font-semibold text-[#1f3d2b]">Ceny lokali od {minPrice.toLocaleString("pl-PL")} zł</p>}
               <div className="mt-6 flex flex-wrap gap-3">
                 <a
                   href="/lokale"

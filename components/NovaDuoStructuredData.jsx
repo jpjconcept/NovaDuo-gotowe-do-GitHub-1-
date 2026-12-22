@@ -7,7 +7,7 @@ import {
   netAreaRange,
 } from "../lib/novaduo-standard";
 import { NOVADUO_UNIT_IDS } from "../lib/novaduo-units";
-import { estateId } from "../lib/novaduo-schema";
+import { estateId, offerListing, offerPlace, unitUrl } from "../lib/novaduo-schema";
 
 const address = {
   "@type": "PostalAddress",
@@ -21,11 +21,10 @@ function property(name, value) {
   return { "@type": "PropertyValue", name, value };
 }
 
-export default function NovaDuoStructuredData({ includeUnits = false }) {
+export default function NovaDuoStructuredData({ includeUnits = false, summary }) {
+  const place = offerPlace(summary);
   const estate = {
-    "@type": "Place",
-    "@id": estateId,
-    name: "Osiedle NovaDuo",
+    ...place,
     url: "https://www.jpjconcept.pl/inwestycja",
     address,
     amenityFeature: commonEquipment.map((name) => ({
@@ -34,6 +33,7 @@ export default function NovaDuoStructuredData({ includeUnits = false }) {
       value: true,
     })),
     additionalProperty: [
+      ...(place.additionalProperty ?? []),
       property("Powierzchnia netto lokali", netAreaRange),
       property("Liczba lokali", 8),
       ...installedEquipment.map((item) => property("Gotowe wyposażenie każdego lokalu w cenie", item)),
@@ -44,7 +44,7 @@ export default function NovaDuoStructuredData({ includeUnits = false }) {
 
   const units = includeUnits ? NOVADUO_UNIT_IDS.map((id) => ({
     "@type": "Residence",
-    "@id": `https://www.jpjconcept.pl/lokale#lokal-${id.replace("/", "-")}`,
+    "@id": unitUrl(id),
     name: `Lokal ${id} NovaDuo`,
     containedInPlace: { "@id": estateId },
     additionalProperty: [
@@ -57,11 +57,14 @@ export default function NovaDuoStructuredData({ includeUnits = false }) {
     ],
   })) : [];
 
+  const graph = includeUnits ? [place, ...units] : [estate];
+  if (includeUnits && summary?.available.length) graph.push(offerListing(summary));
+
   return (
     <script
       type="application/ld+json"
       dangerouslySetInnerHTML={{
-        __html: JSON.stringify({ "@context": "https://schema.org", "@graph": includeUnits ? units : [estate] }),
+        __html: JSON.stringify({ "@context": "https://schema.org", "@graph": graph }),
       }}
     />
   );

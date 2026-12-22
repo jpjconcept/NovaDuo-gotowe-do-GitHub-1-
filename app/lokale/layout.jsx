@@ -1,6 +1,5 @@
 import { exteriors } from "@/lib/novaduo-images";
 import { withSocialMetadata } from "../../lib/novaduo-metadata";
-import NovaDuoStructuredData from "../../components/NovaDuoStructuredData";
 export const metadata = withSocialMetadata({
   title: "Lokale w Pogroszewie – powierzchnie netto, ceny i plan",
   description: "Zobacz osiem lokali NovaDuo 154,02–154,57 m² netto, ich ceny, układy i wyposażenie w cenie: pompę ciepła, podłogówkę i rekuperację z centralą.",
@@ -17,10 +16,5 @@ export const metadata = withSocialMetadata({
 });
 
 export default function Layout({ children }) {
-  return (
-    <>
-      <NovaDuoStructuredData includeUnits />
-      {children}
-    </>
-  );
+  return children;
 }

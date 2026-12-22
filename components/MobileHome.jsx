@@ -40,7 +40,7 @@ const PARAMETERS = [
   },
 ];
 
-export default function MobileHome({ minPrice }) {
+export default function MobileHome({ prices }) {
   const active = useActiveCarousel(MOBILE_IMAGE_MEDIA);
 
   const [slide, setSlide] = useState({
@@ -120,13 +120,6 @@ export default function MobileHome({ minPrice }) {
 
     touchStart.current = null;
   };
-
-  const price =
-    typeof minPrice === "number" &&
-    Number.isFinite(minPrice) &&
-    minPrice > 0
-      ? new Intl.NumberFormat("pl-PL").format(minPrice)
-      : null;
 
   const currentImage = carouselImages[slide.current];
   const isTransitioning = slide.previous !== slide.current;
@@ -209,23 +202,7 @@ export default function MobileHome({ minPrice }) {
         data-location="mobile_price"
         className="flex min-h-[62px] items-center justify-between gap-3 bg-[#1f3d2b] px-5 py-3 text-white"
       >
-        <div>
-          {price ? (
-            <>
-              <div className="text-[11px] text-white/75">
-                Ceny lokali od
-              </div>
-
-              <div className="text-[25px] font-semibold leading-tight tracking-tight">
-                {price} zł
-              </div>
-            </>
-          ) : (
-            <div className="text-lg font-semibold">
-              Sprawdź aktualne ceny lokali
-            </div>
-          )}
-        </div>
+        {prices || <span className="text-lg font-semibold">Sprawdź aktualne ceny lokali</span>}
 
         <ArrowRight className="h-5 w-5 shrink-0" />
       </a>

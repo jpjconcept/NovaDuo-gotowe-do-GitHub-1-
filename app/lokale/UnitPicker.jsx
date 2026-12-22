@@ -99,7 +99,7 @@ function formatCurrency(value) {
 
   return `${number.toLocaleString("pl-PL", {
     minimumFractionDigits: 0,
-    maximumFractionDigits: 0,
+    maximumFractionDigits: 2,
   })} zł`;
 }
 
@@ -481,7 +481,7 @@ function FullscreenCardViewer({
   );
 }
 
-export default function UnitPicker({ offer }) {
+export default function UnitPicker({ offer, prices }) {
   const homes = React.useMemo(() => offer.map(buildHome), [offer]);
   const [selectedId, setSelectedId] = useState(null);
   const viewedId = useRef(null);
@@ -672,11 +672,7 @@ export default function UnitPicker({ offer }) {
             </p>
           </div>
 
-          {homes.length > 0 && (
-            <p className="mt-4 font-semibold text-[#1f3d2b]">
-              Dostępne lokale: {homes.filter(home => home.statusType === "available").length} z {homes.length}
-            </p>
-          )}
+          <div className="mt-4 text-[#1f3d2b]">{prices}</div>
 
           {/* LEGENDA */}
           <div className="mt-4 flex flex-wrap gap-2 text-xs sm:text-sm">

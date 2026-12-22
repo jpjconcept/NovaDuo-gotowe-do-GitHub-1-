@@ -10,6 +10,14 @@ import {
 } from "lucide-react";
 
 import { supabase } from "@/lib/supabase";
+import { getOffer, getOfferMetadata } from "@/lib/novaduo-offer";
+import { getOfferSummary } from "@/lib/novaduo-units";
+import CurrentPrices from "@/components/CurrentPrices";
+import { offerPlace } from "@/lib/novaduo-schema";
+
+export function generateMetadata(_, parent) {
+  return getOfferMetadata(parent, "Historia cen NovaDuo. Ceny historyczne nie stanowią aktualnej oferty sprzedaży.");
+}
 
 const DISPLAY_ORDER = [
   "58/1",
@@ -71,7 +79,7 @@ function polishDate(value) {
 
 export default async function PriceHistoryPage() {
   await connection();
-  const { data: history, error } = await supabase
+  const historyQuery = supabase
     .from("unit_price_history")
     .select("id, unit_id, old_total_price, new_total_price, changed_at")
     .in("unit_id", DISPLAY_ORDER)
@@ -79,6 +87,9 @@ export default async function PriceHistoryPage() {
     .order("changed_at", { ascending: false })
     .order("id", { ascending: false })
     .abortSignal(AbortSignal.timeout(6000));
+
+  const [{ data: history, error }, offer] = await Promise.all([historyQuery, getOffer()]);
+  const summary = getOfferSummary(offer);
 
   const initialRows = DISPLAY_ORDER.map((unitId) => ({
     key: `initial-${unitId}`,
@@ -118,6 +129,12 @@ export default async function PriceHistoryPage() {
     <main className="min-h-screen bg-[#f6f3ec] text-[#1f241f]">
       {/* WSPÓLNE MENU */}
       <SiteHeader />
+      {summary && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", ...offerPlace(summary) }) }}
+        />
+      )}
 
       {/* HERO */}
       <section className="relative overflow-hidden">
@@ -139,18 +156,19 @@ export default async function PriceHistoryPage() {
             </h1>
 
             <p className="mt-7 max-w-3xl text-lg leading-8 text-black/65">
-              Publikujemy historię cen lokali od rozpoczęcia
-              raportowania, czyli od 23 lipca 2026 r.
-              Poniższe zestawienie pokazuje ceny początkowe
-              oraz późniejsze rzeczywiste zmiany cen.
+              Poniższe zestawienie przedstawia historię cen lokali inwestycji NovaDuo.{" "}
+              <strong className="text-[#1f3d2b]">Ceny historyczne nie stanowią aktualnej oferty sprzedaży.</strong>
             </p>
 
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-6 text-[#1f3d2b]">
+              <CurrentPrices summary={summary} />
+            </div>
+            <div className="mt-5 flex flex-wrap gap-3">
               <a
                 href="/lokale"
                 className="inline-flex h-12 items-center justify-center rounded-full bg-[#1f3d2b] px-7 font-medium text-white transition hover:bg-[#152b1e]"
               >
-                Aktualne ceny lokali
+                Zobacz aktualną ofertę
                 <ArrowRight className="ml-2 h-4 w-4" />
               </a>
 

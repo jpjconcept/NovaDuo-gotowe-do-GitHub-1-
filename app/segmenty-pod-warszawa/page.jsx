@@ -1,10 +1,11 @@
 import ContactForm from "@/components/ContactForm";
-import { getMinimumAvailablePrice } from "@/lib/novaduo-units";
-import { getOffer } from "@/lib/novaduo-offer";
+import { getOfferSummary } from "@/lib/novaduo-units";
+import CurrentPrices from "@/components/CurrentPrices";
+import { getOffer, getOfferMetadata } from "@/lib/novaduo-offer";
 import { exteriors, interiors } from "@/lib/novaduo-images";
 import { ProjectPhoto, ProjectGallery } from "@/components/ProjectPhoto";
 import ConstructionProgress from "@/components/ConstructionProgress";
-import { estateId } from "../../lib/novaduo-schema";
+import { offerPlace } from "../../lib/novaduo-schema";
 import { withSocialMetadata } from "../../lib/novaduo-metadata";
 import Link from "next/link";
 import SiteHeader from "../../components/SiteHeader";
@@ -22,7 +23,7 @@ import {
   Wind,
 } from "lucide-react";
 
-export const metadata = withSocialMetadata({
+const metadata = withSocialMetadata({
   title: "Segmenty pod Warszawą z sześcioma pokojami",
   description: "Segmenty NovaDuo w Pogroszewie mają 154,02–154,57 m² netto, sześć pokoi, powietrzną pompę ciepła i kompletną rekuperację z centralą.",
   keywords: [
@@ -53,6 +54,11 @@ export const metadata = withSocialMetadata({
     ],
   },
 });
+
+export async function generateMetadata() {
+  const prices = await getOfferMetadata(metadata, "Segmenty NovaDuo pod Warszawą w Pogroszewie. Sześć pokoi, garaż i ogród.");
+  return { ...metadata, ...prices };
+}
 
 const advantages = [
   {
@@ -123,7 +129,7 @@ const faq = [
 
 export default async function SegmentyPodWarszawaPage() {
   const offer = await getOffer();
-  const minPrice = getMinimumAvailablePrice(offer);
+  const summary = getOfferSummary(offer);
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "WebPage",
@@ -133,7 +139,7 @@ export default async function SegmentyPodWarszawaPage() {
     url: "https://www.jpjconcept.pl/segmenty-pod-warszawa",
     image:
       `https://www.jpjconcept.pl${exteriors.facade.src}`,
-    about: { "@id": estateId },
+    about: offerPlace(summary),
     publisher: {
       "@type": "Organization",
       name: "JPJ Concept Sp. z o.o.",
@@ -188,10 +194,12 @@ export default async function SegmentyPodWarszawaPage() {
               Nowe segmenty pod Warszawą z ogrodem i garażem
             </h1>
 
+            <div className="mt-4 text-[#1f3d2b]">
+              <CurrentPrices summary={summary} />
+            </div>
             <p className="mt-4 max-w-2xl leading-7 text-black/70 lg:text-lg">
               6 pokoi na dwóch kondygnacjach, 154,02–154,57 m² netto. W cenie pompa ciepła i kompletna rekuperacja.
             </p>
-            {minPrice && <p className="mt-4 text-xl font-semibold text-[#1f3d2b]">Ceny lokali od {minPrice.toLocaleString("pl-PL")} zł</p>}
             <div className="mt-5 flex flex-wrap gap-3">
               <a
                 href="/lokale"
