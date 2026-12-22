@@ -4,7 +4,8 @@ import { trackEvent } from "@/lib/analytics";
 
 import React, { useId, useRef, useState } from "react";
 import { ArrowRight, Menu, X } from "lucide-react";
-import { usePathname } from "next/navigation";
+import useRoadChange from "./useRoadChange";
+import { usePathname, useRouter } from "next/navigation";
 import MobileSalesBar from "./MobileSalesBar";
 
 const menuItems = [
@@ -21,6 +22,8 @@ const menuItems = [
 
 export default function SiteHeader() {
   const pathname = usePathname();
+  const router = useRouter();
+  useRoadChange(router.refresh);
   const [mobileOpen, setMobileOpen] = useState(false);
   const mobileMenuId = useId();
   const menuButtonRef = useRef(null);

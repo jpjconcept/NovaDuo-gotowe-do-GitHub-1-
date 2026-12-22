@@ -2,6 +2,7 @@
 "use client";
 
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import RoadNotice, { RoadExtra } from "@/components/RoadNotice";
 import SiteHeader from "../../components/SiteHeader";
 import MobileCardViewer from "../../components/MobileCardViewer";
 import { EquipmentLists } from "../../components/NovaDuoStandard";
@@ -151,6 +152,7 @@ function buildHome(unit) {
     id: unit.id,
     netArea,
     usableArea,
+    roadDay: unit.roadDay,
     gardenArea: Number(unit.garden_area),
     plotNo: unit.plot_no || "—",
     statusType,
@@ -757,7 +759,7 @@ export default function UnitPicker({ offer, prices, comparison }) {
               <p role="status" className="my-4">Nie udało się potwierdzić cen i dostępności. <a className="underline" href="/lokale">Spróbuj ponownie</a></p>
             )}
             <ul id="lista-lokali" aria-label="Lokale i ceny" className="mt-4 grid scroll-mt-20 grid-cols-2 gap-2 sm:grid-cols-4 lg:scroll-mt-40 lg:grid-cols-2 xl:grid-cols-4">
-              {homes.map(({ id, statusType: status, price }) => {
+              {homes.map(({ id, statusType: status, price, roadDay }) => {
                 const sold = status === "sold";
                 const reserved = status === "reserved";
                 return (
@@ -778,7 +780,7 @@ export default function UnitPicker({ offer, prices, comparison }) {
                         </span>
                       )}
                       <span className="block text-xs">{unitPosition(id)}</span>
-                      {!sold && <strong className="mt-1 block">{price}</strong>}
+                      {!sold && <><strong className="mt-1 block">{price}</strong><RoadExtra id={id} day={roadDay} /></>}
                     </button>
                   </li>
                 );
@@ -891,7 +893,7 @@ export default function UnitPicker({ offer, prices, comparison }) {
                     <div className="mt-1 text-2xl font-semibold text-[#1f3d2b] sm:text-3xl">
                       {selectedHome.price}
                     </div>
-                    <p className="mt-2 text-sm text-black/70">Dodatkowo 2 zł za dwa udziały drogowe.</p>
+                    <RoadNotice id={selectedHome.id} day={selectedHome.roadDay} />
                   </div>
 
                   <div className="grid gap-3">

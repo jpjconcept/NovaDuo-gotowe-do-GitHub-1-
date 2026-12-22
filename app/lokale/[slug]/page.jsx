@@ -1,3 +1,5 @@
+import RoadNotice, { RoadExtra } from "@/components/RoadNotice";
+import { roadExtra } from "@/lib/novaduo-roads";
 import SchemaGraph from "@/components/SchemaGraph";
 import { unitGraph } from "@/lib/novaduo-schema";
 import { notFound } from "next/navigation";
@@ -27,7 +29,7 @@ export async function generateMetadata({ params }) {
   const title = `Lokal ${unit.id} w Pogroszewie – ${areaRange([unit.netArea])} netto`;
   const price = priceText(unit);
   const terrain = unit.terrain ? ` Teren do wyłącznego użytkowania ${areaRange([unit.terrain])}.` : "";
-  const description = `NovaDuo, Pogroszew. ${unit.position} lokal ${unit.id}, ${areaRange([unit.netArea])} netto.${terrain} ${getStatusLabel(unit.status)}${price ? " · " + price : ""}.`;
+  const description = `NovaDuo, Pogroszew. ${unit.position} lokal ${unit.id}, ${areaRange([unit.netArea])} netto.${terrain} ${getStatusLabel(unit.status)}${price ? " · " + price + ". " + roadExtra(unit.id, unit.roadDay) : "."}`;
   const url = "https://www.jpjconcept.pl" + unitPath(unit.id);
   return withSocialMetadata({
     title, description, alternates: { canonical: url },
@@ -69,6 +71,16 @@ export default async function UnitPage({ params }) {
             <h1 className="mt-5 text-4xl font-semibold tracking-tight text-[#1f3d2b] md:text-6xl">Lokal {id}</h1>
             <p className="mt-2 text-2xl font-medium text-[#1f3d2b]">{net} netto</p>
             <p className="mt-4 leading-7 text-black/70">{documents.description}</p>
+            {price ? (
+              <div className="mt-5 rounded-3xl bg-[#1f3d2b] p-6 text-white">
+                <p className="text-sm text-[#f1d88a]">{status === "reserved" ? "Cena lokalu objętego rezerwacją" : "Aktualna cena ofertowa"}</p>
+                <p className="mt-1 text-3xl font-semibold tracking-tight">{price}</p>
+                {unit.price_valid_from && <p className="mt-2 text-sm">Cena obowiązuje od <time dateTime={unit.price_valid_from}>{unit.price_valid_from.slice(0, 10).split("-").reverse().join(".")}</time></p>}
+                <RoadNotice id={id} day={unit.roadDay} />
+              </div>
+            ) : (
+              <p className="mt-5 rounded-2xl bg-white p-5">{status === "sold" ? "Ten lokal został sprzedany." : "Nie udało się potwierdzić ceny i statusu. Odśwież stronę, aby sprawdzić ofertę."}</p>
+            )}
             <dl className="mt-6 grid grid-cols-2 gap-3">
               {[["Powierzchnia użytkowa", areaRange([unit.usableArea])], ["Teren do wyłącznego użytkowania", areaRange([unit.terrain])]].map(([label, value]) => (
                 <div key={label} className="flex flex-col justify-between rounded-2xl bg-white p-4">
@@ -77,16 +89,6 @@ export default async function UnitPage({ params }) {
                 </div>
               ))}
             </dl>
-            {price ? (
-              <div className="mt-5 rounded-3xl bg-[#1f3d2b] p-6 text-white">
-                <p className="text-sm text-[#f1d88a]">{status === "reserved" ? "Cena lokalu objętego rezerwacją" : "Aktualna cena ofertowa"}</p>
-                <p className="mt-1 text-3xl font-semibold tracking-tight">{price}</p>
-                {unit.price_valid_from && <p className="mt-2 text-sm">Cena obowiązuje od <time dateTime={unit.price_valid_from}>{unit.price_valid_from.slice(0, 10).split("-").reverse().join(".")}</time></p>}
-                <p className="mt-1 text-sm text-white/80">Dodatkowo 2 zł za dwa udziały drogowe.</p>
-              </div>
-            ) : (
-              <p className="mt-5 rounded-2xl bg-white p-5">{status === "sold" ? "Ten lokal został sprzedany." : "Nie udało się potwierdzić ceny i statusu. Odśwież stronę, aby sprawdzić ofertę."}</p>
-            )}
           </div>
           <div>
             {price ? (
@@ -128,6 +130,7 @@ export default async function UnitPage({ params }) {
                 <span className="flex items-center justify-between text-xl font-semibold">Lokal {other.id}<ArrowRight size={18} /></span>
                 <span className="my-2 block text-sm">Teren {areaRange([unitDetails(other).terrain])}</span>
                 <strong>{priceText(other)}</strong>
+                <RoadExtra id={other.id} day={other.roadDay} />
               </a>
             ))}
             {!alternatives.length && offer.length > 0 && <p className="col-span-full">Obecnie nie ma innych dostępnych lokali.</p>}

@@ -1,4 +1,5 @@
 
+import { roadsAt } from "@/lib/novaduo-roads";
 import { supabase } from "@/lib/supabase";
 
 export const dynamic = "force-dynamic";
@@ -301,7 +302,8 @@ function legacyRow(unit) {
 }
 
 // NOWY FORMAT – OD 11.11.2026
-function newRows(unit) {
+function newRows(unit, reportDate) {
+  const { rights, from } = roadsAt(unit.id, reportDate);
   const common = [
     "JPJ Concept Sp. z o.o.",
     "1182300374",
@@ -333,12 +335,12 @@ function newRows(unit) {
 
   // Każde prawo drogowe otrzymuje osobny
   // wiersz i identyfikator właściwego lokalu.
-  return [RIGHT_1, RIGHT_2].map(right => [
+  return rights.map(({ price }, index) => [
     ...common,
 
-    right,
-    "1,00",
-    INITIAL_TIME,
+    index === 0 ? RIGHT_1 : RIGHT_2,
+    money(price),
+    `${from} 00:00:00`,
     unit.id,
 
     // Inne świadczenia pieniężne
@@ -518,7 +520,7 @@ export async function GET(request) {
     const rows =
       legacy
         ? report.map(legacyRow)
-        : report.flatMap(newRows);
+        : report.flatMap(unit => newRows(unit, date));
 
     if (
       rows.some(

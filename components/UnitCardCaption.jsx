@@ -1,3 +1,4 @@
+import RoadNotice from "./RoadNotice";
 import { cardVisualizationNote } from "../lib/novaduo-standard";
 
 const areaFormat = new Intl.NumberFormat("pl-PL", {
@@ -7,7 +8,7 @@ const areaFormat = new Intl.NumberFormat("pl-PL", {
 
 export default function UnitCardCaption({ home }) {
   return (
-    <div className="shrink-0 border-b border-black/10 bg-white px-3 py-2 text-xs leading-5 text-black/75 sm:px-6">
+    <div className="max-h-[42dvh] shrink-0 overflow-y-auto border-b border-black/10 bg-white px-3 py-2 text-xs leading-5 text-black/75 sm:px-6">
       <dl className="grid gap-x-4 sm:grid-cols-2">
         <div>
           <dt className="inline font-semibold">Pow. netto </dt>
@@ -22,6 +23,7 @@ export default function UnitCardCaption({ home }) {
           </dd>
         </div>
       </dl>
+      <RoadNotice compact id={home.id} day={home.roadDay} />
       <p className="mt-1">{cardVisualizationNote}</p>
     </div>
   );

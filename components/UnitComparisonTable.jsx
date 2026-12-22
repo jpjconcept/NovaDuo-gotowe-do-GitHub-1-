@@ -1,3 +1,4 @@
+import RoadNotice, { RoadExtra } from "./RoadNotice";
 import { areaRange, compareUnits, priceText } from "@/lib/novaduo-details";
 import { getStatusLabel } from "@/lib/novaduo-units";
 import { unitPath } from "@/lib/novaduo-catalog";
@@ -23,14 +24,17 @@ export default function UnitComparisonTable({ offer, summary }) {
             <span>Sprzedane · {sold}</span>
           </p>
           {available.length > 0 && (
-            <dl className="mt-6 grid grid-cols-2 gap-4 rounded-3xl bg-[#1f3d2b] p-5 text-white md:grid-cols-[1.6fr_1fr_1fr_1fr] md:p-7">
-              {[["Ceny dostępnych lokali", summary.range], ["Netto", net], ["Użytkowa", usable], ["Teren do wyłącznego użytkowania", terrain]].map(([label, value], i) => (
-                <div key={label} className={i === 0 || i === 3 ? "col-span-2 md:col-span-1" : ""}>
-                  <dt className="text-sm text-white/80">{label}</dt>
-                  <dd className="mt-1 text-lg font-semibold tracking-tight xl:text-xl">{value}</dd>
-                </div>
-              ))}
-            </dl>
+            <div className="mt-6 rounded-3xl bg-[#1f3d2b] p-5 text-white md:p-7">
+              <dl className="grid grid-cols-2 gap-4 md:grid-cols-[1.6fr_1fr_1fr_1fr]">
+                {[["Ceny dostępnych lokali", summary.range], ["Netto", net], ["Użytkowa", usable], ["Teren do wyłącznego użytkowania", terrain]].map(([label, value], i) => (
+                  <div key={label} className={i === 0 || i === 3 ? "col-span-2 md:col-span-1" : ""}>
+                    <dt className="text-sm text-white/80">{label}</dt>
+                    <dd className="mt-1 text-lg font-semibold tracking-tight xl:text-xl">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+              <RoadNotice id={available[0].id} day={available[0].roadDay} />
+            </div>
           )}
           <div className="mt-5 lg:overflow-hidden lg:rounded-3xl lg:bg-white">
             <table className="unit-comparison w-full text-left text-sm">
@@ -51,14 +55,19 @@ export default function UnitComparisonTable({ offer, summary }) {
                     <td data-label="Netto" className="font-semibold">{areaRange([unit.netArea])}</td>
                     <td data-label="Użytkowa">{areaRange([unit.usableArea])}</td>
                     <td data-label="Teren do wyłącznego użytkowania">{areaRange([unit.terrain])}</td>
-                    <td data-label="Cena lokalu" className="font-semibold">{priceText(unit) ?? "—"}</td>
+                    <td data-label="Cena lokalu" className="font-semibold">
+                      <div className="max-w-52 text-right lg:text-left">
+                        {priceText(unit) ?? "—"}
+                        {priceText(unit) && <RoadExtra id={unit.id} day={unit.roadDay} />}
+                      </div>
+                    </td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
           <p className="mt-4 max-w-3xl text-sm leading-6 text-black/65">
-            Podsumowanie dotyczy wyłącznie dostępnych lokali. Do ceny lokalu dochodzą dwa udziały drogowe za łącznie 2 zł.
+            Podsumowanie dotyczy wyłącznie dostępnych lokali.
           </p>
         </>
       )}

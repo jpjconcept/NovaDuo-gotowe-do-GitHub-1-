@@ -1,3 +1,6 @@
+import RoadHistory from "@/components/RoadHistory";
+import { RoadExtra } from "@/components/RoadNotice";
+import { warsawDay } from "@/lib/novaduo-roads";
 import { connection } from "next/server";
 import SiteHeader from "../../components/SiteHeader";
 
@@ -32,7 +35,6 @@ const DISPLAY_ORDER = [
 ];
 
 const INITIAL_DATE = "2026-07-23";
-const ROAD_PRICE = 2;
 
 const INITIAL_PRICES = {
   "58/1": 1279000,
@@ -102,6 +104,7 @@ export default async function PriceHistoryPage() {
 
   const [{ data: history, error }, offer] = await Promise.all([historyQuery, getOffer()]);
   const summary = getOfferSummary(offer);
+  const day = offer[0]?.roadDay ?? warsawDay();
 
   const initialRows = DISPLAY_ORDER.map((unitId) => ({
     key: `initial-${unitId}`,
@@ -266,6 +269,7 @@ export default async function PriceHistoryPage() {
             Cena za 1 m² obliczana jest
             na podstawie powierzchni użytkowej lokalu.
           </p>
+          <a className="mt-3 inline-block font-semibold text-[#1f3d2b] underline underline-offset-4" href="#historia-udzialow">Osobna historia cen udziałów w drogach</a>
         </div>
 
         {error && (
@@ -304,11 +308,7 @@ export default async function PriceHistoryPage() {
                 </th>
 
                 <th className="px-3 py-5">
-                  Udziały drogowe
-                </th>
-
-                <th className="px-3 py-5">
-                  Cena łączna
+                  Obowiązkowe udziały w drogach
                 </th>
               </tr>
             </thead>
@@ -365,27 +365,21 @@ export default async function PriceHistoryPage() {
                     </HistoryValue>
                   </td>
 
-                  <td data-label="Udziały drogowe" className="whitespace-nowrap px-3 py-5">
-                    {money(ROAD_PRICE)}
-                  </td>
-
-                  <td data-label="Cena łączna" className="whitespace-nowrap px-3 py-5 text-lg font-semibold text-[#1f3d2b]">
-                    <HistoryValue outdated={row.outdated}>
-                      {money(row.newPrice + ROAD_PRICE)}
-                    </HistoryValue>
+                  <td data-label="Udziały drogowe" className="max-w-xs px-3 py-5 text-[#1f3d2b]">
+                    {!row.outdated && row.status ? (
+                      <RoadExtra id={row.unitId} day={day} />
+                    ) : (
+                      <a className="underline underline-offset-4" href="#historia-udzialow">Historia udziałów</a>
+                    )}
                   </td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-
-        <p className="mt-5 text-sm leading-6 text-black/55">
-          Do ceny każdego lokalu doliczane są dwa udziały
-          w działkach drogowych po 1,00 PLN brutto,
-          czyli łącznie 2,00 PLN.
-        </p>
       </section>
+
+      <RoadHistory day={day} />
 
       {/* CSV */}
       <section className="bg-[#e4e6d7] py-16">

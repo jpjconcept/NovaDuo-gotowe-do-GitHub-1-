@@ -474,7 +474,7 @@ export default async function DomyPodWarszawaPage() {
               Jak porównać ceny domów z takim samym wyposażeniem?
             </h2>
             <p className="mt-6 text-lg leading-8 text-black/65">
-              W każdym lokalu w cenie są też ogrzewanie podłogowe i okna trzyszybowe. Porównaj ceny całkowite, położenie domu i powierzchnię terenu do wyłącznego użytkowania.
+              W każdym lokalu w cenie są też ogrzewanie podłogowe i okna trzyszybowe. Porównaj ceny samych lokali, położenie domu i powierzchnię terenu do wyłącznego użytkowania.
             </p>
             <a className="mt-3 inline-block font-medium text-[#1f3d2b] underline underline-offset-4" href="/segmenty-pod-warszawa">
               Zobacz układ sześciopokojowych segmentów
