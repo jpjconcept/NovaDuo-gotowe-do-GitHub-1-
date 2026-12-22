@@ -481,7 +481,7 @@ function FullscreenCardViewer({
   );
 }
 
-export default function UnitPicker({ offer, prices }) {
+export default function UnitPicker({ offer, prices, comparison }) {
   const homes = React.useMemo(() => offer.map(buildHome), [offer]);
   const [selectedId, setSelectedId] = useState(null);
   const viewedId = useRef(null);
@@ -672,7 +672,10 @@ export default function UnitPicker({ offer, prices }) {
             </p>
           </div>
 
-          <div className="mt-4 text-[#1f3d2b]">{prices}</div>
+          <div className="mt-4 flex flex-wrap items-center gap-x-8 gap-y-2 text-[#1f3d2b]">
+            {prices}
+            <a href="#porownanie" className="py-2 text-sm font-semibold underline underline-offset-4">Porównaj wszystkie lokale</a>
+          </div>
 
           {/* LEGENDA */}
           <div className="mt-4 flex flex-wrap gap-2 text-xs sm:text-sm">
@@ -962,6 +965,8 @@ export default function UnitPicker({ offer, prices }) {
           </div>
         </div>
       </section>
+
+      {comparison}
 
       {/* DODATKOWA INFORMACJA */}
       <section className="bg-[#e4e6d7] py-16">

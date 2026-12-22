@@ -2,6 +2,29 @@
 @tailwind components;
 @tailwind utilities;
 
+.unit-comparison td { padding: .8rem .75rem; }
+
+@media (max-width: 1023px) {
+  .unit-comparison { display: block; }
+  .unit-comparison thead { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden; }
+  .unit-comparison tbody {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: 1rem;
+  }
+  .unit-comparison tr { display: block; padding: 1rem; border-radius: 1.5rem; background: white; }
+  .unit-comparison th[scope="row"] { display: block; padding: 0 0 .5rem; }
+  .unit-comparison td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .75rem;
+    padding: .45rem 0;
+    border-top: 1px solid #1f3d2b12;
+  }
+  .unit-comparison td::before { content: attr(data-label); font-weight: 400; color: #536455; }
+}
+
 html {
   scroll-behavior: smooth;
 }
