@@ -1,3 +1,4 @@
+import AvailableHomes from "@/components/AvailableHomes";
 import ContactForm from "@/components/ContactForm";
 import { getOffer } from "@/lib/novaduo-offer";
 import { exteriors, interiors } from "@/lib/novaduo-images";
@@ -216,9 +217,11 @@ export default async function DomyZOgrodemPodWarszawaPage() {
             </h1>
 
             <p className="mt-7 max-w-2xl text-lg leading-8 text-black/65">
-              NovaDuo oferuje przestronne lokale z prywatnymi ogrodami i terenem do wyłącznego użytkowania od 255 do 424 m², garażami oraz nowoczesnymi instalacjami. Inwestycja
-              powstaje w Pogroszewie, w gminie Ożarów Mazowiecki.
+              Przy wyborze domu z ogrodem liczy się również kształt terenu. Zobacz, jak granice części przypisanej do lokalu przebiegają względem budynku, wejścia i wjazdu do garażu.
             </p>
+            <a className="mt-4 text-sm leading-6 text-[#1f3d2b] underline underline-offset-4" href="/lokalizacja">
+              Pogroszew, ul. Nowowiejska 58, gmina Ożarów Mazowiecki, powiat warszawski zachodni.
+            </a>
 
             <div className="mt-10 flex flex-col gap-4 sm:flex-row">
               <a
@@ -618,16 +621,15 @@ export default async function DomyZOgrodemPodWarszawaPage() {
             </div>
 
             <h2 className="text-4xl font-semibold tracking-tight md:text-5xl">
-              Porównaj wielkość terenu przy każdym lokalu
+              Który dostępny lokal ma największy teren?
             </h2>
-
             <p className="mt-6 text-lg leading-8 text-black/65">
-              Poszczególne lokale różnią się położeniem oraz powierzchnią
-              terenu do wyłącznego użytkowania. Aktualne ceny, statusy
-              sprzedaży, dokładne powierzchnie terenów do wyłącznego użytkowania i karty lokali
-              publikujemy w głównej ofercie NovaDuo.
+              Dostępne lokale uporządkowaliśmy od największego terenu do wyłącznego użytkowania. Podany metraż dotyczy całego przypisanego terenu i nie określa powierzchni samego trawnika.
             </p>
-
+            <a className="mt-3 inline-block font-medium text-[#1f3d2b] underline underline-offset-4" href="/lokale#porownanie">
+              Tabela terenów dla wszystkich lokali
+            </a>
+            <AvailableHomes offer={offer} byTerrain />
             <Link
               href="/lokale"
               className="mt-8 inline-flex h-12 items-center justify-center rounded-full bg-[#1f3d2b] px-7 text-white transition hover:bg-[#152b1e]"
@@ -636,9 +638,6 @@ export default async function DomyZOgrodemPodWarszawaPage() {
               <ArrowRight className="ml-2 h-4 w-4" />
             </Link>
 
-            <p className="mt-3 text-sm leading-6 text-black/50">
-              Wybierz numer lokalu, aby zobaczyć cenę i szczegóły.
-            </p>
           </div>
         </div>
       </section>

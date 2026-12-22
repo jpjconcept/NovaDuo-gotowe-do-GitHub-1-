@@ -1,3 +1,4 @@
+import AvailableHomes from "@/components/AvailableHomes";
 import ContactForm from "@/components/ContactForm";
 import { getOffer } from "@/lib/novaduo-offer";
 import { exteriors, interiors } from "@/lib/novaduo-images";
@@ -169,14 +170,15 @@ export default async function SegmentyPogroszewPage() {
             </div>
 
             <h1 className="max-w-4xl text-5xl font-semibold leading-[1.04] tracking-tight md:text-7xl">
-              Nowe segmenty w Pogroszewie na sprzedaż
+              Kameralne osiedle w Pogroszewie
             </h1>
 
             <p className="mt-7 max-w-2xl text-lg leading-8 text-black/65">
-              NovaDuo to kameralna inwestycja obejmująca osiem przestronnych
-              lokali z garażami i prywatnymi ogrodami. Powstaje w spokojnej
-              części Pogroszewa, w gminie Ożarów Mazowiecki.
+              Cztery budynki dwulokalowe stoją po obu stronach wewnętrznej drogi. Każdy z ośmiu lokali ma osobne wejście, garaż w bryle i własną część ogrodową.
             </p>
+            <a className="mt-4 text-sm leading-6 text-[#1f3d2b] underline underline-offset-4" href="/lokalizacja">
+              Pogroszew, ul. Nowowiejska 58, gmina Ożarów Mazowiecki, powiat warszawski zachodni.
+            </a>
 
             <div className="mt-10 flex flex-col gap-4 sm:flex-row">
               <a
@@ -443,16 +445,15 @@ export default async function SegmentyPogroszewPage() {
             </div>
 
             <h2 className="text-4xl font-semibold tracking-tight md:text-5xl">
-              Sprawdź dostępne lokale w Pogroszewie
+              Gdzie na osiedlu znajduje się lokal?
             </h2>
-
             <p className="mt-6 text-lg leading-8 text-black/65">
-              Lokale różnią się położeniem w inwestycji oraz powierzchnią
-              przypisanych terenów. Aktualne ceny, statusy sprzedaży, daty
-              obowiązywania cen i karty lokali publikujemy na głównej stronie
-              NovaDuo.
+              Porównaj na planie położenie wejścia i ogrodu względem drogi wewnętrznej. Sprawdź też, które lokale są skrajne, a które środkowe.
             </p>
-
+            <a className="mt-3 inline-block font-medium text-[#1f3d2b] underline underline-offset-4" href="/inwestycja">
+              Układ i zagospodarowanie osiedla
+            </a>
+            <AvailableHomes offer={offer} />
             <Link
               href="/lokale"
               className="mt-8 inline-flex h-12 items-center justify-center rounded-full bg-[#1f3d2b] px-7 text-white transition hover:bg-[#152b1e]"
@@ -461,9 +462,6 @@ export default async function SegmentyPogroszewPage() {
               <ArrowRight className="ml-2 h-4 w-4" />
             </Link>
 
-            <p className="mt-3 text-sm leading-6 text-black/50">
-              Wybierz numer lokalu, aby zobaczyć cenę i szczegóły.
-            </p>
           </div>
         </div>
       </section>

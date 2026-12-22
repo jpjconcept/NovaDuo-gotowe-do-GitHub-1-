@@ -1,3 +1,4 @@
+import AvailableHomes from "@/components/AvailableHomes";
 import ContactForm from "@/components/ContactForm";
 import { getOffer } from "@/lib/novaduo-offer";
 import { exteriors, interiors } from "@/lib/novaduo-images";
@@ -196,15 +197,15 @@ export default async function DomyOzarowMazowieckiPage() {
             </div>
 
             <h1 className="max-w-4xl text-5xl font-semibold leading-[1.04] tracking-tight md:text-7xl">
-              Nowe domy w gminie Ożarów Mazowiecki
+              Domy i segmenty w gminie Ożarów Mazowiecki
             </h1>
 
             <p className="mt-7 max-w-2xl text-lg leading-8 text-black/65">
-              NovaDuo to kameralna inwestycja czterech budynków dwulokalowych
-              w Pogroszewie. Oferuje przestronne lokale z garażem, prywatnym
-              ogrodem, pompą ciepła i rekuperacją, położone na terenie gminy
-              Ożarów Mazowiecki.
+              Pogroszew leży w powiecie warszawskim zachodnim. Szukając domu z dojazdem do Ożarowa Mazowieckiego lub na warszawskie Bemowo, sprawdź trasę z ul. Nowowiejskiej oraz aktualne połączenia autobusowe.
             </p>
+            <a className="mt-4 text-sm leading-6 text-[#1f3d2b] underline underline-offset-4" href="/lokalizacja">
+              Pogroszew, ul. Nowowiejska 58, gmina Ożarów Mazowiecki, powiat warszawski zachodni.
+            </a>
 
             <div className="mt-10 flex flex-col gap-4 sm:flex-row">
               <a
@@ -503,16 +504,15 @@ export default async function DomyOzarowMazowieckiPage() {
             </div>
 
             <h2 className="text-4xl font-semibold tracking-tight md:text-5xl">
-              Wybierz dom dopasowany do potrzeb rodziny
+              Jak zaplanować oglądanie domu?
             </h2>
-
             <p className="mt-6 text-lg leading-8 text-black/65">
-              Poszczególne lokale różnią się położeniem oraz powierzchnią
-              przypisanych terenów. Aktualne ceny, statusy sprzedaży, daty
-              obowiązywania cen i karty lokali publikujemy w głównej ofercie
-              inwestycji NovaDuo.
+              Wybierz na planie numery lokali po obu stronach drogi osiedlowej. Na miejscu porównaj wjazdy do garaży i położenie ogrodów. Termin wizyty ustal z biurem sprzedaży.
             </p>
-
+            <a className="mt-3 inline-block font-medium text-[#1f3d2b] underline underline-offset-4" href="/lokalizacja">
+              Mapa i połączenia z Warszawą
+            </a>
+            <AvailableHomes offer={offer} />
             <Link
               href="/lokale"
               className="mt-8 inline-flex h-12 items-center justify-center rounded-full bg-[#1f3d2b] px-7 text-white transition hover:bg-[#152b1e]"
@@ -521,9 +521,6 @@ export default async function DomyOzarowMazowieckiPage() {
               <ArrowRight className="ml-2 h-4 w-4" />
             </Link>
 
-            <p className="mt-3 text-sm leading-6 text-black/50">
-              Wybierz numer lokalu, aby zobaczyć cenę i szczegóły.
-            </p>
           </div>
         </div>
       </section>

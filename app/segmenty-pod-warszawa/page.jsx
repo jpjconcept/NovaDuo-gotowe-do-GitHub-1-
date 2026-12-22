@@ -1,3 +1,4 @@
+import AvailableHomes from "@/components/AvailableHomes";
 import ContactForm from "@/components/ContactForm";
 import { getOfferSummary } from "@/lib/novaduo-units";
 import CurrentPrices from "@/components/CurrentPrices";
@@ -171,15 +172,18 @@ export default async function SegmentyPodWarszawaPage() {
             </div>
 
             <h1 className="max-w-4xl text-[clamp(2rem,5vw,4.5rem)] font-semibold leading-[1.06] tracking-tight">
-              Nowe segmenty pod Warszawą z ogrodem i garażem
+              Sześciopokojowe segmenty pod Warszawą
             </h1>
 
             <div className="mt-4 text-[#1f3d2b]">
               <CurrentPrices summary={summary} />
             </div>
-            <p className="mt-4 max-w-2xl leading-7 text-black/70 lg:text-lg">
-              6 pokoi na dwóch kondygnacjach, 154,02–154,57 m² netto. W cenie pompa ciepła i kompletna rekuperacja.
+            <p className="mt-7 max-w-2xl text-lg leading-8 text-black/65">
+              Dwie pełne kondygnacje bez skosów pozwalają rozdzielić pracę i wypoczynek. Na parterze oprócz salonu jest osobny pokój. W zależności od układu możesz urządzić tam gabinet lub sypialnię.
             </p>
+            <a className="mt-4 text-sm leading-6 text-[#1f3d2b] underline underline-offset-4" href="/lokalizacja">
+              Pogroszew, ul. Nowowiejska 58, gmina Ożarów Mazowiecki, powiat warszawski zachodni.
+            </a>
             <div className="mt-5 flex flex-wrap gap-3">
               <a
                 href="/lokale"
@@ -432,16 +436,15 @@ export default async function SegmentyPodWarszawaPage() {
             </div>
 
             <h2 className="text-4xl font-semibold tracking-tight md:text-5xl">
-              Wybierz segment odpowiedni dla swojej rodziny
+              Jak porównać układy sześciu pokoi?
             </h2>
-
             <p className="mt-6 text-lg leading-8 text-black/65">
-              Poszczególne lokale różnią się położeniem oraz wielkością
-              przypisanych terenów. Szczegółowe i aktualne ceny, statusy
-              sprzedaży, powierzchnie oraz karty lokali znajdują się w głównej
-              ofercie inwestycji NovaDuo.
+              Otwórz kartę lokalu i sprawdź położenie pokoju na parterze względem wejścia oraz kuchni. Na piętrze porównaj rozmieszczenie łazienek i pralni.
             </p>
-
+            <a className="mt-3 inline-block font-medium text-[#1f3d2b] underline underline-offset-4" href="/faq">
+              Pytania o układ i powierzchnię
+            </a>
+            <AvailableHomes offer={offer} />
             <Link
               href="/lokale"
               className="mt-8 inline-flex h-12 items-center justify-center rounded-full bg-[#1f3d2b] px-7 text-white transition hover:bg-[#152b1e]"
@@ -450,9 +453,6 @@ export default async function SegmentyPodWarszawaPage() {
               <ArrowRight className="ml-2 h-4 w-4" />
             </Link>
 
-            <p className="mt-3 text-sm leading-6 text-black/50">
-              Wybierz numer lokalu, aby zobaczyć cenę i szczegóły.
-            </p>
           </div>
         </div>
       </section>

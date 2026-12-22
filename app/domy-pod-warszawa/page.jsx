@@ -1,3 +1,4 @@
+import AvailableHomes from "@/components/AvailableHomes";
 import ContactForm from "@/components/ContactForm";
 import { getOffer } from "@/lib/novaduo-offer";
 import { exteriors, interiors } from "@/lib/novaduo-images";
@@ -195,20 +196,15 @@ export default async function DomyPodWarszawaPage() {
             </div>
 
             <h1 className="max-w-4xl text-5xl font-semibold leading-[1.04] tracking-tight md:text-7xl">
-              Nowe domy pod Warszawą z ogrodem i garażem
+              Domy pod Warszawą z pompą ciepła i rekuperacją
             </h1>
 
            <p className="mt-7 max-w-2xl text-lg leading-8 text-black/65">
-  NovaDuo to kameralna inwestycja w Pogroszewie dla osób
-  poszukujących przestronnego domu pod Warszawą, prywatnego
-  ogrodu, garażu oraz nowoczesnych instalacji. Zobacz także{" "}
-  <a
-    href="/segmenty-pod-warszawa"
-    className="font-medium text-[#1f3d2b] underline underline-offset-4 hover:opacity-70"
-  >
-    segmenty pod Warszawą
-  </a>.
-</p>
+              Szukasz energooszczędnego domu na zachód od Warszawy? W NovaDuo powietrzna pompa ciepła ogrzewa dom i wodę, a wentylacja mechaniczna odzyskuje ciepło z usuwanego powietrza. Oba urządzenia są w cenie.
+            </p>
+            <a className="mt-4 text-sm leading-6 text-[#1f3d2b] underline underline-offset-4" href="/lokalizacja">
+              Pogroszew, ul. Nowowiejska 58, gmina Ożarów Mazowiecki, powiat warszawski zachodni.
+            </a>
 
             <div className="mt-10 flex flex-col gap-4 sm:flex-row">
               <a
@@ -475,16 +471,15 @@ export default async function DomyPodWarszawaPage() {
             </div>
 
             <h2 className="text-4xl font-semibold tracking-tight md:text-5xl">
-              Wybierz dom dopasowany do potrzeb rodziny
+              Jak porównać ceny domów z takim samym wyposażeniem?
             </h2>
-
             <p className="mt-6 text-lg leading-8 text-black/65">
-              Poszczególne lokale różnią się położeniem oraz powierzchnią
-              przypisanych terenów. Aktualne ceny, statusy sprzedaży, daty
-              obowiązywania cen i karty lokali publikujemy w głównej ofercie
-              inwestycji NovaDuo.
+              W każdym lokalu w cenie są też ogrzewanie podłogowe i okna trzyszybowe. Porównaj ceny całkowite, położenie domu i powierzchnię terenu do wyłącznego użytkowania.
             </p>
-
+            <a className="mt-3 inline-block font-medium text-[#1f3d2b] underline underline-offset-4" href="/segmenty-pod-warszawa">
+              Zobacz układ sześciopokojowych segmentów
+            </a>
+            <AvailableHomes offer={offer} />
             <Link
               href="/lokale"
               className="mt-8 inline-flex h-12 items-center justify-center rounded-full bg-[#1f3d2b] px-7 text-white transition hover:bg-[#152b1e]"
@@ -493,9 +488,6 @@ export default async function DomyPodWarszawaPage() {
               <ArrowRight className="ml-2 h-4 w-4" />
             </Link>
 
-            <p className="mt-3 text-sm leading-6 text-black/50">
-              Wybierz numer lokalu, aby zobaczyć cenę i szczegóły.
-            </p>
           </div>
         </div>
       </section>

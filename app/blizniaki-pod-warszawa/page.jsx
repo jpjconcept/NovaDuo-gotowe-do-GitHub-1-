@@ -1,3 +1,4 @@
+import AvailableHomes from "@/components/AvailableHomes";
 import ContactForm from "@/components/ContactForm";
 import { getOffer } from "@/lib/novaduo-offer";
 import { exteriors, interiors } from "@/lib/novaduo-images";
@@ -195,15 +196,15 @@ export default async function BlizniakiPodWarszawaPage() {
             </div>
 
             <h1 className="max-w-4xl text-5xl font-semibold leading-[1.04] tracking-tight md:text-7xl">
-              Nowe bliźniaki pod Warszawą z ogrodem i garażem
+              Bliźniaki w okolicach Starych Babic
             </h1>
 
             <p className="mt-7 max-w-2xl text-lg leading-8 text-black/65">
-              NovaDuo to kameralna inwestycja czterech budynków dwulokalowych
-              w Pogroszewie. Oferuje przestrzeń domu, prywatny ogród, garaż
-              oraz nowoczesne rozwiązania techniczne w spokojnym otoczeniu
-              pod Warszawą.
+              Jeśli szukasz bliźniaka po zachodniej stronie Warszawy, w NovaDuo możesz porównać lokale w budynkach jednorodzinnych dwulokalowych. Osiedle powstaje w Pogroszewie, w sąsiedztwie gminy Stare Babice.
             </p>
+            <a className="mt-4 text-sm leading-6 text-[#1f3d2b] underline underline-offset-4" href="/lokalizacja">
+              Pogroszew, ul. Nowowiejska 58, gmina Ożarów Mazowiecki, powiat warszawski zachodni.
+            </a>
 
             <div className="mt-10 flex flex-col gap-4 sm:flex-row">
               <a
@@ -472,16 +473,15 @@ export default async function BlizniakiPodWarszawaPage() {
             </div>
 
             <h2 className="text-4xl font-semibold tracking-tight md:text-5xl">
-              Wybierz lokal dopasowany do potrzeb rodziny
+              Co rozdziela sąsiednie lokale?
             </h2>
-
             <p className="mt-6 text-lg leading-8 text-black/65">
-              Poszczególne lokale różnią się położeniem oraz powierzchnią
-              przypisanych terenów. Aktualne ceny, statusy sprzedaży, daty
-              obowiązywania cen i karty lokali publikujemy w głównej ofercie
-              inwestycji NovaDuo.
+              Ściany między lokalami wykonano z bloczków Silka E24S. Na rzutach sprawdzisz, które pomieszczenia przylegają do tej ściany i po której stronie znajduje się garaż.
             </p>
-
+            <a className="mt-3 inline-block font-medium text-[#1f3d2b] underline underline-offset-4" href="/standard">
+              Konstrukcja i standard budynków
+            </a>
+            <AvailableHomes offer={offer} />
             <Link
               href="/lokale"
               className="mt-8 inline-flex h-12 items-center justify-center rounded-full bg-[#1f3d2b] px-7 text-white transition hover:bg-[#152b1e]"
@@ -490,9 +490,6 @@ export default async function BlizniakiPodWarszawaPage() {
               <ArrowRight className="ml-2 h-4 w-4" />
             </Link>
 
-            <p className="mt-3 text-sm leading-6 text-black/50">
-              Wybierz numer lokalu, aby zobaczyć cenę i szczegóły.
-            </p>
           </div>
         </div>
       </section>
