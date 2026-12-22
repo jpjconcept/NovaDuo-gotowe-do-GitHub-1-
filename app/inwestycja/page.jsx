@@ -1,3 +1,5 @@
+import RoomHeights from "@/components/RoomHeights";
+import { heightPhrase } from "@/lib/novaduo-heights";
 import { getOffer } from "@/lib/novaduo-offer";
 import { exteriors } from "@/lib/novaduo-images";
 import { ProjectPhoto } from "@/components/ProjectPhoto";
@@ -20,13 +22,15 @@ import {
   Wind,
 } from "lucide-react";
 
+const description = `NovaDuo w Pogroszewie. Osiem lokali po sześć pokoi, każdy z garażem i ogrodem. Projektowana wysokość pokoi – ${heightPhrase}.`;
+
 export const metadata = withSocialMetadata({
   title: "Osiem lokali na zamkniętym osiedlu w Pogroszewie",
-  description: "NovaDuo to ogrodzone osiedle ośmiu lokali 154,02–154,57 m² netto. Sześć pokoi, garaż, powietrzna pompa ciepła i rekuperacja z centralą w cenie.",
+  description,
   alternates: { canonical: "https://www.jpjconcept.pl/inwestycja" },
   openGraph: {
     title: "Osiem lokali na zamkniętym osiedlu w Pogroszewie | NovaDuo",
-    description: "NovaDuo to ogrodzone osiedle ośmiu lokali 154,02–154,57 m² netto. Sześć pokoi, garaż, powietrzna pompa ciepła i rekuperacja z centralą w cenie.",
+    description,
     url: "https://www.jpjconcept.pl/inwestycja",
     siteName: "NovaDuo",
     locale: "pl_PL",
@@ -93,6 +97,7 @@ export default async function InwestycjaPage() {
                 w Pogroszewie
               </span>
             </h1>
+            <RoomHeights />
 
             <p className="mt-7 max-w-2xl text-lg leading-8 text-black/65">
               NovaDuo to niewielka inwestycja obejmująca

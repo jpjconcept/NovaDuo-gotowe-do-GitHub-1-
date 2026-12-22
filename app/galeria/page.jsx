@@ -1,3 +1,4 @@
+import { heightPhrase } from "@/lib/novaduo-heights";
 import { withSocialMetadata } from "@/lib/novaduo-metadata";
 import { constructionPhoto, exteriors, exteriorImages, interiorImages } from "@/lib/novaduo-images";
 import constructionImages from "@/lib/generated-construction/gallery.json";
@@ -122,9 +123,8 @@ export default function GaleriaPage() {
             </h2>
 
             <p className="mt-3 max-w-3xl leading-7 text-black/55">
-              Zobacz inspiracje dotyczące urządzenia wnętrz
-              oraz przykładowe możliwości aranżacji
-              funkcjonalnej przestrzeni NovaDuo.
+              Zobacz przykładowe aranżacje salonu i sypialni. Projektowana wysokość
+              pomieszczeń mieszkalnych wynosi {heightPhrase}.
             </p>
           </div>
 

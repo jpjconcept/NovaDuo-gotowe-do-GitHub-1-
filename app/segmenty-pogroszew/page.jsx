@@ -1,3 +1,4 @@
+import { heightPhrase } from "@/lib/novaduo-heights";
 import AvailableHomes from "@/components/AvailableHomes";
 import ContactForm from "@/components/ContactForm";
 import { getOffer } from "@/lib/novaduo-offer";
@@ -5,7 +6,7 @@ import { exteriors, interiors } from "@/lib/novaduo-images";
 import { ProjectPhoto, ProjectGallery } from "@/components/ProjectPhoto";
 import ConstructionProgress from "@/components/ConstructionProgress";
 import NovaDuoSitePlan from "../../components/NovaDuoSitePlan";
-import { estateId, organizationId, websiteId } from "../../lib/novaduo-schema";
+import { estateWithHeights, organizationId, websiteId } from "../../lib/novaduo-schema";
 import { withSocialMetadata } from "../../lib/novaduo-metadata";
 import Link from "next/link";
 import SiteHeader from "../../components/SiteHeader";
@@ -123,7 +124,7 @@ export default async function SegmentyPogroszewPage() {
     url: "https://www.jpjconcept.pl/segmenty-pogroszew",
     image:
       `https://www.jpjconcept.pl${exteriors.gardens.src}`,
-    about: { "@id": estateId },
+    about: estateWithHeights(),
     isPartOf: { "@id": websiteId },
     publisher: { "@id": organizationId },
   };
@@ -367,9 +368,8 @@ export default async function SegmentyPogroszewPage() {
             </h2>
 
             <p className="mt-6 text-lg leading-8 text-black/65">
-              Lokale NovaDuo realizowane są w standardzie deweloperskim z
-              instalacjami wpływającymi na wygodę użytkowania, jakość
-              powietrza oraz sposób ogrzewania budynku.
+              Projektowana wysokość pomieszczeń mieszkalnych wynosi <strong>{heightPhrase}</strong>.
+              W każdym z ośmiu lokali piętro ma pionowe ściany, więc meble można ustawić także przy ścianach zewnętrznych.
             </p>
           </div>
 

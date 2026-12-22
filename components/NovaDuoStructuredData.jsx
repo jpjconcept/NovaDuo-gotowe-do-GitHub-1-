@@ -8,14 +8,14 @@ import {
 } from "../lib/novaduo-standard";
 import { NOVADUO_UNIT_IDS } from "../lib/novaduo-units";
 import SchemaGraph from "./SchemaGraph";
-import { breadcrumbs, estateId, offerListing, offerPlace, unitUrl } from "../lib/novaduo-schema";
+import { breadcrumbs, estateId, offerListing, estateWithHeights, roomHeightProperties, unitUrl } from "../lib/novaduo-schema";
 
 function property(name, value) {
   return { "@type": "PropertyValue", name, value };
 }
 
 export default function NovaDuoStructuredData({ includeUnits = false, summary }) {
-  const place = offerPlace(summary);
+  const place = estateWithHeights(summary);
   const estate = {
     ...place,
     url: "https://www.jpjconcept.pl/inwestycja",
@@ -41,6 +41,7 @@ export default function NovaDuoStructuredData({ includeUnits = false, summary })
     name: `Lokal ${id} NovaDuo`,
     containedInPlace: { "@id": estateId },
     additionalProperty: [
+      ...roomHeightProperties,
       {
         "@type": "PropertyValue",
         name: "Powierzchnia netto",

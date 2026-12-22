@@ -1,3 +1,4 @@
+import { heightQuestion } from "@/lib/novaduo-heights";
 import SiteHeader from "@/components/SiteHeader";
 import SchemaGraph from "@/components/SchemaGraph";
 import { buyerQuestions } from "@/lib/novaduo-faq";
@@ -44,7 +45,7 @@ export default async function QuestionsPage() {
                 <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">{title}</h2>
                 <div className="my-4 divide-y divide-black/10 rounded-3xl bg-white px-5 shadow-sm md:px-7">
                   {questions.map(([question, answer]) => (
-                    <details key={question} open={id === "ceny"} className="group py-5">
+                    <details key={question} open={id === "ceny" || question === heightQuestion} className="group py-5">
                       <summary className="flex cursor-pointer list-none items-center justify-between gap-5 font-semibold">
                         {question}<span aria-hidden="true" className="text-2xl font-normal leading-none group-open:rotate-45">+</span>
                       </summary>

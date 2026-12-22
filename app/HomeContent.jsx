@@ -1,5 +1,7 @@
 "use client";
 
+import RoomHeights from "@/components/RoomHeights";
+import { heightPhrase } from "@/lib/novaduo-heights";
 import { exteriors, interiors } from "@/lib/novaduo-images";
 import ConstructionProgress from "@/components/ConstructionProgress";
 import { ProjectPhoto } from "@/components/ProjectPhoto";
@@ -75,38 +77,23 @@ export default function HomeContent({ prices }) {
     <main className="min-h-screen bg-[#f6f3ec] text-[#1f241f] pb-0">
       {/* WSPÓLNE MENU */}
       <SiteHeader />
-      <MobileHome prices={prices} />
 
       {/* HERO */}
       <section className="relative overflow-hidden">
         <div className="absolute inset-0 hidden md:block bg-[radial-gradient(circle_at_75%_25%,rgba(78,113,76,0.20),transparent_38%),linear-gradient(120deg,#f6f3ec,#e7eadc)]" />
 
-        <div className="relative mx-auto grid max-w-7xl gap-8 px-5 pt-5 md:px-6 md:py-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:py-16">
+        <div className="relative mx-auto grid max-w-7xl gap-8 px-5 py-5 md:px-6 md:py-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:py-16">
           <div>
             <p className="mb-3 text-sm font-medium text-[#1f3d2b]">NovaDuo · Pogroszew, gmina Ożarów Mazowiecki</p>
             <h1 className="max-w-3xl text-[clamp(2rem,7vw,3.5rem)] font-semibold leading-[1.06] tracking-tight text-[#1f3d2b] xl:text-6xl">
               Domy i segmenty w Pogroszewie
             </h1>
-            <p className="mt-3 text-sm leading-6 text-black/70 md:hidden">Osiem lokali z ogrodem, garażem i osobnym wejściem. Pełne piętro bez skosów.</p>
+            <RoomHeights featured />
             <div className="hidden md:block">
               {prices && <div className="mt-5 text-[#1f3d2b]">{prices}</div>}
-              <p className="mt-5 text-lg font-semibold">Więcej domu. Więcej przestrzeni. Więcej w standardzie.</p>
-              <p className="mt-4 max-w-2xl text-xl font-medium leading-8 text-[#1f3d2b] md:text-2xl">
-                154,02–154,57 m² powierzchni netto.
-                <br />
-                <strong>Bez skosów.</strong>
-                <br />
-                Bez niewykończonego poddasza do późniejszej adaptacji.
-              </p>
-
-              <p className="mt-5 max-w-2xl text-lg leading-8 text-black/65">
-                Sześć pokoi, garaż w bryle, teren do wyłącznego użytkowania
-                od <strong>255 do 424 m²</strong> oraz
-                <strong>
-                  {" "}
-                  pompa ciepła i rekuperator w cenie lokalu
-                </strong>
-                .
+              <p className="mt-5 max-w-2xl text-lg leading-7 text-black/70">
+                <strong>154,02–154,57 m² netto</strong>, sześć pokoi, garaż w bryle i teren
+                do wyłącznego użytkowania od 255 do 424 m². Pompa ciepła i rekuperator w cenie lokalu.
               </p>
 
               <p className="mt-5 font-medium text-[#1f3d2b]">Planowane zakończenie budowy w 2027 r.</p>
@@ -158,6 +145,7 @@ export default function HomeContent({ prices }) {
         </div>
       </section>
 
+      <MobileHome prices={prices} />
       <MobileDetails />
 
       {/* 4 NAJWAŻNIEJSZE PRZEWAGI */}
@@ -218,31 +206,17 @@ export default function HomeContent({ prices }) {
         <div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
           <div>
             <div className="inline-flex rounded-full border border-[#e7c46a]/30 bg-[#e7c46a]/10 px-4 py-2 text-sm font-semibold text-[#e7c46a]">
-              PEŁNOWARTOŚCIOWE METRY
+              WYSOKOŚĆ POMIESZCZEŃ MIESZKALNYCH
             </div>
 
             <h2 className="mt-6 text-4xl font-semibold leading-tight tracking-tight md:text-6xl">
-              Sześć pokoi na dwóch pełnych kondygnacjach.
-              <br />
-              <span className="text-[#e7c46a]">
-                Przestrzeń, którą możesz urządzić bez ograniczeń skosami.
-              </span>
+              Wysoki salon i pełne piętro <span className="text-[#e7c46a]">bez skosów</span>
             </h2>
 
-            <div className="mt-8 text-4xl font-bold tracking-tight md:text-5xl">
-              BEZ SKOSÓW.
-            </div>
-
-            <p className="mt-6 max-w-2xl text-lg leading-8 text-white/75">
-              W NovaDuo piętro nie jest poddaszem ograniczonym skosami.
-              Otrzymujesz pełnowartościową kondygnację z pionowymi
-              ścianami, którą możesz normalnie umeblować i wykorzystać.
-            </p>
-
-            <p className="mt-5 max-w-2xl text-lg leading-8 text-white/75">
-              Łóżko, szafa, biurko czy zabudowa mogą stanąć tam,
-              gdzie są naprawdę potrzebne — a nie tylko tam,
-              gdzie pozwala na to wysokość pod skosem.
+            <p className="mt-6 max-w-2xl text-lg leading-8 text-white/85">
+              Ponadstandardowa wysokość pomieszczeń – {heightPhrase} – nadaje wnętrzom NovaDuo
+              wyjątkową przestronność. Wysoki salon z otwartą strefą dzienną oraz pełnowartościowe
+              piętro bez skosów zapewniają swobodę aranżacji i komfort codziennego życia.
             </p>
 
             <div className="mt-8 rounded-[1.5rem] border border-white/10 bg-white/[0.06] p-6">

@@ -1,3 +1,5 @@
+import RoomHeights from "@/components/RoomHeights";
+import { heightPhrase } from "@/lib/novaduo-heights";
 import RoadNotice, { RoadExtra } from "@/components/RoadNotice";
 import { roadExtra } from "@/lib/novaduo-roads";
 import SchemaGraph from "@/components/SchemaGraph";
@@ -29,7 +31,7 @@ export async function generateMetadata({ params }) {
   const title = `Lokal ${unit.id} w Pogroszewie – ${areaRange([unit.netArea])} netto`;
   const price = priceText(unit);
   const terrain = unit.terrain ? ` Teren do wyłącznego użytkowania ${areaRange([unit.terrain])}.` : "";
-  const description = `NovaDuo, Pogroszew. ${unit.position} lokal ${unit.id}, ${areaRange([unit.netArea])} netto.${terrain} ${getStatusLabel(unit.status)}${price ? " · " + price + ". " + roadExtra(unit.id, unit.roadDay) : "."}`;
+  const description = `NovaDuo, Pogroszew. ${unit.position} lokal ${unit.id}, ${areaRange([unit.netArea])} netto.${terrain} ${getStatusLabel(unit.status)}${price ? " · " + price + ". " + roadExtra(unit.id, unit.roadDay) : "."} Projektowana wysokość pokoi – ${heightPhrase}.`;
   const url = "https://www.jpjconcept.pl" + unitPath(unit.id);
   return withSocialMetadata({
     title, description, alternates: { canonical: url },
@@ -89,6 +91,7 @@ export default async function UnitPage({ params }) {
                 </div>
               ))}
             </dl>
+            <RoomHeights />
           </div>
           <div>
             {price ? (

@@ -1,3 +1,4 @@
+import { heightPhrase } from "@/lib/novaduo-heights";
 import RoadNotice, { RoadExtra } from "./RoadNotice";
 import { areaRange, compareUnits, priceText } from "@/lib/novaduo-details";
 import { getStatusLabel } from "@/lib/novaduo-units";
@@ -14,6 +15,10 @@ export default function UnitComparisonTable({ offer, summary }) {
   return (
     <section id="porownanie" className="mx-auto max-w-7xl scroll-mt-20 px-5 pb-14 text-[#1f3d2b] lg:scroll-mt-40">
       <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">Porównaj lokale NovaDuo</h2>
+      <p className="mt-3 max-w-3xl leading-7">
+        We wszystkich ośmiu lokalach projektowana wysokość pomieszczeń mieszkalnych
+        wynosi <strong>{heightPhrase}</strong>.
+      </p>
       {!summary ? (
         <p className="mt-4">Nie udało się potwierdzić aktualnej oferty. <a href="/lokale" className="underline">Odśwież stronę</a></p>
       ) : (

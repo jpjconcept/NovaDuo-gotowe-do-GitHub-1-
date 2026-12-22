@@ -1,3 +1,5 @@
+import RoomHeights from "@/components/RoomHeights";
+import { heightPhrase, heightScope, roomHeightCm } from "@/lib/novaduo-heights";
 import { exteriors } from "@/lib/novaduo-images";
 import { ProjectPhoto } from "@/components/ProjectPhoto";
 import { withSocialMetadata } from "../../lib/novaduo-metadata";
@@ -13,13 +15,15 @@ import {
   Zap,
 } from "lucide-react";
 
+const description = `Standard NovaDuo. Projektowana wysokość pokoi – ${heightPhrase}. Pompa ciepła, ogrzewanie podłogowe i rekuperacja w cenie.`;
+
 export const metadata = withSocialMetadata({
   title: "Standard techniczny i wyposażenie w cenie",
-  description: "Standard NovaDuo: lokale 154,02–154,57 m² netto, Ytong 24 cm, pompa ciepła i kompletna rekuperacja w cenie. Sprawdź przygotowanie pod fotowoltaikę.",
+  description,
   alternates: { canonical: "https://www.jpjconcept.pl/standard" },
   openGraph: {
     title: "Standard techniczny i wyposażenie w cenie | NovaDuo",
-    description: "Standard NovaDuo: lokale 154,02–154,57 m² netto, Ytong 24 cm, pompa ciepła i kompletna rekuperacja w cenie. Sprawdź przygotowanie pod fotowoltaikę.",
+    description,
     url: "https://www.jpjconcept.pl/standard",
     siteName: "NovaDuo",
     locale: "pl_PL",
@@ -65,6 +69,7 @@ export default function StandardPage() {
             <h1 className="text-4xl font-semibold leading-tight tracking-tight md:text-6xl">
               Standard wykończenia domów NovaDuo
             </h1>
+            <RoomHeights />
             <p className="mt-6 text-lg leading-8 text-black/65">
               W Pogroszewie powstają cztery budynki dwulokalowe. W każdym lokalu do dyspozycji masz sześć pokoi, garaż i dwie pełne kondygnacje bez skosów.
             </p>
@@ -101,7 +106,15 @@ export default function StandardPage() {
       </section>
 
       <NovaDuoStructuredData />
-      <NovaDuoStandard showConstruction />
+      <NovaDuoStandard showConstruction>
+        <div className="mt-5 rounded-3xl bg-white p-6 md:p-8">
+          <h3 className="text-xl font-semibold">Projektowana wysokość pomieszczeń mieszkalnych</h3>
+          <p className="mt-2 leading-7">
+            We wszystkich ośmiu lokalach przewidziano {roomHeightCm.ground} cm na parterze
+            i {roomHeightCm.upper} cm na piętrze. {heightScope}
+          </p>
+        </div>
+      </NovaDuoStandard>
 
       {/* CODZIENNA WYGODA */}
       <section className="py-20">

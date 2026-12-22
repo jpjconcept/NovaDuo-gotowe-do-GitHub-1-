@@ -3,6 +3,7 @@
 
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import RoadNotice, { RoadExtra } from "@/components/RoadNotice";
+import { heightPhrase } from "@/lib/novaduo-heights";
 import SiteHeader from "../../components/SiteHeader";
 import MobileCardViewer from "../../components/MobileCardViewer";
 import { EquipmentLists } from "../../components/NovaDuoStandard";
@@ -671,6 +672,7 @@ export default function UnitPicker({ offer, prices, comparison }) {
             </h1>
 
             <p className="mt-6 max-w-3xl text-lg leading-8 text-black/65">
+              Wysokość pokoi według projektu to <strong className="text-[#1f3d2b]">{heightPhrase}</strong>.
               Wybierz numer lokalu, żeby sprawdzić cenę i szczegóły. Dotknij budynku na planie, aby otworzyć rzut.
             </p>
           </div>

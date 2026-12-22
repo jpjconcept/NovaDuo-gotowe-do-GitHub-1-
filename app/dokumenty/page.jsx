@@ -1,3 +1,4 @@
+import { heightPhrase } from "@/lib/novaduo-heights";
 import { withSocialMetadata } from "@/lib/novaduo-metadata";
 import { getOffer } from "@/lib/novaduo-offer";
 import { exteriors } from "@/lib/novaduo-images";
@@ -224,7 +225,8 @@ export default async function DokumentyPage() {
 
             <p className="mt-5 max-w-3xl text-lg leading-8 text-black/65">
               Wybierz numer lokalu, aby otworzyć jego kartę
-              z układem funkcjonalnym i podstawowymi informacjami.
+              z układem funkcjonalnym i podstawowymi informacjami. We wszystkich lokalach
+              projektowana wysokość pomieszczeń mieszkalnych wynosi {heightPhrase}.
             </p>
             <p className="mt-3 text-sm leading-6 text-black/70">
               {cardVisualizationNote} <a href="/standard" className="font-semibold underline">Zobacz pełny standard techniczny</a>.
