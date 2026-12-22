@@ -1,3 +1,6 @@
+import { NOVADUO_UNIT_IDS } from "../lib/novaduo-units";
+import { unitPath } from "../lib/novaduo-catalog";
+
 export default function sitemap() {
   const baseUrl = "https://www.jpjconcept.pl";
 
@@ -63,6 +66,7 @@ export default function sitemap() {
     {
       url: `${baseUrl}/lokale`,
     },
+    ...NOVADUO_UNIT_IDS.map(id => ({ url: baseUrl + unitPath(id) })),
     {
       url: `${baseUrl}/standard`,
     },

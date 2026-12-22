@@ -9,6 +9,7 @@ import UnitCardCaption from "../../components/UnitCardCaption";
 import NovaDuoSitePlan from "../../components/NovaDuoSitePlan";
 import { getUnitAreas } from "../../lib/novaduo-standard";
 import { unitPosition } from "@/lib/novaduo-public-status";
+import { unitPath } from "@/lib/novaduo-catalog";
 import { trackEvent } from "@/lib/analytics";
 
 import {
@@ -809,8 +810,7 @@ export default function UnitPicker({ offer, prices, comparison }) {
                 </h2>
 
                 <p className="mt-4 leading-7 text-black/60">
-                  Ten lokal został sprzedany. Szczegółowe dane,
-                  cena oraz karta lokalu nie są już dostępne.
+                  Ten lokal został sprzedany. Cena oraz karta lokalu nie są już dostępne.
                 </p>
 
                 <a
@@ -928,6 +928,9 @@ export default function UnitPicker({ offer, prices, comparison }) {
                 </div>
 
                 <div className="mt-8 grid gap-3">
+                  <a className="py-2 text-center font-semibold text-[#1f3d2b] underline underline-offset-4" href={unitPath(selectedHome.id)}>
+                    Szczegóły lokalu {selectedHome.id} i prospekt
+                  </a>
                   {canOpenCard(selectedHome) && (
                     <button
                       type="button"

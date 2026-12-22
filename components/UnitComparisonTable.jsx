@@ -1,5 +1,6 @@
 import { areaRange, compareUnits, priceText } from "@/lib/novaduo-details";
 import { getStatusLabel } from "@/lib/novaduo-units";
+import { unitPath } from "@/lib/novaduo-catalog";
 
 const tones = {
   available: "bg-[#e4eddd] text-[#23482e]",
@@ -42,7 +43,9 @@ export default function UnitComparisonTable({ offer, summary }) {
               <tbody>
                 {units.map(unit => (
                   <tr key={unit.id} className="border-t border-black/5 hover:bg-[#fafaf5]">
-                    <th scope="row" className="px-3 py-4 text-base">{unit.id}</th>
+                    <th scope="row" className="px-3 py-4 text-base">
+                      <a className="inline-block underline underline-offset-4" href={unitPath(unit.id)}>Lokal {unit.id}</a>
+                    </th>
                     <td data-label="Status"><span className={`inline-block rounded-full px-3 py-1 text-xs font-medium ${tones[unit.status]}`}>{getStatusLabel(unit.status)}</span></td>
                     <td data-label="Położenie">{unit.position}</td>
                     <td data-label="Netto" className="font-semibold">{areaRange([unit.netArea])}</td>

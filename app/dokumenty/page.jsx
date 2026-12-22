@@ -3,7 +3,8 @@ import { exteriors } from "@/lib/novaduo-images";
 import { cardVisualizationNote } from "../../lib/novaduo-standard";
 import SiteHeader from "../../components/SiteHeader";
 import TrackedDocumentLink from "../../components/TrackedDocumentLink";
-import { getStatusLabel } from "../../lib/novaduo-units";
+import { unitDocuments } from "@/lib/novaduo-catalog";
+import { NOVADUO_UNIT_IDS, getStatusLabel } from "../../lib/novaduo-units";
 
 import {
   ArrowRight,
@@ -34,48 +35,7 @@ export const metadata = {
   },
 };
 
-const unitCards = [
-  {
-    id: "58/1",
-    task: "Zadanie nr 1",
-    href: "/karty-lokali/lokal-58-1.png",
-  },
-  {
-    id: "58/3",
-    task: "Zadanie nr 1",
-    href: "/karty-lokali/lokal-58-3.png",
-  },
-  {
-    id: "58/5",
-    task: "Zadanie nr 1",
-    href: "/karty-lokali/lokal-58-5.png",
-  },
-  {
-    id: "58/7",
-    task: "Zadanie nr 1",
-    href: "/karty-lokali/lokal-58-7.png",
-  },
-  {
-    id: "58/2",
-    task: "Zadanie nr 2",
-    href: "/karty-lokali/lokal-58-2.png",
-  },
-  {
-    id: "58/4",
-    task: "Zadanie nr 2",
-    href: "/karty-lokali/lokal-58-4.png",
-  },
-  {
-    id: "58/6",
-    task: "Zadanie nr 2",
-    href: "/karty-lokali/lokal-58-6.png",
-  },
-  {
-    id: "58/8",
-    task: "Zadanie nr 2",
-    href: "/karty-lokali/lokal-58-8.png",
-  },
-];
+const unitCards = NOVADUO_UNIT_IDS.map(unitDocuments);
 
 export default async function DokumentyPage() {
   const offer = await getOffer();
