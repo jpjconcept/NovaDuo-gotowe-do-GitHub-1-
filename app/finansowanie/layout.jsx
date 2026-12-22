@@ -1,5 +1,6 @@
+import { withSocialMetadata } from "@/lib/novaduo-metadata";
 import { exteriors } from "@/lib/novaduo-images";
-export const metadata = {
+export const metadata = withSocialMetadata({
   title: "Finansowanie zakupu lokalu",
   description:
     "Sprawdź, jak skonsultować finansowanie zakupu lokalu w NovaDuo. Skontaktuj się z doradcą kredytowym.",
@@ -11,9 +12,9 @@ export const metadata = {
     siteName: "NovaDuo",
     locale: "pl_PL",
     type: "website",
-    images: [exteriors.entrance.src],
+    images: [{ url: exteriors.entrance.src, alt: exteriors.entrance.alt }],
   },
-};
+});
 
 export default function Layout({ children }) {
   return children;

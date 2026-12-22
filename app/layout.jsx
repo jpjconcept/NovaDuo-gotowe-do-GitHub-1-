@@ -1,3 +1,4 @@
+import { organizationId, websiteId } from "@/lib/novaduo-schema";
 import { exteriors } from "@/lib/novaduo-images";
 import "./globals.css";
 import AnalyticsConsent from "./AnalyticsConsent";
@@ -58,7 +59,7 @@ export const metadata = {
     images: [
       {
         url: exteriors.entrance.src,
-        alt: "NovaDuo – nowe domy i segmenty w Pogroszewie koło Ożarowa Mazowieckiego i Starych Babic",
+        alt: exteriors.entrance.alt,
       },
     ],
   },
@@ -68,7 +69,7 @@ export const metadata = {
     title:
       "NovaDuo – domy 154,02–154,57 m² netto w Pogroszewie",
     description: projectDescription,
-    images: [exteriors.entrance.src],
+    images: [{ url: exteriors.entrance.src, alt: exteriors.entrance.alt }],
   },
 
   robots: {
@@ -96,12 +97,16 @@ export default function RootLayout({ children }) {
   const websiteStructuredData = {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": websiteId,
     name: "NovaDuo",
     alternateName: "NovaDuo | JPJ Concept",
     url: "https://www.jpjconcept.pl",
     inLanguage: "pl-PL",
     publisher: {
       "@type": "Organization",
+      "@id": organizationId,
+      email: "kontakt@jpjconcept.pl",
+      telephone: "+48600397399",
       name: "JPJ Concept Sp. z o.o.",
       url: "https://www.jpjconcept.pl",
       logo: {

@@ -1,10 +1,12 @@
+import { heightPhrase } from "@/lib/novaduo-heights";
+import AvailableHomes from "@/components/AvailableHomes";
 import ContactForm from "@/components/ContactForm";
 import { getOffer } from "@/lib/novaduo-offer";
 import { exteriors, interiors } from "@/lib/novaduo-images";
 import { ProjectPhoto, ProjectGallery } from "@/components/ProjectPhoto";
 import ConstructionProgress from "@/components/ConstructionProgress";
 import NovaDuoSitePlan from "../../components/NovaDuoSitePlan";
-import { estateId } from "../../lib/novaduo-schema";
+import { estateWithHeights, organizationId, websiteId } from "../../lib/novaduo-schema";
 import { withSocialMetadata } from "../../lib/novaduo-metadata";
 import Link from "next/link";
 import SiteHeader from "../../components/SiteHeader";
@@ -52,7 +54,7 @@ export const metadata = withSocialMetadata({
     images: [
       {
         url: exteriors.gardens.src,
-        alt: "Domy NovaDuo z prywatnymi ogrodami pod Warszawą",
+        alt: exteriors.gardens.alt,
       },
     ],
   },
@@ -127,36 +129,6 @@ const faq = [
     answer:
       "Tak. Do każdego lokalu przypisana jest indywidualna przestrzeń ogrodowa przeznaczona do wyłącznego użytkowania mieszkańców danego lokalu.",
   },
-  {
-    question: "Gdzie znajdują się domy NovaDuo?",
-    answer:
-      "Inwestycja znajduje się przy ul. Nowowiejskiej 58 w Pogroszewie, w gminie Ożarów Mazowiecki, w zachodniej części aglomeracji warszawskiej.",
-  },
-  {
-    question: "Jaką powierzchnię mają lokale?",
-    answer:
-      "Większość lokali ma 154,57 m² powierzchni netto oraz 118,48 m² powierzchni użytkowej. Lokal 58/7 ma 154,02 m² powierzchni netto oraz 123,62 m² powierzchni użytkowej.",
-  },
-  {
-    question: "Czy każdy lokal posiada garaż?",
-    answer:
-      "Tak. Każdy lokal posiada garaż znajdujący się w bryle budynku.",
-  },
-  {
-    question: "Jak ogrzewane są budynki?",
-    answer:
-      "Ogrzewanie budynku i przygotowanie ciepłej wody użytkowej realizowane jest za pomocą powietrznej pompy ciepła. W lokalach przewidziano również ogrzewanie podłogowe.",
-  },
-  {
-    question: "Czy w standardzie znajduje się rekuperacja?",
-    answer:
-      "Tak. Cena każdego lokalu obejmuje kompletną wentylację mechaniczną z odzyskiem ciepła wraz z centralą rekuperacji.",
-  },
-  {
-    question: "Gdzie można sprawdzić ceny i dostępność?",
-    answer:
-      "Aktualne ceny, statusy sprzedaży, daty obowiązywania cen, powierzchnie terenów do wyłącznego użytkowania i karty lokali publikujemy w głównej ofercie inwestycji NovaDuo.",
-  },
 ];
 
 export default async function DomyZOgrodemPodWarszawaPage() {
@@ -169,19 +141,9 @@ export default async function DomyZOgrodemPodWarszawaPage() {
       "Nowe lokale w budynkach dwulokalowych z prywatnymi ogrodami i terenem do wyłącznego użytkowania od 255 do 424 m², garażem, pompą ciepła i rekuperacją.",
     url: "https://www.jpjconcept.pl/domy-z-ogrodem-pod-warszawa",
     inLanguage: "pl-PL",
-    isPartOf: {
-      "@type": "WebSite",
-      name: "NovaDuo | JPJ Concept",
-      url: "https://www.jpjconcept.pl",
-    },
-    about: { "@id": estateId },
-    publisher: {
-      "@type": "Organization",
-      name: "JPJ Concept Sp. z o.o.",
-      url: "https://www.jpjconcept.pl",
-      telephone: "+48600397399",
-      email: "kontakt@jpjconcept.pl",
-    },
+    about: estateWithHeights(),
+    isPartOf: { "@id": websiteId },
+    publisher: { "@id": organizationId },
   };
 
   const breadcrumbStructuredData = {
@@ -256,9 +218,11 @@ export default async function DomyZOgrodemPodWarszawaPage() {
             </h1>
 
             <p className="mt-7 max-w-2xl text-lg leading-8 text-black/65">
-              NovaDuo oferuje przestronne lokale z prywatnymi ogrodami i terenem do wyłącznego użytkowania od 255 do 424 m², garażami oraz nowoczesnymi instalacjami. Inwestycja
-              powstaje w Pogroszewie, w gminie Ożarów Mazowiecki.
+              Przy wyborze domu z ogrodem liczy się również kształt terenu. Zobacz, jak granice części przypisanej do lokalu przebiegają względem budynku, wejścia i wjazdu do garażu.
             </p>
+            <a className="mt-4 text-sm leading-6 text-[#1f3d2b] underline underline-offset-4" href="/lokalizacja">
+              Pogroszew, ul. Nowowiejska 58, gmina Ożarów Mazowiecki, powiat warszawski zachodni.
+            </a>
 
             <div className="mt-10 flex flex-col gap-4 sm:flex-row">
               <a
@@ -537,9 +501,8 @@ export default async function DomyZOgrodemPodWarszawaPage() {
             </h2>
 
             <p className="mt-6 text-lg leading-8 text-black/65">
-              Lokale NovaDuo realizowane są w standardzie deweloperskim z
-              rozwiązaniami wpływającymi na wygodę użytkowania, jakość
-              powietrza oraz sposób ogrzewania budynku.
+              Projektowana wysokość pomieszczeń mieszkalnych wynosi <strong>{heightPhrase}</strong>.
+              Otwarta strefa dzienna łączy salon z jadalnią i wychodzi na ogród.
             </p>
           </div>
 
@@ -658,16 +621,15 @@ export default async function DomyZOgrodemPodWarszawaPage() {
             </div>
 
             <h2 className="text-4xl font-semibold tracking-tight md:text-5xl">
-              Porównaj wielkość terenu przy każdym lokalu
+              Który dostępny lokal ma największy teren?
             </h2>
-
             <p className="mt-6 text-lg leading-8 text-black/65">
-              Poszczególne lokale różnią się położeniem oraz powierzchnią
-              terenu do wyłącznego użytkowania. Aktualne ceny, statusy
-              sprzedaży, dokładne powierzchnie terenów do wyłącznego użytkowania i karty lokali
-              publikujemy w głównej ofercie NovaDuo.
+              Dostępne lokale uporządkowaliśmy od największego terenu do wyłącznego użytkowania. Podany metraż dotyczy całego przypisanego terenu i nie określa powierzchni samego trawnika.
             </p>
-
+            <a className="mt-3 inline-block font-medium text-[#1f3d2b] underline underline-offset-4" href="/lokale#porownanie">
+              Tabela terenów dla wszystkich lokali
+            </a>
+            <AvailableHomes offer={offer} byTerrain />
             <Link
               href="/lokale"
               className="mt-8 inline-flex h-12 items-center justify-center rounded-full bg-[#1f3d2b] px-7 text-white transition hover:bg-[#152b1e]"
@@ -676,9 +638,6 @@ export default async function DomyZOgrodemPodWarszawaPage() {
               <ArrowRight className="ml-2 h-4 w-4" />
             </Link>
 
-            <p className="mt-3 text-sm leading-6 text-black/50">
-              Wybierz numer lokalu, aby zobaczyć cenę i szczegóły.
-            </p>
           </div>
         </div>
       </section>
@@ -730,6 +689,9 @@ export default async function DomyZOgrodemPodWarszawaPage() {
               </article>
             ))}
           </div>
+          <a className="mt-6 inline-block font-semibold text-[#1f3d2b] underline underline-offset-4" href="/faq">
+            Wszystkie pytania o ceny, standard i zakup
+          </a>
         </div>
       </section>
 
@@ -743,9 +705,9 @@ export default async function DomyZOgrodemPodWarszawaPage() {
               <div className="text-xs uppercase tracking-[0.18em] text-[#1f3d2b]/60">
                 Segmenty
               </div>
-              <h2 className="mt-3 text-xl font-semibold">
+              <span className="mt-3 block text-2xl font-semibold">
                 Pod Warszawą
-              </h2>
+              </span>
             </Link>
 
             <Link
@@ -755,7 +717,7 @@ export default async function DomyZOgrodemPodWarszawaPage() {
               <div className="text-xs uppercase tracking-[0.18em] text-[#1f3d2b]/60">
                 Segmenty
               </div>
-              <h2 className="mt-3 text-xl font-semibold">Pogroszew</h2>
+              <span className="mt-3 block text-2xl font-semibold">Pogroszew</span>
             </Link>
 
             <Link
@@ -765,9 +727,9 @@ export default async function DomyZOgrodemPodWarszawaPage() {
               <div className="text-xs uppercase tracking-[0.18em] text-[#1f3d2b]/60">
                 Bliźniaki
               </div>
-              <h2 className="mt-3 text-xl font-semibold">
+              <span className="mt-3 block text-2xl font-semibold">
                 Pod Warszawą
-              </h2>
+              </span>
             </Link>
 
             <Link
@@ -777,9 +739,9 @@ export default async function DomyZOgrodemPodWarszawaPage() {
               <div className="text-xs uppercase tracking-[0.18em] text-[#1f3d2b]/60">
                 Domy
               </div>
-              <h2 className="mt-3 text-xl font-semibold">
+              <span className="mt-3 block text-2xl font-semibold">
                 Ożarów Mazowiecki
-              </h2>
+              </span>
             </Link>
 
             <Link
@@ -789,9 +751,9 @@ export default async function DomyZOgrodemPodWarszawaPage() {
               <div className="text-xs uppercase tracking-[0.18em] text-[#1f3d2b]/60">
                 Domy
               </div>
-              <h2 className="mt-3 text-xl font-semibold">
+              <span className="mt-3 block text-2xl font-semibold">
                 Pod Warszawą
-              </h2>
+              </span>
             </Link>
           </div>
         </div>

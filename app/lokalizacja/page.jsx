@@ -1,3 +1,4 @@
+import { withSocialMetadata } from "@/lib/novaduo-metadata";
 import { exteriors } from "@/lib/novaduo-images";
 import { ProjectPhoto } from "@/components/ProjectPhoto";
 import SiteHeader from "../../components/SiteHeader";
@@ -19,7 +20,7 @@ import {
   Waves,
 } from "lucide-react";
 
-export const metadata = {
+export const metadata = withSocialMetadata({
   title: "Pogroszew – lokalizacja koło Ożarowa Mazowieckiego i Starych Babic",
   description:
     "Sprawdź lokalizację NovaDuo w Pogroszewie w gminie Ożarów Mazowiecki, w sąsiedztwie Starych Babic. Zobacz dojazd, szkoły, zakupy i rekreację.",
@@ -31,9 +32,9 @@ export const metadata = {
     siteName: "NovaDuo",
     locale: "pl_PL",
     type: "website",
-    images: [exteriors.entrance.src],
+    images: [{ url: exteriors.entrance.src, alt: exteriors.entrance.alt }],
   },
-};
+});
 
 export default function LokalizacjaPage() {
   return (
@@ -53,20 +54,11 @@ export default function LokalizacjaPage() {
             </div>
 
             <h1 className="text-4xl font-semibold leading-tight tracking-tight md:text-6xl">
-              Spokojniej niż w mieście.
-              <br />
-              <span className="text-[#1f3d2b]">
-                Nadal blisko wszystkiego.
-              </span>
+              NovaDuo w Pogroszewie. Lokalizacja i dojazd
             </h1>
-
             <p className="mt-7 max-w-2xl text-lg leading-8 text-black/65">
-              NovaDuo powstaje przy ul. Nowowiejskiej 58
-              w Pogroszewie, na granicy gmin
-              <strong> Ożarów Mazowiecki i Stare Babice</strong>.
-              To kameralne otoczenie zabudowy jednorodzinnej,
-              z wygodnym dostępem do komunikacji, szkół,
-              zakupów, sportu i rekreacji.
+              <strong>Pogroszew, ul. Nowowiejska 58, gmina Ożarów Mazowiecki, powiat warszawski zachodni.</strong>{" "}
+              Osiedle powstaje w sąsiedztwie gminy Stare Babice, na zachód od Warszawy.
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3">
@@ -100,6 +92,13 @@ export default function LokalizacjaPage() {
 
       {/* KOMUNIKACJA */}
       <section className="mx-auto max-w-7xl px-6 py-16">
+        <h2 className="text-3xl font-semibold">Jak zaplanować dojazd do Warszawy?</h2>
+        <p className="mb-8 mt-4 max-w-3xl leading-7 text-black/70">
+          Jeśli dojeżdżasz na Bemowo, sprawdź połączenie z Pogroszewa na konkretną godzinę,
+          uwzględniając dojście na przystanek i ewentualne przesiadki. W przypadku podróży
+          koleją porównaj dojazd do stacji w Ożarowie Mazowieckim i Płochocinie.{" "}
+          <a className="underline underline-offset-4" href="https://ozarow-mazowiecki.pl/strefa-mieszkanca/komunikacja/">Komunikacja i rozkłady jazdy na stronie gminy</a>
+        </p>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           <div className="rounded-[2rem] bg-white p-7 shadow-sm">
             <Car className="h-7 w-7 text-[#1f3d2b]" />
@@ -122,9 +121,7 @@ export default function LokalizacjaPage() {
             </h2>
 
             <p className="mt-3 text-sm leading-7 text-black/60">
-              Linia przebiega przez Pogroszew, Kaputy
-              i Ożarów Mazowiecki oraz zapewnia połączenie
-              w kierunku Warszawy.
+              Sprawdź przebieg trasy przez Pogroszew i aktualny rozkład linii 743 przed wyjazdem.
             </p>
           </div>
 

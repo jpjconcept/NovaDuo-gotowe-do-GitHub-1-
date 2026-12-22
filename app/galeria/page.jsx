@@ -1,10 +1,12 @@
-import { exteriors, exteriorImages, interiorImages } from "@/lib/novaduo-images";
+import { heightPhrase } from "@/lib/novaduo-heights";
+import { withSocialMetadata } from "@/lib/novaduo-metadata";
+import { constructionPhoto, exteriors, exteriorImages, interiorImages } from "@/lib/novaduo-images";
 import constructionImages from "@/lib/generated-construction/gallery.json";
 import SiteHeader from "../../components/SiteHeader";
 import GalleryGrid from "./GalleryGrid";
 import { Camera, Home, Phone } from "lucide-react";
 
-export const metadata = {
+export const metadata = withSocialMetadata({
   title: "Galeria inwestycji w Pogroszewie",
   description:
     "Zobacz wizualizacje budynków, inspiracje wnętrz i zdjęcia z budowy NovaDuo w Pogroszewie.",
@@ -22,11 +24,11 @@ export const metadata = {
     images: [
       {
         url: exteriors.entrance.src,
-        alt: "NovaDuo w Pogroszewie",
+        alt: exteriors.entrance.alt,
       },
     ],
   },
-};
+});
 
 export default function GaleriaPage() {
   return (
@@ -121,9 +123,8 @@ export default function GaleriaPage() {
             </h2>
 
             <p className="mt-3 max-w-3xl leading-7 text-black/55">
-              Zobacz inspiracje dotyczące urządzenia wnętrz
-              oraz przykładowe możliwości aranżacji
-              funkcjonalnej przestrzeni NovaDuo.
+              Zobacz przykładowe aranżacje salonu i sypialni. Projektowana wysokość
+              pomieszczeń mieszkalnych wynosi {heightPhrase}.
             </p>
           </div>
 
@@ -155,7 +156,7 @@ export default function GaleriaPage() {
         </div>
 
         <GalleryGrid
-          images={constructionImages}
+          images={constructionImages.map(constructionPhoto)}
           altPrefix="Zdjęcia z budowy NovaDuo"
         />
       </section>

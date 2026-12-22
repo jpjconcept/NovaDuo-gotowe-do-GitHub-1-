@@ -1,10 +1,12 @@
+import { heightPhrase } from "@/lib/novaduo-heights";
+import AvailableHomes from "@/components/AvailableHomes";
 import ContactForm from "@/components/ContactForm";
 import { getOffer } from "@/lib/novaduo-offer";
 import { exteriors, interiors } from "@/lib/novaduo-images";
 import { ProjectPhoto, ProjectGallery } from "@/components/ProjectPhoto";
 import ConstructionProgress from "@/components/ConstructionProgress";
 import NovaDuoSitePlan from "../../components/NovaDuoSitePlan";
-import { estateId } from "../../lib/novaduo-schema";
+import { estateWithHeights, organizationId, websiteId } from "../../lib/novaduo-schema";
 import { withSocialMetadata } from "../../lib/novaduo-metadata";
 import Link from "next/link";
 import SiteHeader from "../../components/SiteHeader";
@@ -47,7 +49,7 @@ export const metadata = withSocialMetadata({
     images: [
       {
         url: exteriors.gardens.src,
-        alt: "Segmenty NovaDuo w Pogroszewie",
+        alt: exteriors.gardens.alt,
       },
     ],
   },
@@ -105,29 +107,9 @@ const faq = [
       "Inwestycja składa się z czterech budynków dwulokalowych, czyli łącznie z ośmiu lokali mieszkalnych.",
   },
   {
-    question: "Jaką powierzchnię mają lokale?",
-    answer:
-      "Większość lokali ma 154,57 m² powierzchni netto oraz 118,48 m² powierzchni użytkowej. Lokal 58/7 ma 154,02 m² powierzchni netto oraz 123,62 m² powierzchni użytkowej.",
-  },
-  {
-    question: "Czy każdy segment posiada własny ogród?",
-    answer:
-      "Tak. Do każdego lokalu przypisana jest przestrzeń ogrodowa przeznaczona do wyłącznego użytkowania. Powierzchnia terenu do wyłącznego użytkowania wynosi od 255 do 424 m².",
-  },
-  {
-    question: "Czy każdy lokal posiada garaż?",
-    answer:
-      "Tak. Każdy lokal posiada garaż znajdujący się w bryle budynku.",
-  },
-  {
     question: "Jakie instalacje przewidziano w lokalach?",
     answer:
       "Lokale wyposażone są między innymi w powietrzną pompę ciepła, ogrzewanie podłogowe oraz kompletną wentylację mechaniczną z odzyskiem ciepła i centralą rekuperacji.",
-  },
-  {
-    question: "Gdzie można sprawdzić ceny lokali?",
-    answer:
-      "Aktualne ceny, statusy sprzedaży, powierzchnie terenów do wyłącznego użytkowania, karty lokali oraz historię cen publikujemy w sekcji „Lokale”.",
   },
 ];
 
@@ -142,14 +124,9 @@ export default async function SegmentyPogroszewPage() {
     url: "https://www.jpjconcept.pl/segmenty-pogroszew",
     image:
       `https://www.jpjconcept.pl${exteriors.gardens.src}`,
-    about: { "@id": estateId },
-    publisher: {
-      "@type": "Organization",
-      name: "JPJ Concept Sp. z o.o.",
-      url: "https://www.jpjconcept.pl",
-      telephone: "+48600397399",
-      email: "kontakt@jpjconcept.pl",
-    },
+    about: estateWithHeights(),
+    isPartOf: { "@id": websiteId },
+    publisher: { "@id": organizationId },
   };
 
   const faqStructuredData = {
@@ -194,14 +171,15 @@ export default async function SegmentyPogroszewPage() {
             </div>
 
             <h1 className="max-w-4xl text-5xl font-semibold leading-[1.04] tracking-tight md:text-7xl">
-              Nowe segmenty w Pogroszewie na sprzedaż
+              Kameralne osiedle w Pogroszewie
             </h1>
 
             <p className="mt-7 max-w-2xl text-lg leading-8 text-black/65">
-              NovaDuo to kameralna inwestycja obejmująca osiem przestronnych
-              lokali z garażami i prywatnymi ogrodami. Powstaje w spokojnej
-              części Pogroszewa, w gminie Ożarów Mazowiecki.
+              Cztery budynki dwulokalowe stoją po obu stronach wewnętrznej drogi. Każdy z ośmiu lokali ma osobne wejście, garaż w bryle i własną część ogrodową.
             </p>
+            <a className="mt-4 text-sm leading-6 text-[#1f3d2b] underline underline-offset-4" href="/lokalizacja">
+              Pogroszew, ul. Nowowiejska 58, gmina Ożarów Mazowiecki, powiat warszawski zachodni.
+            </a>
 
             <div className="mt-10 flex flex-col gap-4 sm:flex-row">
               <a
@@ -390,9 +368,8 @@ export default async function SegmentyPogroszewPage() {
             </h2>
 
             <p className="mt-6 text-lg leading-8 text-black/65">
-              Lokale NovaDuo realizowane są w standardzie deweloperskim z
-              instalacjami wpływającymi na wygodę użytkowania, jakość
-              powietrza oraz sposób ogrzewania budynku.
+              Projektowana wysokość pomieszczeń mieszkalnych wynosi <strong>{heightPhrase}</strong>.
+              W każdym z ośmiu lokali piętro ma pionowe ściany, więc meble można ustawić także przy ścianach zewnętrznych.
             </p>
           </div>
 
@@ -468,16 +445,15 @@ export default async function SegmentyPogroszewPage() {
             </div>
 
             <h2 className="text-4xl font-semibold tracking-tight md:text-5xl">
-              Sprawdź dostępne lokale w Pogroszewie
+              Gdzie na osiedlu znajduje się lokal?
             </h2>
-
             <p className="mt-6 text-lg leading-8 text-black/65">
-              Lokale różnią się położeniem w inwestycji oraz powierzchnią
-              przypisanych terenów. Aktualne ceny, statusy sprzedaży, daty
-              obowiązywania cen i karty lokali publikujemy na głównej stronie
-              NovaDuo.
+              Porównaj na planie położenie wejścia i ogrodu względem drogi wewnętrznej. Sprawdź też, które lokale są skrajne, a które środkowe.
             </p>
-
+            <a className="mt-3 inline-block font-medium text-[#1f3d2b] underline underline-offset-4" href="/inwestycja">
+              Układ i zagospodarowanie osiedla
+            </a>
+            <AvailableHomes offer={offer} />
             <Link
               href="/lokale"
               className="mt-8 inline-flex h-12 items-center justify-center rounded-full bg-[#1f3d2b] px-7 text-white transition hover:bg-[#152b1e]"
@@ -486,9 +462,6 @@ export default async function SegmentyPogroszewPage() {
               <ArrowRight className="ml-2 h-4 w-4" />
             </Link>
 
-            <p className="mt-3 text-sm leading-6 text-black/50">
-              Wybierz numer lokalu, aby zobaczyć cenę i szczegóły.
-            </p>
           </div>
         </div>
       </section>
@@ -544,6 +517,9 @@ export default async function SegmentyPogroszewPage() {
               </article>
             ))}
           </div>
+          <a className="mt-6 inline-block font-semibold text-[#1f3d2b] underline underline-offset-4" href="/faq">
+            Wszystkie pytania o ceny, standard i zakup
+          </a>
         </div>
       </section>
 

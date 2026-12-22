@@ -1,3 +1,5 @@
+import { withSocialMetadata } from "@/lib/novaduo-metadata";
+import { organizationId } from "@/lib/novaduo-schema";
 import { exteriors } from "@/lib/novaduo-images";
 import { ProjectPhoto } from "@/components/ProjectPhoto";
 import Link from "next/link";
@@ -16,7 +18,7 @@ import {
   Trees,
 } from "lucide-react";
 
-export const metadata = {
+export const metadata = withSocialMetadata({
   title: "JPJ Concept – deweloper inwestycji w Pogroszewie",
   description:
     "Poznaj JPJ Concept, dewelopera inwestycji NovaDuo w Pogroszewie. Sprawdź dane firmy i kontakt.",
@@ -48,11 +50,11 @@ export const metadata = {
     images: [
       {
         url: exteriors.entrance.src,
-        alt: "Inwestycja NovaDuo realizowana przez JPJ Concept w Pogroszewie",
+        alt: exteriors.entrance.alt,
       },
     ],
   },
-};
+});
 
 const companyFacts = [
   { label: "NIP", value: "1182300374" },
@@ -148,6 +150,7 @@ export default function OFirmiePage() {
   const organizationStructuredData = {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": organizationId,
     name: "JPJ Concept Sp. z o.o.",
     legalName: "JPJ CONCEPT SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ",
     url: "https://www.jpjconcept.pl",
@@ -188,11 +191,7 @@ export default function OFirmiePage() {
       "Informacje o JPJ Concept Sp. z o.o., inwestycji NovaDuo, danych rejestrowych i kontakcie.",
     url: "https://www.jpjconcept.pl/o-firmie",
     inLanguage: "pl-PL",
-    mainEntity: {
-      "@type": "Organization",
-      name: "JPJ Concept Sp. z o.o.",
-      url: "https://www.jpjconcept.pl",
-    },
+    mainEntity: { "@id": organizationId },
   };
 
   const breadcrumbStructuredData = {

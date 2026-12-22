@@ -1,9 +1,12 @@
+import { heightPhrase } from "@/lib/novaduo-heights";
+import { withSocialMetadata } from "@/lib/novaduo-metadata";
 import { getOffer } from "@/lib/novaduo-offer";
 import { exteriors } from "@/lib/novaduo-images";
 import { cardVisualizationNote } from "../../lib/novaduo-standard";
 import SiteHeader from "../../components/SiteHeader";
 import TrackedDocumentLink from "../../components/TrackedDocumentLink";
-import { getStatusLabel } from "../../lib/novaduo-units";
+import { unitDocuments, unitPath } from "@/lib/novaduo-catalog";
+import { NOVADUO_UNIT_IDS, getStatusLabel } from "../../lib/novaduo-units";
 
 import {
   ArrowRight,
@@ -16,7 +19,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 
-export const metadata = {
+export const metadata = withSocialMetadata({
   title: "Dokumenty inwestycji w Pogroszewie",
   description:
     "Pobierz prospekty informacyjne i karty lokali NovaDuo w Pogroszewie. Zobacz także historię cen i publiczne dane o cenach.",
@@ -30,52 +33,11 @@ export const metadata = {
     siteName: "NovaDuo",
     locale: "pl_PL",
     type: "website",
-    images: [exteriors.entrance.src],
+    images: [{ url: exteriors.entrance.src, alt: exteriors.entrance.alt }],
   },
-};
+});
 
-const unitCards = [
-  {
-    id: "58/1",
-    task: "Zadanie nr 1",
-    href: "/karty-lokali/lokal-58-1.png",
-  },
-  {
-    id: "58/3",
-    task: "Zadanie nr 1",
-    href: "/karty-lokali/lokal-58-3.png",
-  },
-  {
-    id: "58/5",
-    task: "Zadanie nr 1",
-    href: "/karty-lokali/lokal-58-5.png",
-  },
-  {
-    id: "58/7",
-    task: "Zadanie nr 1",
-    href: "/karty-lokali/lokal-58-7.png",
-  },
-  {
-    id: "58/2",
-    task: "Zadanie nr 2",
-    href: "/karty-lokali/lokal-58-2.png",
-  },
-  {
-    id: "58/4",
-    task: "Zadanie nr 2",
-    href: "/karty-lokali/lokal-58-4.png",
-  },
-  {
-    id: "58/6",
-    task: "Zadanie nr 2",
-    href: "/karty-lokali/lokal-58-6.png",
-  },
-  {
-    id: "58/8",
-    task: "Zadanie nr 2",
-    href: "/karty-lokali/lokal-58-8.png",
-  },
-];
+const unitCards = NOVADUO_UNIT_IDS.map(unitDocuments);
 
 export default async function DokumentyPage() {
   const offer = await getOffer();
@@ -263,7 +225,8 @@ export default async function DokumentyPage() {
 
             <p className="mt-5 max-w-3xl text-lg leading-8 text-black/65">
               Wybierz numer lokalu, aby otworzyć jego kartę
-              z układem funkcjonalnym i podstawowymi informacjami.
+              z układem funkcjonalnym i podstawowymi informacjami. We wszystkich lokalach
+              projektowana wysokość pomieszczeń mieszkalnych wynosi {heightPhrase}.
             </p>
             <p className="mt-3 text-sm leading-6 text-black/70">
               {cardVisualizationNote} <a href="/standard" className="font-semibold underline">Zobacz pełny standard techniczny</a>.
@@ -309,6 +272,12 @@ export default async function DokumentyPage() {
             ))}
           </div>
 
+          <nav aria-label="Szczegóły lokali" className="mt-6 flex flex-wrap items-center gap-x-4 text-[#1f3d2b]">
+            <span>Powierzchnie i status lokalu</span>
+            {unitCards.map(unit => (
+              <a key={unit.id} className="py-2 font-semibold underline underline-offset-4" href={unitPath(unit.id)}>{unit.id}</a>
+            ))}
+          </nav>
           <div className="mt-8">
             <a
               href="/lokale"
@@ -398,7 +367,7 @@ export default async function DokumentyPage() {
             </h3>
 
             <p className="mt-3 text-sm leading-7 text-white/65">
-              Ceny dostępnych lokali. Każdy lokal ma dwa wpisy, po jednym dla każdego udziału drogowego.
+              Dane cenowe inwestycji. Każdy lokal ma dwa wpisy, po jednym dla każdego udziału drogowego.
             </p>
 
             <span className="mt-6 inline-flex items-center text-sm font-semibold text-[#e7c46a]">

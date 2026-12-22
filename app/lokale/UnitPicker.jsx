@@ -2,6 +2,8 @@
 "use client";
 
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import RoadNotice, { RoadExtra } from "@/components/RoadNotice";
+import { heightPhrase } from "@/lib/novaduo-heights";
 import SiteHeader from "../../components/SiteHeader";
 import MobileCardViewer from "../../components/MobileCardViewer";
 import { EquipmentLists } from "../../components/NovaDuoStandard";
@@ -9,6 +11,7 @@ import UnitCardCaption from "../../components/UnitCardCaption";
 import NovaDuoSitePlan from "../../components/NovaDuoSitePlan";
 import { getUnitAreas } from "../../lib/novaduo-standard";
 import { unitPosition } from "@/lib/novaduo-public-status";
+import { unitPath } from "@/lib/novaduo-catalog";
 import { trackEvent } from "@/lib/analytics";
 
 import {
@@ -99,7 +102,7 @@ function formatCurrency(value) {
 
   return `${number.toLocaleString("pl-PL", {
     minimumFractionDigits: 0,
-    maximumFractionDigits: 0,
+    maximumFractionDigits: 2,
   })} zł`;
 }
 
@@ -150,6 +153,7 @@ function buildHome(unit) {
     id: unit.id,
     netArea,
     usableArea,
+    roadDay: unit.roadDay,
     gardenArea: Number(unit.garden_area),
     plotNo: unit.plot_no || "—",
     statusType,
@@ -481,7 +485,7 @@ function FullscreenCardViewer({
   );
 }
 
-export default function UnitPicker({ offer }) {
+export default function UnitPicker({ offer, prices, comparison }) {
   const homes = React.useMemo(() => offer.map(buildHome), [offer]);
   const [selectedId, setSelectedId] = useState(null);
   const viewedId = useRef(null);
@@ -660,23 +664,23 @@ export default function UnitPicker({ offer }) {
             </div>
 
             <h1 className="text-4xl font-semibold leading-tight tracking-tight md:text-6xl">
-              Wybierz lokal
+              Lokale NovaDuo
               <br />
               <span className="text-[#1f3d2b]">
-                na planie inwestycji.
+                w Pogroszewie
               </span>
             </h1>
 
             <p className="mt-6 max-w-3xl text-lg leading-8 text-black/65">
+              Wysokość pokoi według projektu to <strong className="text-[#1f3d2b]">{heightPhrase}</strong>.
               Wybierz numer lokalu, żeby sprawdzić cenę i szczegóły. Dotknij budynku na planie, aby otworzyć rzut.
             </p>
           </div>
 
-          {homes.length > 0 && (
-            <p className="mt-4 font-semibold text-[#1f3d2b]">
-              Dostępne lokale: {homes.filter(home => home.statusType === "available").length} z {homes.length}
-            </p>
-          )}
+          <div className="mt-4 flex flex-wrap items-center gap-x-8 gap-y-2 text-[#1f3d2b]">
+            {prices}
+            <a href="#porownanie" className="py-2 text-sm font-semibold underline underline-offset-4">Porównaj wszystkie lokale</a>
+          </div>
 
           {/* LEGENDA */}
           <div className="mt-4 flex flex-wrap gap-2 text-xs sm:text-sm">
@@ -757,7 +761,7 @@ export default function UnitPicker({ offer }) {
               <p role="status" className="my-4">Nie udało się potwierdzić cen i dostępności. <a className="underline" href="/lokale">Spróbuj ponownie</a></p>
             )}
             <ul id="lista-lokali" aria-label="Lokale i ceny" className="mt-4 grid scroll-mt-20 grid-cols-2 gap-2 sm:grid-cols-4 lg:scroll-mt-40 lg:grid-cols-2 xl:grid-cols-4">
-              {homes.map(({ id, statusType: status, price }) => {
+              {homes.map(({ id, statusType: status, price, roadDay }) => {
                 const sold = status === "sold";
                 const reserved = status === "reserved";
                 return (
@@ -778,7 +782,7 @@ export default function UnitPicker({ offer }) {
                         </span>
                       )}
                       <span className="block text-xs">{unitPosition(id)}</span>
-                      {!sold && <strong className="mt-1 block">{price}</strong>}
+                      {!sold && <><strong className="mt-1 block">{price}</strong><RoadExtra id={id} day={roadDay} /></>}
                     </button>
                   </li>
                 );
@@ -810,8 +814,7 @@ export default function UnitPicker({ offer }) {
                 </h2>
 
                 <p className="mt-4 leading-7 text-black/60">
-                  Ten lokal został sprzedany. Szczegółowe dane,
-                  cena oraz karta lokalu nie są już dostępne.
+                  Ten lokal został sprzedany. Cena oraz karta lokalu nie są już dostępne.
                 </p>
 
                 <a
@@ -892,7 +895,7 @@ export default function UnitPicker({ offer }) {
                     <div className="mt-1 text-2xl font-semibold text-[#1f3d2b] sm:text-3xl">
                       {selectedHome.price}
                     </div>
-                    <p className="mt-2 text-sm text-black/70">Dodatkowo 2 zł za dwa udziały drogowe.</p>
+                    <RoadNotice id={selectedHome.id} day={selectedHome.roadDay} />
                   </div>
 
                   <div className="grid gap-3">
@@ -929,6 +932,9 @@ export default function UnitPicker({ offer }) {
                 </div>
 
                 <div className="mt-8 grid gap-3">
+                  <a className="py-2 text-center font-semibold text-[#1f3d2b] underline underline-offset-4" href={unitPath(selectedHome.id)}>
+                    Szczegóły lokalu {selectedHome.id} i prospekt
+                  </a>
                   {canOpenCard(selectedHome) && (
                     <button
                       type="button"
@@ -967,8 +973,11 @@ export default function UnitPicker({ offer }) {
         </div>
       </section>
 
+      {comparison}
+
       {/* DODATKOWA INFORMACJA */}
       <section className="bg-[#e4e6d7] py-16">
+        <h2 className="sr-only">Powierzchnie i wyposażenie lokali</h2>
         <div className="mx-auto max-w-7xl px-6">
           <div className="grid gap-5 md:grid-cols-3">
             <div className="rounded-[2rem] bg-white/75 p-7">

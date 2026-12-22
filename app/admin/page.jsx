@@ -1,8 +1,12 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { getStatusLabel, getStatusType } from "@/lib/novaduo-units";
 import { publicStatuses, STATUS_DATE } from "@/lib/novaduo-public-status";
+import RoadHistory from "@/components/RoadHistory";
+import useRoadChange from "@/components/useRoadChange";
+import { roadsAt, warsawDay } from "@/lib/novaduo-roads";
+import { priceHistoryRows, roadHistoryRows } from "@/lib/novaduo-road-exports";
 import { supabase } from "@/lib/supabase";
 
 const DISPLAY_ORDER = [
@@ -15,8 +19,6 @@ const DISPLAY_ORDER = [
   "58/6",
   "58/8",
 ];
-
-const ROAD_TOTAL_PRICE = 2;
 
 function getWarsawDate() {
   const parts = new Intl.DateTimeFormat("en-CA", {
@@ -148,6 +150,9 @@ export default function AdminPage() {
   const [units, setUnits] = useState([]);
   const [savedUnits, setSavedUnits] = useState({});
   const [history, setHistory] = useState([]);
+  const [roadDay, setRoadDay] = useState(() => warsawDay());
+  const refreshRoadDay = useCallback(() => setRoadDay(warsawDay()), []);
+  useRoadChange(refreshRoadDay);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
@@ -457,7 +462,7 @@ export default function AdminPage() {
       URL.revokeObjectURL(url);
 
       setPanelMessage(
-        "Pobrano oficjalny raport CSV w układzie 58 kolumn."
+        "Pobrano oficjalny raport CSV w układzie 48 kolumn."
       );
     } catch (error) {
       setPanelMessage(`Nie udało się pobrać raportu: ${error.message}`);
@@ -467,52 +472,15 @@ export default function AdminPage() {
   }
 
   function downloadPriceHistory() {
-    const rows = priceHistory.map((entry) => {
-      const unit = units.find((item) => item.id === entry.unit_id);
-      const usableArea = Number(unit?.usable_area ?? 0);
-
-      const oldPrice =
-        entry.old_total_price === null
-          ? null
-          : Number(entry.old_total_price);
-
-      const newPrice = Number(entry.new_total_price);
-
-      return {
-        data_i_czas_zmiany: entry.changed_at,
-        numer_lokalu: entry.unit_id,
-
-        stara_cena_lokalu_brutto_pln:
-          oldPrice === null ? "" : oldPrice.toFixed(2),
-
-        nowa_cena_lokalu_brutto_pln: newPrice.toFixed(2),
-
-        stara_cena_m2_brutto_pln:
-          oldPrice === null || !usableArea
-            ? ""
-            : (oldPrice / usableArea).toFixed(6),
-
-        nowa_cena_m2_brutto_pln: usableArea
-          ? (newPrice / usableArea).toFixed(6)
-          : "",
-
-        prawa_drogowe_brutto_pln: ROAD_TOTAL_PRICE.toFixed(2),
-
-        stara_cena_laczna_brutto_pln:
-          oldPrice === null
-            ? ""
-            : (oldPrice + ROAD_TOTAL_PRICE).toFixed(2),
-
-        nowa_cena_laczna_brutto_pln: (
-          newPrice + ROAD_TOTAL_PRICE
-        ).toFixed(2),
-      };
-    });
-
     downloadCsv(
       `novaduo-historia-cen-${getWarsawDate()}.csv`,
-      rows
+      priceHistoryRows(priceHistory, units)
     );
+  }
+
+  function downloadRoadHistory() {
+    const day = warsawDay();
+    downloadCsv(`novaduo-historia-udzialow-${day}.csv`, roadHistoryRows(DISPLAY_ORDER, day));
   }
 
   if (checkingSession) {
@@ -638,7 +606,7 @@ export default function AdminPage() {
               >
                 {downloadingReport
                   ? "Pobieranie..."
-                  : "Oficjalny raport CSV – 58 kolumn"}
+                  : "Oficjalny raport CSV – 48 kolumn"}
               </button>
 
               <button
@@ -648,6 +616,9 @@ export default function AdminPage() {
                 className="rounded-full border border-[#1f3d2b] px-5 py-2 text-[#1f3d2b] disabled:opacity-40"
               >
                 Historia cen CSV
+              </button>
+              <button type="button" onClick={downloadRoadHistory} className="rounded-full border border-[#1f3d2b] px-5 py-2">
+                Historia udziałów CSV
               </button>
 
               <a
@@ -681,8 +652,8 @@ export default function AdminPage() {
                     <th className="px-3 py-4">Działka</th>
                     <th className="px-3 py-4">Cena za 1 m²</th>
                     <th className="px-3 py-4">Cena lokalu</th>
-                    <th className="px-3 py-4">Cena łączna</th>
-                    <th className="px-3 py-4">Cena obowiązuje od</th>
+                    <th className="px-3 py-4">Udziały drogowe brutto</th>
+                    <th className="px-3 py-4">Cena lokalu obowiązuje od</th>
                     <th className="px-3 py-4">Status</th>
                     <th className="px-3 py-4"></th>
                   </tr>
@@ -739,9 +710,7 @@ export default function AdminPage() {
                       </td>
 
                       <td className="px-3 py-4 font-semibold">
-                        {formatMoney(
-                          Number(unit.total_price) + ROAD_TOTAL_PRICE
-                        )}
+                        <RoadPrices id={unit.id} day={roadDay} />
                       </td>
 
                       <td className="px-3 py-4">
@@ -829,31 +798,29 @@ export default function AdminPage() {
                 </span>
 
                 <span>
-                  {entry.old_total_price === null ? (
-                    <>
-                      Cena początkowa:{" "}
-                      {formatMoney(entry.new_total_price)}; cena łączna:{" "}
-                      {formatMoney(
-                        Number(entry.new_total_price) +
-                          ROAD_TOTAL_PRICE
-                      )}
-                    </>
-                  ) : (
-                    <>
-                      {formatMoney(entry.old_total_price)} →{" "}
-                      {formatMoney(entry.new_total_price)}; cena łączna:{" "}
-                      {formatMoney(
-                        Number(entry.new_total_price) +
-                          ROAD_TOTAL_PRICE
-                      )}
-                    </>
-                  )}
+                  {entry.old_total_price === null ? "Cena początkowa " : formatMoney(entry.old_total_price) + " → "}
+                  {formatMoney(entry.new_total_price)}
+                  <span className="mt-1 block text-sm text-black/65">
+                    Udziały drogowe w dniu wpisu · {formatMoney(roadsAt(entry.unit_id, warsawDay(entry.changed_at)).total)}
+                  </span>
                 </span>
               </div>
             ))}
           </div>
         </div>
+        <RoadHistory day={roadDay} />
       </div>
     </main>
+  );
+}
+
+function RoadPrices({ id, day }) {
+  const { rights, total, from } = roadsAt(id, day);
+  return (
+    <div className="min-w-44 text-sm">
+      {rights.map(({ plot, price }) => <p key={plot}>{plot} · {formatMoney(price)}</p>)}
+      <p className="mt-1">Razem {formatMoney(total)}</p>
+      <p className="font-normal">Od {formatDate(from)}</p>
+    </div>
   );
 }

@@ -1,3 +1,5 @@
+import RoomHeights from "@/components/RoomHeights";
+import { heightPhrase, heightScope, roomHeightCm } from "@/lib/novaduo-heights";
 import { exteriors } from "@/lib/novaduo-images";
 import { ProjectPhoto } from "@/components/ProjectPhoto";
 import { withSocialMetadata } from "../../lib/novaduo-metadata";
@@ -13,18 +15,20 @@ import {
   Zap,
 } from "lucide-react";
 
+const description = `Standard NovaDuo. Projektowana wysokość pokoi – ${heightPhrase}. Pompa ciepła, ogrzewanie podłogowe i rekuperacja w cenie.`;
+
 export const metadata = withSocialMetadata({
   title: "Standard techniczny i wyposażenie w cenie",
-  description: "Standard NovaDuo: lokale 154,02–154,57 m² netto, Ytong 24 cm, pompa ciepła i kompletna rekuperacja w cenie. Sprawdź przygotowanie pod fotowoltaikę.",
+  description,
   alternates: { canonical: "https://www.jpjconcept.pl/standard" },
   openGraph: {
     title: "Standard techniczny i wyposażenie w cenie | NovaDuo",
-    description: "Standard NovaDuo: lokale 154,02–154,57 m² netto, Ytong 24 cm, pompa ciepła i kompletna rekuperacja w cenie. Sprawdź przygotowanie pod fotowoltaikę.",
+    description,
     url: "https://www.jpjconcept.pl/standard",
     siteName: "NovaDuo",
     locale: "pl_PL",
     type: "website",
-    images: [exteriors.entrance.src],
+    images: [{ url: exteriors.entrance.src, alt: exteriors.entrance.alt }],
   },
 });
 
@@ -42,8 +46,8 @@ export default function StandardPage() {
     },
     {
       icon: Droplets,
-      title: "Szambo 10 m³",
-      text: "Każdy lokal posiada własny zbiornik bezodpływowy o pojemności 10 m³.",
+      title: "Odprowadzanie ścieków",
+      text: "Instalacja kanalizacji sanitarnej odprowadza ścieki do szczelnego zbiornika bezodpływowego.",
     },
   ];
 
@@ -62,16 +66,15 @@ export default function StandardPage() {
               Standard NovaDuo
             </div>
 
-           <h1 className="text-4xl font-semibold leading-tight tracking-tight md:text-6xl">
-  Podwyższony standard NovaDuo.
-</h1>
-
-<p className="mt-7 max-w-2xl text-lg leading-8 text-black/65">
-  Elementy, za które w innych inwestycjach trzeba dopłacać,
-  tutaj są częścią domu.
-</p>
+            <h1 className="text-4xl font-semibold leading-tight tracking-tight md:text-6xl">
+              Standard wykończenia domów NovaDuo
+            </h1>
+            <RoomHeights />
+            <p className="mt-6 text-lg leading-8 text-black/65">
+              W Pogroszewie powstają cztery budynki dwulokalowe. W każdym lokalu do dyspozycji masz sześć pokoi, garaż i dwie pełne kondygnacje bez skosów.
+            </p>
             <p className="mt-4 max-w-2xl text-xl font-semibold leading-8 text-[#1f3d2b]">
-              Powietrzna pompa ciepła, ogrzewanie podłogowe i kompletna rekuperacja z centralą są w cenie każdego lokalu.
+              Powietrzna pompa ciepła, ogrzewanie podłogowe i kompletna wentylacja mechaniczna z rekuperatorem są w cenie każdego lokalu.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -103,7 +106,15 @@ export default function StandardPage() {
       </section>
 
       <NovaDuoStructuredData />
-      <NovaDuoStandard showConstruction />
+      <NovaDuoStandard showConstruction>
+        <div className="mt-5 rounded-3xl bg-white p-6 md:p-8">
+          <h3 className="text-xl font-semibold">Projektowana wysokość pomieszczeń mieszkalnych</h3>
+          <p className="mt-2 leading-7">
+            We wszystkich ośmiu lokalach przewidziano {roomHeightCm.ground} cm na parterze
+            i {roomHeightCm.upper} cm na piętrze. {heightScope}
+          </p>
+        </div>
+      </NovaDuoStandard>
 
       {/* CODZIENNA WYGODA */}
       <section className="py-20">
@@ -140,6 +151,11 @@ export default function StandardPage() {
               );
             })}
           </div>
+          <nav aria-label="Więcej o standardzie" className="mt-8 flex flex-wrap gap-5 font-semibold text-[#1f3d2b] underline underline-offset-4">
+            <a href="/domy-z-garazem-pod-warszawa">Wymiary garaży</a>
+            <a href="/domy-z-ogrodem-pod-warszawa">Ogrody i powierzchnia terenu</a>
+            <a href="/faq">Pytania o wyposażenie i instalacje</a>
+          </nav>
         </div>
       </section>
 
@@ -157,10 +173,7 @@ export default function StandardPage() {
               </h2>
 
               <p className="mt-4 max-w-2xl text-white/65">
-                Ytong, Silka, 18 cm grafitowego ocieplenia, pompa ciepła,
-                rekuperator, garaż, indywidualny wideofon, ogrodzone osiedle
-                i przygotowane instalacje tworzą standard NovaDuo —
-                nie listę kosztownych dopłat po odbiorze.
+                W środku przewidziano tynki gipsowe, szlichty cementowe i betonowe schody. Zakres prac dla wybranego lokalu znajdziesz w prospekcie właściwego zadania.
               </p>
             </div>
 

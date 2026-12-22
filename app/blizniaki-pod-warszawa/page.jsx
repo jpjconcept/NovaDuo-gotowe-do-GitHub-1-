@@ -1,10 +1,12 @@
+import { heightPhrase } from "@/lib/novaduo-heights";
+import AvailableHomes from "@/components/AvailableHomes";
 import ContactForm from "@/components/ContactForm";
 import { getOffer } from "@/lib/novaduo-offer";
 import { exteriors, interiors } from "@/lib/novaduo-images";
 import { ProjectPhoto, ProjectGallery } from "@/components/ProjectPhoto";
 import ConstructionProgress from "@/components/ConstructionProgress";
 import NovaDuoSitePlan from "../../components/NovaDuoSitePlan";
-import { estateId } from "../../lib/novaduo-schema";
+import { estateWithHeights, organizationId, websiteId } from "../../lib/novaduo-schema";
 import { withSocialMetadata } from "../../lib/novaduo-metadata";
 import Link from "next/link";
 import SiteHeader from "../../components/SiteHeader";
@@ -22,9 +24,11 @@ import {
   Wind,
 } from "lucide-react";
 
+const description = `Bliźniaki NovaDuo pod Warszawą. Projektowana wysokość pokoi – ${heightPhrase}. Pełne piętro bez skosów i ściany międzylokalowe Silka E24S.`;
+
 export const metadata = withSocialMetadata({
   title: "Bliźniaki pod Warszawą z pełnym piętrem",
-  description: "Bliźniaki NovaDuo mają 154,02–154,57 m² netto, pełne piętro bez skosów, ściany międzylokalowe Silka E24S i żelbetowe stropy 18 cm.",
+  description,
   keywords: [
     "bliźniaki pod Warszawą",
     "bliźniaki pod Warszawą na sprzedaż",
@@ -45,7 +49,7 @@ export const metadata = withSocialMetadata({
   },
   openGraph: {
     title: "Bliźniaki pod Warszawą z pełnym piętrem | NovaDuo",
-    description: "Bliźniaki NovaDuo mają 154,02–154,57 m² netto, pełne piętro bez skosów, ściany międzylokalowe Silka E24S i żelbetowe stropy 18 cm.",
+    description,
     url: "https://www.jpjconcept.pl/blizniaki-pod-warszawa",
     siteName: "NovaDuo | JPJ Concept",
     locale: "pl_PL",
@@ -53,7 +57,7 @@ export const metadata = withSocialMetadata({
     images: [
       {
         url: exteriors.facade.src,
-        alt: "Bliźniaki NovaDuo pod Warszawą",
+        alt: exteriors.facade.alt,
       },
     ],
   },
@@ -110,36 +114,6 @@ const faq = [
     answer:
       "NovaDuo składa się z czterech budynków dwulokalowych. Każdy lokal ma osobne wejście, garaż w bryle budynku oraz własną przestrzeń ogrodową. Tego rodzaju zabudowa jest często potocznie określana jako bliźniacza.",
   },
-  {
-    question: "Jaką powierzchnię mają lokale?",
-    answer:
-      "Większość lokali ma 154,57 m² powierzchni netto oraz 118,48 m² powierzchni użytkowej. Lokal 58/7 ma 154,02 m² powierzchni netto oraz 123,62 m² powierzchni użytkowej.",
-  },
-  {
-    question: "Czy każdy lokal posiada prywatny ogród?",
-    answer:
-      "Tak. Do każdego lokalu przypisana jest przestrzeń ogrodowa przeznaczona do wyłącznego użytkowania. Powierzchnia terenu do wyłącznego użytkowania wynosi od 255 do 424 m².",
-  },
-  {
-    question: "Czy każdy lokal posiada garaż?",
-    answer:
-      "Tak. Każdy lokal posiada garaż znajdujący się w bryle budynku.",
-  },
-  {
-    question: "Jak ogrzewane są budynki?",
-    answer:
-      "Ogrzewanie budynku i przygotowanie ciepłej wody użytkowej realizowane jest za pomocą powietrznej pompy ciepła. Lokale wyposażone są również w ogrzewanie podłogowe.",
-  },
-  {
-    question: "Czy w lokalach przewidziano rekuperację?",
-    answer:
-      "Tak. Cena każdego lokalu obejmuje kompletną wentylację mechaniczną z odzyskiem ciepła wraz z centralą rekuperacji.",
-  },
-  {
-    question: "Gdzie można sprawdzić aktualne ceny?",
-    answer:
-      "Aktualne ceny, statusy sprzedaży, daty obowiązywania cen, powierzchnie terenów do wyłącznego użytkowania i karty lokali publikujemy w głównej ofercie inwestycji NovaDuo.",
-  },
 ];
 
 export default async function BlizniakiPodWarszawaPage() {
@@ -152,19 +126,9 @@ export default async function BlizniakiPodWarszawaPage() {
       "Nowe lokale w budynkach dwulokalowych z garażem, prywatnym ogrodem, pompą ciepła i rekuperacją w Pogroszewie pod Warszawą.",
     url: "https://www.jpjconcept.pl/blizniaki-pod-warszawa",
     inLanguage: "pl-PL",
-    isPartOf: {
-      "@type": "WebSite",
-      name: "NovaDuo | JPJ Concept",
-      url: "https://www.jpjconcept.pl",
-    },
-    about: { "@id": estateId },
-    publisher: {
-      "@type": "Organization",
-      name: "JPJ Concept Sp. z o.o.",
-      url: "https://www.jpjconcept.pl",
-      telephone: "+48600397399",
-      email: "kontakt@jpjconcept.pl",
-    },
+    about: estateWithHeights(),
+    isPartOf: { "@id": websiteId },
+    publisher: { "@id": organizationId },
   };
 
   const breadcrumbStructuredData = {
@@ -235,15 +199,15 @@ export default async function BlizniakiPodWarszawaPage() {
             </div>
 
             <h1 className="max-w-4xl text-5xl font-semibold leading-[1.04] tracking-tight md:text-7xl">
-              Nowe bliźniaki pod Warszawą z ogrodem i garażem
+              Bliźniaki w okolicach Starych Babic
             </h1>
 
             <p className="mt-7 max-w-2xl text-lg leading-8 text-black/65">
-              NovaDuo to kameralna inwestycja czterech budynków dwulokalowych
-              w Pogroszewie. Oferuje przestrzeń domu, prywatny ogród, garaż
-              oraz nowoczesne rozwiązania techniczne w spokojnym otoczeniu
-              pod Warszawą.
+              Jeśli szukasz bliźniaka po zachodniej stronie Warszawy, w NovaDuo możesz porównać lokale w budynkach jednorodzinnych dwulokalowych. Osiedle powstaje w Pogroszewie, w sąsiedztwie gminy Stare Babice.
             </p>
+            <a className="mt-4 text-sm leading-6 text-[#1f3d2b] underline underline-offset-4" href="/lokalizacja">
+              Pogroszew, ul. Nowowiejska 58, gmina Ożarów Mazowiecki, powiat warszawski zachodni.
+            </a>
 
             <div className="mt-10 flex flex-col gap-4 sm:flex-row">
               <a
@@ -391,9 +355,8 @@ export default async function BlizniakiPodWarszawaPage() {
             </h2>
 
             <p className="mt-6 text-lg leading-8 text-black/65">
-              Lokale NovaDuo realizowane są w standardzie deweloperskim z
-              rozwiązaniami wpływającymi na wygodę użytkowania, jakość
-              powietrza oraz sposób ogrzewania budynku.
+              Projektowana wysokość pomieszczeń mieszkalnych wynosi <strong>{heightPhrase}</strong>.
+              Pełne piętro pozwala zaplanować wysoką zabudowę w sypialni bez dopasowywania mebli do skosów.
             </p>
           </div>
 
@@ -512,16 +475,15 @@ export default async function BlizniakiPodWarszawaPage() {
             </div>
 
             <h2 className="text-4xl font-semibold tracking-tight md:text-5xl">
-              Wybierz lokal dopasowany do potrzeb rodziny
+              Co rozdziela sąsiednie lokale?
             </h2>
-
             <p className="mt-6 text-lg leading-8 text-black/65">
-              Poszczególne lokale różnią się położeniem oraz powierzchnią
-              przypisanych terenów. Aktualne ceny, statusy sprzedaży, daty
-              obowiązywania cen i karty lokali publikujemy w głównej ofercie
-              inwestycji NovaDuo.
+              Ściany między lokalami wykonano z bloczków Silka E24S. Na rzutach sprawdzisz, które pomieszczenia przylegają do tej ściany i po której stronie znajduje się garaż.
             </p>
-
+            <a className="mt-3 inline-block font-medium text-[#1f3d2b] underline underline-offset-4" href="/standard">
+              Konstrukcja i standard budynków
+            </a>
+            <AvailableHomes offer={offer} />
             <Link
               href="/lokale"
               className="mt-8 inline-flex h-12 items-center justify-center rounded-full bg-[#1f3d2b] px-7 text-white transition hover:bg-[#152b1e]"
@@ -530,9 +492,6 @@ export default async function BlizniakiPodWarszawaPage() {
               <ArrowRight className="ml-2 h-4 w-4" />
             </Link>
 
-            <p className="mt-3 text-sm leading-6 text-black/50">
-              Wybierz numer lokalu, aby zobaczyć cenę i szczegóły.
-            </p>
           </div>
         </div>
       </section>
@@ -584,6 +543,9 @@ export default async function BlizniakiPodWarszawaPage() {
               </article>
             ))}
           </div>
+          <a className="mt-6 inline-block font-semibold text-[#1f3d2b] underline underline-offset-4" href="/faq">
+            Wszystkie pytania o ceny, standard i zakup
+          </a>
         </div>
       </section>
 

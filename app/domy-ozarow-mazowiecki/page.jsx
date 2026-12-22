@@ -1,10 +1,12 @@
+import { heightPhrase } from "@/lib/novaduo-heights";
+import AvailableHomes from "@/components/AvailableHomes";
 import ContactForm from "@/components/ContactForm";
 import { getOffer } from "@/lib/novaduo-offer";
 import { exteriors, interiors } from "@/lib/novaduo-images";
 import { ProjectPhoto, ProjectGallery } from "@/components/ProjectPhoto";
 import ConstructionProgress from "@/components/ConstructionProgress";
 import NovaDuoSitePlan from "../../components/NovaDuoSitePlan";
-import { estateId } from "../../lib/novaduo-schema";
+import { estateWithHeights, organizationId, websiteId } from "../../lib/novaduo-schema";
 import { withSocialMetadata } from "../../lib/novaduo-metadata";
 import Link from "next/link";
 import SiteHeader from "../../components/SiteHeader";
@@ -54,7 +56,7 @@ export const metadata = withSocialMetadata({
     images: [
       {
         url: exteriors.courtyard.src,
-        alt: "Domy NovaDuo w gminie Ożarów Mazowiecki",
+        alt: exteriors.courtyard.alt,
       },
     ],
   },
@@ -102,44 +104,14 @@ const standard = [
 
 const faq = [
   {
-    question: "Gdzie dokładnie znajduje się inwestycja NovaDuo?",
-    answer:
-      "NovaDuo powstaje przy ul. Nowowiejskiej 58 w Pogroszewie, na terenie gminy Ożarów Mazowiecki. Inwestycja nie znajduje się w centrum miasta Ożarów Mazowiecki, lecz w spokojniejszej miejscowości należącej do tej gminy.",
-  },
-  {
     question: "Ile domów i lokali powstaje w inwestycji?",
     answer:
       "Inwestycja składa się z czterech budynków dwulokalowych, czyli łącznie ośmiu lokali mieszkalnych.",
   },
   {
-    question: "Jaką powierzchnię mają lokale?",
-    answer:
-      "Większość lokali ma 154,57 m² powierzchni netto oraz 118,48 m² powierzchni użytkowej. Lokal 58/7 ma 154,02 m² powierzchni netto oraz 123,62 m² powierzchni użytkowej.",
-  },
-  {
-    question: "Czy każdy lokal posiada ogród?",
-    answer:
-      "Tak. Do każdego lokalu przypisana jest przestrzeń ogrodowa przeznaczona do wyłącznego użytkowania. Powierzchnia terenu do wyłącznego użytkowania wynosi od 255 do 424 m².",
-  },
-  {
-    question: "Czy każdy lokal posiada garaż?",
-    answer:
-      "Tak. Każdy lokal posiada garaż znajdujący się w bryle budynku.",
-  },
-  {
     question: "Jakie ogrzewanie zastosowano w NovaDuo?",
     answer:
       "Ogrzewanie budynku i przygotowanie ciepłej wody użytkowej realizowane jest za pomocą powietrznej pompy ciepła. W lokalach przewidziano również ogrzewanie podłogowe.",
-  },
-  {
-    question: "Czy lokale posiadają rekuperację?",
-    answer:
-      "Tak. Cena każdego lokalu obejmuje kompletną wentylację mechaniczną z odzyskiem ciepła wraz z centralą rekuperacji.",
-  },
-  {
-    question: "Gdzie można sprawdzić aktualne ceny?",
-    answer:
-      "Aktualne ceny, statusy sprzedaży, daty obowiązywania cen, powierzchnie terenów do wyłącznego użytkowania i karty lokali publikujemy w głównej ofercie inwestycji NovaDuo.",
   },
 ];
 
@@ -153,19 +125,9 @@ export default async function DomyOzarowMazowieckiPage() {
       "Nowe lokale w budynkach dwulokalowych z garażem, prywatnym ogrodem, pompą ciepła i rekuperacją w Pogroszewie, w gminie Ożarów Mazowiecki.",
     url: "https://www.jpjconcept.pl/domy-ozarow-mazowiecki",
     inLanguage: "pl-PL",
-    isPartOf: {
-      "@type": "WebSite",
-      name: "NovaDuo | JPJ Concept",
-      url: "https://www.jpjconcept.pl",
-    },
-    about: { "@id": estateId },
-    publisher: {
-      "@type": "Organization",
-      name: "JPJ Concept Sp. z o.o.",
-      url: "https://www.jpjconcept.pl",
-      telephone: "+48600397399",
-      email: "kontakt@jpjconcept.pl",
-    },
+    about: estateWithHeights(),
+    isPartOf: { "@id": websiteId },
+    publisher: { "@id": organizationId },
   };
 
   const breadcrumbStructuredData = {
@@ -236,15 +198,15 @@ export default async function DomyOzarowMazowieckiPage() {
             </div>
 
             <h1 className="max-w-4xl text-5xl font-semibold leading-[1.04] tracking-tight md:text-7xl">
-              Nowe domy w gminie Ożarów Mazowiecki
+              Domy i segmenty w gminie Ożarów Mazowiecki
             </h1>
 
             <p className="mt-7 max-w-2xl text-lg leading-8 text-black/65">
-              NovaDuo to kameralna inwestycja czterech budynków dwulokalowych
-              w Pogroszewie. Oferuje przestronne lokale z garażem, prywatnym
-              ogrodem, pompą ciepła i rekuperacją, położone na terenie gminy
-              Ożarów Mazowiecki.
+              Pogroszew leży w powiecie warszawskim zachodnim. Szukając domu z dojazdem do Ożarowa Mazowieckiego lub na warszawskie Bemowo, sprawdź trasę z ul. Nowowiejskiej oraz aktualne połączenia autobusowe.
             </p>
+            <a className="mt-4 text-sm leading-6 text-[#1f3d2b] underline underline-offset-4" href="/lokalizacja">
+              Pogroszew, ul. Nowowiejska 58, gmina Ożarów Mazowiecki, powiat warszawski zachodni.
+            </a>
 
             <div className="mt-10 flex flex-col gap-4 sm:flex-row">
               <a
@@ -423,14 +385,13 @@ export default async function DomyOzarowMazowieckiPage() {
             </h2>
 
             <p className="mt-6 text-lg leading-8 text-black/65">
-              Lokale NovaDuo realizowane są w standardzie deweloperskim z
-              rozwiązaniami wpływającymi na wygodę użytkowania, jakość
-              powietrza oraz sposób ogrzewania budynku.
+              Projektowana wysokość pomieszczeń mieszkalnych wynosi <strong>{heightPhrase}</strong>.
+              Przy porównywaniu układów warto zwrócić uwagę także na wysokość salonu i pokoi na piętrze.
             </p>
           </div>
 
           <div className="mb-7 max-w-3xl rounded-[1.5rem] bg-white/80 p-5 text-sm leading-7 text-black/75">
-            <p>W standardzie lokali są ściany nośne Ytong 24 cm i izolacja elewacji 18 cm. Pod fotowoltaikę przygotowujemy przepust z dachu do kotłowni, układamy przewody i przygotowujemy rozdzielnicę. Panele i falownik są poza zakresem standardu.</p>
+            <p>W standardzie lokali są ściany nośne Ytong 24 cm i izolacja elewacji 18 cm. Przygotowanie pod fotowoltaikę obejmuje wyłącznie przepusty.</p>
             <Link href="/standard" className="mt-2 inline-block font-semibold text-[#1f3d2b] underline underline-offset-4">
               Sprawdź wyposażenie i przygotowane instalacje w cenie
             </Link>
@@ -543,16 +504,15 @@ export default async function DomyOzarowMazowieckiPage() {
             </div>
 
             <h2 className="text-4xl font-semibold tracking-tight md:text-5xl">
-              Wybierz dom dopasowany do potrzeb rodziny
+              Jak zaplanować oglądanie domu?
             </h2>
-
             <p className="mt-6 text-lg leading-8 text-black/65">
-              Poszczególne lokale różnią się położeniem oraz powierzchnią
-              przypisanych terenów. Aktualne ceny, statusy sprzedaży, daty
-              obowiązywania cen i karty lokali publikujemy w głównej ofercie
-              inwestycji NovaDuo.
+              Wybierz na planie numery lokali po obu stronach drogi osiedlowej. Na miejscu porównaj wjazdy do garaży i położenie ogrodów. Termin wizyty ustal z biurem sprzedaży.
             </p>
-
+            <a className="mt-3 inline-block font-medium text-[#1f3d2b] underline underline-offset-4" href="/lokalizacja">
+              Mapa i połączenia z Warszawą
+            </a>
+            <AvailableHomes offer={offer} />
             <Link
               href="/lokale"
               className="mt-8 inline-flex h-12 items-center justify-center rounded-full bg-[#1f3d2b] px-7 text-white transition hover:bg-[#152b1e]"
@@ -561,9 +521,6 @@ export default async function DomyOzarowMazowieckiPage() {
               <ArrowRight className="ml-2 h-4 w-4" />
             </Link>
 
-            <p className="mt-3 text-sm leading-6 text-black/50">
-              Wybierz numer lokalu, aby zobaczyć cenę i szczegóły.
-            </p>
           </div>
         </div>
       </section>
@@ -616,6 +573,9 @@ export default async function DomyOzarowMazowieckiPage() {
               </article>
             ))}
           </div>
+          <a className="mt-6 inline-block font-semibold text-[#1f3d2b] underline underline-offset-4" href="/faq">
+            Wszystkie pytania o ceny, standard i zakup
+          </a>
         </div>
       </section>
 

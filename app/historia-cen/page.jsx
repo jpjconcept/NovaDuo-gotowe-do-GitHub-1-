@@ -1,3 +1,6 @@
+import RoadHistory from "@/components/RoadHistory";
+import { RoadExtra } from "@/components/RoadNotice";
+import { warsawDay } from "@/lib/novaduo-roads";
 import { connection } from "next/server";
 import SiteHeader from "../../components/SiteHeader";
 
@@ -10,6 +13,15 @@ import {
 } from "lucide-react";
 
 import { supabase } from "@/lib/supabase";
+import { getOffer, getOfferMetadata } from "@/lib/novaduo-offer";
+import { getOfferSummary } from "@/lib/novaduo-units";
+import CurrentPrices from "@/components/CurrentPrices";
+import { describeHistory } from "@/lib/novaduo-history";
+import { offerPlace } from "@/lib/novaduo-schema";
+
+export function generateMetadata(_, parent) {
+  return getOfferMetadata(parent, "Historia cen NovaDuo. Ceny historyczne nie stanowią aktualnej oferty sprzedaży.");
+}
 
 const DISPLAY_ORDER = [
   "58/1",
@@ -23,7 +35,6 @@ const DISPLAY_ORDER = [
 ];
 
 const INITIAL_DATE = "2026-07-23";
-const ROAD_PRICE = 2;
 
 const INITIAL_PRICES = {
   "58/1": 1279000,
@@ -64,14 +75,25 @@ function pricePerM2(value, unitId) {
 }
 
 function polishDate(value) {
-  return new Intl.DateTimeFormat("pl-PL").format(
-    new Date(`${String(value).slice(0, 10)}T12:00:00`)
+  return value.split("-").reverse().join(".");
+}
+
+function HistoryValue({ outdated, until, label, children }) {
+  if (!outdated && !label) return children;
+  return (
+    <span className="block">
+      {outdated ? <span data-nosnippet="">{children}</span> : children}
+      <span className={`mt-1 block max-w-40 whitespace-normal text-xs font-medium leading-5 ${outdated ? "text-[#805412]" : "text-[#1f3d2b]"}`}>
+        {outdated ? "Cena historyczna – nieaktualna" : label}
+        {until && <span className="block">Obowiązywała do zmiany ceny {polishDate(until)}.</span>}
+      </span>
+    </span>
   );
 }
 
 export default async function PriceHistoryPage() {
   await connection();
-  const { data: history, error } = await supabase
+  const historyQuery = supabase
     .from("unit_price_history")
     .select("id, unit_id, old_total_price, new_total_price, changed_at")
     .in("unit_id", DISPLAY_ORDER)
@@ -79,6 +101,10 @@ export default async function PriceHistoryPage() {
     .order("changed_at", { ascending: false })
     .order("id", { ascending: false })
     .abortSignal(AbortSignal.timeout(6000));
+
+  const [{ data: history, error }, offer] = await Promise.all([historyQuery, getOffer()]);
+  const summary = getOfferSummary(offer);
+  const day = offer[0]?.roadDay ?? warsawDay();
 
   const initialRows = DISPLAY_ORDER.map((unitId) => ({
     key: `initial-${unitId}`,
@@ -105,19 +131,18 @@ export default async function PriceHistoryPage() {
       kind: "Zmiana ceny",
     }));
 
-  // Najnowszy wpis otrzymuje stały adres lokalu, starsze mają własne identyfikatory.
-  const seen = new Set();
-  const rows = error ? [] : [...changedRows, ...initialRows].map(row => {
-    const anchor = "lokal-" + row.unitId.replace("/", "-");
-    const id = seen.has(anchor) ? anchor + "-" + row.key.replace("/", "-") : anchor;
-    seen.add(anchor);
-    return { ...row, id };
-  });
+  const rows = error ? [] : describeHistory([...changedRows, ...initialRows], offer);
 
   return (
     <main className="min-h-screen bg-[#f6f3ec] text-[#1f241f]">
       {/* WSPÓLNE MENU */}
       <SiteHeader />
+      {summary && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", ...offerPlace(summary) }) }}
+        />
+      )}
 
       {/* HERO */}
       <section className="relative overflow-hidden">
@@ -139,18 +164,19 @@ export default async function PriceHistoryPage() {
             </h1>
 
             <p className="mt-7 max-w-3xl text-lg leading-8 text-black/65">
-              Publikujemy historię cen lokali od rozpoczęcia
-              raportowania, czyli od 23 lipca 2026 r.
-              Poniższe zestawienie pokazuje ceny początkowe
-              oraz późniejsze rzeczywiste zmiany cen.
+              Poniższe zestawienie przedstawia historię cen lokali inwestycji NovaDuo.{" "}
+              <strong className="text-[#1f3d2b]">Ceny historyczne nie stanowią aktualnej oferty sprzedaży.</strong>
             </p>
 
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-6 text-[#1f3d2b]">
+              <CurrentPrices summary={summary} />
+            </div>
+            <div className="mt-5 flex flex-wrap gap-3">
               <a
-                href="/lokale"
+                href="/lokale#porownanie"
                 className="inline-flex h-12 items-center justify-center rounded-full bg-[#1f3d2b] px-7 font-medium text-white transition hover:bg-[#152b1e]"
               >
-                Aktualne ceny lokali
+                Aktualny cennik lokali
                 <ArrowRight className="ml-2 h-4 w-4" />
               </a>
 
@@ -220,7 +246,7 @@ export default async function PriceHistoryPage() {
             <p className="mt-2">
               „Cena początkowa” oznacza cenę obowiązującą
               w dniu rozpoczęcia raportowania. „Zmiana ceny”
-              pokazuje poprzednią i nową cenę lokalu.
+              pokazuje poprzednią cenę i kwotę ustaloną w dniu zmiany.
               Zmiana samego statusu lokalu — np. na
               „Rezerwacja” — nie jest traktowana jako zmiana ceny.
             </p>
@@ -243,6 +269,7 @@ export default async function PriceHistoryPage() {
             Cena za 1 m² obliczana jest
             na podstawie powierzchni użytkowej lokalu.
           </p>
+          <a className="mt-3 inline-block font-semibold text-[#1f3d2b] underline underline-offset-4" href="#historia-udzialow">Osobna historia cen udziałów w drogach</a>
         </div>
 
         {error && (
@@ -281,11 +308,7 @@ export default async function PriceHistoryPage() {
                 </th>
 
                 <th className="px-3 py-5">
-                  Udziały drogowe
-                </th>
-
-                <th className="px-3 py-5">
-                  Cena łączna
+                  Obowiązkowe udziały w drogach
                 </th>
               </tr>
             </thead>
@@ -309,7 +332,7 @@ export default async function PriceHistoryPage() {
 
                   <td data-label="Rodzaj wpisu" className="px-3 py-5">
                     <span
-                      className={`rounded-full px-3 py-2 text-xs font-medium ${
+                      className={`inline-block rounded-full px-3 py-2 text-xs font-medium ${
                         row.kind === "Cena początkowa"
                           ? "bg-[#e4e6d7] text-[#1f3d2b]"
                           : "bg-[#fff1d6] text-[#805412]"
@@ -319,30 +342,34 @@ export default async function PriceHistoryPage() {
                     </span>
                   </td>
 
-                  <td data-label="Poprzednia cena" className="whitespace-nowrap px-3 py-5 text-black/55">
-                    {row.oldPrice === null
-                      ? "—"
-                      : money(row.oldPrice)}
-                  </td>
-
-                  <td data-label="Cena lokalu" className="whitespace-nowrap px-3 py-5 font-semibold">
-                    {money(row.newPrice)}
-                  </td>
-
-                  <td data-label="1 m² pow. użytkowej" className="whitespace-nowrap px-3 py-5">
-                    {pricePerM2(
-                      row.newPrice,
-                      row.unitId
+                  <td data-label="Poprzednia cena" className="whitespace-nowrap px-3 py-5 text-black/70">
+                    {row.oldPrice === null ? "—" : (
+                      <HistoryValue outdated until={row.date}>{money(row.oldPrice)}</HistoryValue>
                     )}
                   </td>
 
-                  <td data-label="Udziały drogowe" className="whitespace-nowrap px-3 py-5">
-                    {money(ROAD_PRICE)}
+                  <td data-label="Cena lokalu" className="whitespace-nowrap px-3 py-5 font-semibold">
+                    <HistoryValue
+                      outdated={row.outdated}
+                      until={row.until}
+                      label={row.status === "available" ? "Aktualna cena ofertowa" :
+                        row.status === "reserved" ? "Cena lokalu objętego rezerwacją" : "Cena z rejestru"}
+                    >
+                      {money(row.newPrice)}
+                    </HistoryValue>
                   </td>
 
-                  <td data-label="Cena łączna" className="whitespace-nowrap px-3 py-5 text-lg font-semibold text-[#1f3d2b]">
-                    {money(
-                      row.newPrice + ROAD_PRICE
+                  <td data-label="1 m² pow. użytkowej" className="whitespace-nowrap px-3 py-5">
+                    <HistoryValue outdated={row.outdated}>
+                      {pricePerM2(row.newPrice, row.unitId)}
+                    </HistoryValue>
+                  </td>
+
+                  <td data-label="Udziały drogowe" className="max-w-xs px-3 py-5 text-[#1f3d2b]">
+                    {!row.outdated && row.status ? (
+                      <RoadExtra id={row.unitId} day={day} />
+                    ) : (
+                      <a className="underline underline-offset-4" href="#historia-udzialow">Historia udziałów</a>
                     )}
                   </td>
                 </tr>
@@ -350,13 +377,9 @@ export default async function PriceHistoryPage() {
             </tbody>
           </table>
         </div>
-
-        <p className="mt-5 text-sm leading-6 text-black/55">
-          Do ceny każdego lokalu doliczane są dwa udziały
-          w działkach drogowych po 1,00 PLN brutto,
-          czyli łącznie 2,00 PLN.
-        </p>
       </section>
+
+      <RoadHistory day={day} />
 
       {/* CSV */}
       <section className="bg-[#e4e6d7] py-16">
@@ -370,7 +393,7 @@ export default async function PriceHistoryPage() {
               </h2>
 
               <p className="mt-3 max-w-3xl leading-7 text-black/60">
-                Aktualne dane dotyczące cen dostępnych lokali
+                Dane dotyczące cen lokali inwestycji
                 udostępniamy również w formacie CSV.
               </p>
             </div>

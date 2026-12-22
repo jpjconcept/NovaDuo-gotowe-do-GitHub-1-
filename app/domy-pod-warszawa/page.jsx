@@ -1,10 +1,12 @@
+import { heightPhrase } from "@/lib/novaduo-heights";
+import AvailableHomes from "@/components/AvailableHomes";
 import ContactForm from "@/components/ContactForm";
 import { getOffer } from "@/lib/novaduo-offer";
 import { exteriors, interiors } from "@/lib/novaduo-images";
 import { ProjectPhoto, ProjectGallery } from "@/components/ProjectPhoto";
 import ConstructionProgress from "@/components/ConstructionProgress";
 import NovaDuoSitePlan from "../../components/NovaDuoSitePlan";
-import { estateId } from "../../lib/novaduo-schema";
+import { estateWithHeights, organizationId, websiteId } from "../../lib/novaduo-schema";
 import { withSocialMetadata } from "../../lib/novaduo-metadata";
 import Link from "next/link";
 import SiteHeader from "../../components/SiteHeader";
@@ -53,7 +55,7 @@ export const metadata = withSocialMetadata({
     images: [
       {
         url: exteriors.entrance.src,
-        alt: "Nowe domy NovaDuo pod Warszawą",
+        alt: exteriors.entrance.alt,
       },
     ],
   },
@@ -106,39 +108,9 @@ const faq = [
       "Inwestycja NovaDuo znajduje się przy ul. Nowowiejskiej 58 w Pogroszewie, w gminie Ożarów Mazowiecki, w zachodniej części aglomeracji warszawskiej.",
   },
   {
-    question: "Ile lokali powstaje w inwestycji?",
-    answer:
-      "NovaDuo składa się z czterech budynków dwulokalowych, czyli łącznie ośmiu lokali mieszkalnych.",
-  },
-  {
-    question: "Jaką powierzchnię mają lokale?",
-    answer:
-      "Większość lokali ma 154,57 m² powierzchni netto oraz 118,48 m² powierzchni użytkowej. Lokal 58/7 ma 154,02 m² powierzchni netto oraz 123,62 m² powierzchni użytkowej.",
-  },
-  {
-    question: "Czy każdy lokal posiada prywatny ogród?",
-    answer:
-      "Tak. Do każdego lokalu przypisana jest przestrzeń ogrodowa przeznaczona do wyłącznego użytkowania. Powierzchnia terenu do wyłącznego użytkowania wynosi od 255 do 424 m².",
-  },
-  {
-    question: "Czy każdy lokal posiada garaż?",
-    answer:
-      "Tak. Każdy lokal posiada garaż znajdujący się w bryle budynku.",
-  },
-  {
-    question: "Jak ogrzewane są budynki?",
-    answer:
-      "Ogrzewanie budynku i przygotowanie ciepłej wody użytkowej realizowane jest za pomocą powietrznej pompy ciepła. W lokalach przewidziano również ogrzewanie podłogowe.",
-  },
-  {
     question: "Czy w lokalach przewidziano rekuperację?",
     answer:
       "Tak. Cena każdego lokalu obejmuje kompletną wentylację mechaniczną z odzyskiem ciepła wraz z centralą rekuperacji.",
-  },
-  {
-    question: "Gdzie można sprawdzić aktualne ceny?",
-    answer:
-      "Aktualne ceny, statusy sprzedaży, daty obowiązywania cen, powierzchnie terenów do wyłącznego użytkowania i karty lokali publikujemy w głównej ofercie inwestycji NovaDuo.",
   },
 ];
 
@@ -152,19 +124,9 @@ export default async function DomyPodWarszawaPage() {
       "Nowe lokale w budynkach dwulokalowych z garażem, prywatnym ogrodem, pompą ciepła i rekuperacją w Pogroszewie pod Warszawą.",
     url: "https://www.jpjconcept.pl/domy-pod-warszawa",
     inLanguage: "pl-PL",
-    isPartOf: {
-      "@type": "WebSite",
-      name: "NovaDuo | JPJ Concept",
-      url: "https://www.jpjconcept.pl",
-    },
-    about: { "@id": estateId },
-    publisher: {
-      "@type": "Organization",
-      name: "JPJ Concept Sp. z o.o.",
-      url: "https://www.jpjconcept.pl",
-      telephone: "+48600397399",
-      email: "kontakt@jpjconcept.pl",
-    },
+    about: estateWithHeights(),
+    isPartOf: { "@id": websiteId },
+    publisher: { "@id": organizationId },
   };
 
   const breadcrumbStructuredData = {
@@ -235,20 +197,15 @@ export default async function DomyPodWarszawaPage() {
             </div>
 
             <h1 className="max-w-4xl text-5xl font-semibold leading-[1.04] tracking-tight md:text-7xl">
-              Nowe domy pod Warszawą z ogrodem i garażem
+              Domy pod Warszawą z pompą ciepła i rekuperacją
             </h1>
 
            <p className="mt-7 max-w-2xl text-lg leading-8 text-black/65">
-  NovaDuo to kameralna inwestycja w Pogroszewie dla osób
-  poszukujących przestronnego domu pod Warszawą, prywatnego
-  ogrodu, garażu oraz nowoczesnych instalacji. Zobacz także{" "}
-  <a
-    href="/segmenty-pod-warszawa"
-    className="font-medium text-[#1f3d2b] underline underline-offset-4 hover:opacity-70"
-  >
-    segmenty pod Warszawą
-  </a>.
-</p>
+              Szukasz energooszczędnego domu na zachód od Warszawy? W NovaDuo powietrzna pompa ciepła ogrzewa dom i wodę, a wentylacja mechaniczna odzyskuje ciepło z usuwanego powietrza. Oba urządzenia są w cenie.
+            </p>
+            <a className="mt-4 text-sm leading-6 text-[#1f3d2b] underline underline-offset-4" href="/lokalizacja">
+              Pogroszew, ul. Nowowiejska 58, gmina Ożarów Mazowiecki, powiat warszawski zachodni.
+            </a>
 
             <div className="mt-10 flex flex-col gap-4 sm:flex-row">
               <a
@@ -395,9 +352,8 @@ export default async function DomyPodWarszawaPage() {
             </h2>
 
             <p className="mt-6 text-lg leading-8 text-black/65">
-              Lokale NovaDuo realizowane są w standardzie deweloperskim z
-              rozwiązaniami wpływającymi na wygodę użytkowania, jakość
-              powietrza oraz sposób ogrzewania budynku.
+              Projektowana wysokość pomieszczeń mieszkalnych wynosi <strong>{heightPhrase}</strong>.
+              Na obu kondygnacjach można swobodnie zaplanować oświetlenie i rozmieszczenie wysokich mebli.
             </p>
           </div>
 
@@ -515,16 +471,15 @@ export default async function DomyPodWarszawaPage() {
             </div>
 
             <h2 className="text-4xl font-semibold tracking-tight md:text-5xl">
-              Wybierz dom dopasowany do potrzeb rodziny
+              Jak porównać ceny domów z takim samym wyposażeniem?
             </h2>
-
             <p className="mt-6 text-lg leading-8 text-black/65">
-              Poszczególne lokale różnią się położeniem oraz powierzchnią
-              przypisanych terenów. Aktualne ceny, statusy sprzedaży, daty
-              obowiązywania cen i karty lokali publikujemy w głównej ofercie
-              inwestycji NovaDuo.
+              W każdym lokalu w cenie są też ogrzewanie podłogowe i okna trzyszybowe. Porównaj ceny samych lokali, położenie domu i powierzchnię terenu do wyłącznego użytkowania.
             </p>
-
+            <a className="mt-3 inline-block font-medium text-[#1f3d2b] underline underline-offset-4" href="/segmenty-pod-warszawa">
+              Zobacz układ sześciopokojowych segmentów
+            </a>
+            <AvailableHomes offer={offer} />
             <Link
               href="/lokale"
               className="mt-8 inline-flex h-12 items-center justify-center rounded-full bg-[#1f3d2b] px-7 text-white transition hover:bg-[#152b1e]"
@@ -533,9 +488,6 @@ export default async function DomyPodWarszawaPage() {
               <ArrowRight className="ml-2 h-4 w-4" />
             </Link>
 
-            <p className="mt-3 text-sm leading-6 text-black/50">
-              Wybierz numer lokalu, aby zobaczyć cenę i szczegóły.
-            </p>
           </div>
         </div>
       </section>
@@ -587,6 +539,9 @@ export default async function DomyPodWarszawaPage() {
               </article>
             ))}
           </div>
+          <a className="mt-6 inline-block font-semibold text-[#1f3d2b] underline underline-offset-4" href="/faq">
+            Wszystkie pytania o ceny, standard i zakup
+          </a>
         </div>
       </section>
 
@@ -600,9 +555,9 @@ export default async function DomyPodWarszawaPage() {
               <div className="text-sm uppercase tracking-[0.2em] text-[#1f3d2b]/60">
                 Zobacz również
               </div>
-              <h2 className="mt-3 text-2xl font-semibold">
+              <span className="mt-3 block text-2xl font-semibold">
                 Segmenty pod Warszawą
-              </h2>
+              </span>
             </Link>
 
             <Link
@@ -612,9 +567,9 @@ export default async function DomyPodWarszawaPage() {
               <div className="text-sm uppercase tracking-[0.2em] text-[#1f3d2b]/60">
                 Lokalizacja
               </div>
-              <h2 className="mt-3 text-2xl font-semibold">
+              <span className="mt-3 block text-2xl font-semibold">
                 Segmenty Pogroszew
-              </h2>
+              </span>
             </Link>
 
             <Link
@@ -624,9 +579,9 @@ export default async function DomyPodWarszawaPage() {
               <div className="text-sm uppercase tracking-[0.2em] text-[#1f3d2b]/60">
                 Zabudowa
               </div>
-              <h2 className="mt-3 text-2xl font-semibold">
+              <span className="mt-3 block text-2xl font-semibold">
                 Bliźniaki pod Warszawą
-              </h2>
+              </span>
             </Link>
 
             <Link
@@ -636,9 +591,9 @@ export default async function DomyPodWarszawaPage() {
               <div className="text-sm uppercase tracking-[0.2em] text-[#1f3d2b]/60">
                 Gmina
               </div>
-              <h2 className="mt-3 text-2xl font-semibold">
+              <span className="mt-3 block text-2xl font-semibold">
                 Domy Ożarów Mazowiecki
-              </h2>
+              </span>
             </Link>
           </div>
         </div>

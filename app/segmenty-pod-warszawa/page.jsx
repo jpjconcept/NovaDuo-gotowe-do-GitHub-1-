@@ -1,10 +1,13 @@
+import { heightPhrase } from "@/lib/novaduo-heights";
+import AvailableHomes from "@/components/AvailableHomes";
 import ContactForm from "@/components/ContactForm";
-import { getMinimumAvailablePrice } from "@/lib/novaduo-units";
-import { getOffer } from "@/lib/novaduo-offer";
+import { getOfferSummary } from "@/lib/novaduo-units";
+import CurrentPrices from "@/components/CurrentPrices";
+import { getOffer, getOfferMetadata } from "@/lib/novaduo-offer";
 import { exteriors, interiors } from "@/lib/novaduo-images";
 import { ProjectPhoto, ProjectGallery } from "@/components/ProjectPhoto";
 import ConstructionProgress from "@/components/ConstructionProgress";
-import { estateId } from "../../lib/novaduo-schema";
+import { estateWithHeights, organizationId, websiteId } from "../../lib/novaduo-schema";
 import { withSocialMetadata } from "../../lib/novaduo-metadata";
 import Link from "next/link";
 import SiteHeader from "../../components/SiteHeader";
@@ -22,7 +25,7 @@ import {
   Wind,
 } from "lucide-react";
 
-export const metadata = withSocialMetadata({
+const metadata = withSocialMetadata({
   title: "Segmenty pod Warszawą z sześcioma pokojami",
   description: "Segmenty NovaDuo w Pogroszewie mają 154,02–154,57 m² netto, sześć pokoi, powietrzną pompę ciepła i kompletną rekuperację z centralą.",
   keywords: [
@@ -48,11 +51,16 @@ export const metadata = withSocialMetadata({
     images: [
       {
         url: exteriors.facade.src,
-        alt: "Segmenty NovaDuo pod Warszawą",
+        alt: exteriors.facade.alt,
       },
     ],
   },
 });
+
+export async function generateMetadata() {
+  const prices = await getOfferMetadata(metadata, "Segmenty NovaDuo pod Warszawą w Pogroszewie. Sześć pokoi, garaż i ogród.");
+  return { ...metadata, ...prices };
+}
 
 const advantages = [
   {
@@ -100,30 +108,15 @@ const faq = [
       "Siedem lokali ma 154,57 m² powierzchni netto i 118,48 m² powierzchni użytkowej. Lokal 58/7 ma 154,02 m² powierzchni netto i 123,62 m² powierzchni użytkowej.",
   },
   {
-    question: "Czy każdy lokal posiada ogród?",
-    answer:
-      "Tak. Do każdego lokalu przypisana jest przestrzeń ogrodowa przeznaczona do wyłącznego użytkowania. Powierzchnia terenu do wyłącznego użytkowania wynosi od 255 do 424 m².",
-  },
-  {
-    question: "Czy segmenty posiadają garaż?",
-    answer:
-      "Tak. Każdy lokal posiada garaż znajdujący się w bryle budynku.",
-  },
-  {
     question: "Jakie ogrzewanie zastosowano w budynkach?",
     answer:
       "Ogrzewanie budynku i przygotowanie ciepłej wody użytkowej realizowane jest za pomocą powietrznej pompy ciepła.",
-  },
-  {
-    question: "Gdzie można sprawdzić aktualne ceny?",
-    answer:
-      "Aktualne ceny, statusy lokali, daty obowiązywania cen oraz historię cen publikujemy w głównej ofercie inwestycji NovaDuo.",
   },
 ];
 
 export default async function SegmentyPodWarszawaPage() {
   const offer = await getOffer();
-  const minPrice = getMinimumAvailablePrice(offer);
+  const summary = getOfferSummary(offer);
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "WebPage",
@@ -133,14 +126,9 @@ export default async function SegmentyPodWarszawaPage() {
     url: "https://www.jpjconcept.pl/segmenty-pod-warszawa",
     image:
       `https://www.jpjconcept.pl${exteriors.facade.src}`,
-    about: { "@id": estateId },
-    publisher: {
-      "@type": "Organization",
-      name: "JPJ Concept Sp. z o.o.",
-      url: "https://www.jpjconcept.pl",
-      telephone: "+48600397399",
-      email: "kontakt@jpjconcept.pl",
-    },
+    about: estateWithHeights(summary),
+    isPartOf: { "@id": websiteId },
+    publisher: { "@id": organizationId },
   };
 
   const faqStructuredData = {
@@ -185,13 +173,18 @@ export default async function SegmentyPodWarszawaPage() {
             </div>
 
             <h1 className="max-w-4xl text-[clamp(2rem,5vw,4.5rem)] font-semibold leading-[1.06] tracking-tight">
-              Nowe segmenty pod Warszawą z ogrodem i garażem
+              Sześciopokojowe segmenty pod Warszawą
             </h1>
 
-            <p className="mt-4 max-w-2xl leading-7 text-black/70 lg:text-lg">
-              6 pokoi na dwóch kondygnacjach, 154,02–154,57 m² netto. W cenie pompa ciepła i kompletna rekuperacja.
+            <div className="mt-4 text-[#1f3d2b]">
+              <CurrentPrices summary={summary} />
+            </div>
+            <p className="mt-7 max-w-2xl text-lg leading-8 text-black/65">
+              Dwie pełne kondygnacje bez skosów pozwalają rozdzielić pracę i wypoczynek. Na parterze oprócz salonu jest osobny pokój. W zależności od układu możesz urządzić tam gabinet lub sypialnię.
             </p>
-            {minPrice && <p className="mt-4 text-xl font-semibold text-[#1f3d2b]">Ceny lokali od {minPrice.toLocaleString("pl-PL")} zł</p>}
+            <a className="mt-4 text-sm leading-6 text-[#1f3d2b] underline underline-offset-4" href="/lokalizacja">
+              Pogroszew, ul. Nowowiejska 58, gmina Ożarów Mazowiecki, powiat warszawski zachodni.
+            </a>
             <div className="mt-5 flex flex-wrap gap-3">
               <a
                 href="/lokale"
@@ -327,9 +320,8 @@ export default async function SegmentyPodWarszawaPage() {
             </h2>
 
             <p className="mt-6 text-lg leading-8 text-black/65">
-              Lokale NovaDuo realizowane są w standardzie deweloperskim z
-              rozwiązaniami wpływającymi na komfort użytkowania oraz
-              wygodę codziennego użytkowania.
+              Projektowana wysokość pomieszczeń mieszkalnych wynosi <strong>{heightPhrase}</strong>.
+              W salonie jest miejsce na wiszącą lampę nad stołem, a na piętrze można ustawić szafy przy pionowych ścianach.
             </p>
           </div>
 
@@ -444,16 +436,15 @@ export default async function SegmentyPodWarszawaPage() {
             </div>
 
             <h2 className="text-4xl font-semibold tracking-tight md:text-5xl">
-              Wybierz segment odpowiedni dla swojej rodziny
+              Jak porównać układy sześciu pokoi?
             </h2>
-
             <p className="mt-6 text-lg leading-8 text-black/65">
-              Poszczególne lokale różnią się położeniem oraz wielkością
-              przypisanych terenów. Szczegółowe i aktualne ceny, statusy
-              sprzedaży, powierzchnie oraz karty lokali znajdują się w głównej
-              ofercie inwestycji NovaDuo.
+              Otwórz kartę lokalu i sprawdź położenie pokoju na parterze względem wejścia oraz kuchni. Na piętrze porównaj rozmieszczenie łazienek i pralni.
             </p>
-
+            <a className="mt-3 inline-block font-medium text-[#1f3d2b] underline underline-offset-4" href="/faq">
+              Pytania o układ i powierzchnię
+            </a>
+            <AvailableHomes offer={offer} />
             <Link
               href="/lokale"
               className="mt-8 inline-flex h-12 items-center justify-center rounded-full bg-[#1f3d2b] px-7 text-white transition hover:bg-[#152b1e]"
@@ -462,9 +453,6 @@ export default async function SegmentyPodWarszawaPage() {
               <ArrowRight className="ml-2 h-4 w-4" />
             </Link>
 
-            <p className="mt-3 text-sm leading-6 text-black/50">
-              Wybierz numer lokalu, aby zobaczyć cenę i szczegóły.
-            </p>
           </div>
         </div>
       </section>
@@ -516,6 +504,9 @@ export default async function SegmentyPodWarszawaPage() {
               </article>
             ))}
           </div>
+          <a className="mt-6 inline-block font-semibold text-[#1f3d2b] underline underline-offset-4" href="/faq">
+            Wszystkie pytania o ceny, standard i zakup
+          </a>
         </div>
       </section>
 
