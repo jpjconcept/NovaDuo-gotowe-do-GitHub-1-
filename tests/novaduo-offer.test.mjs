@@ -32,7 +32,7 @@ test("zakres i katalog obejmują tylko dostępne lokale", () => {
   for (const item of catalog.itemListElement) {
     assert.equal(item.priceCurrency, "PLN");
     assert.equal(item.availability, "https://schema.org/InStock");
-    assert.equal(item.price, item.url.endsWith("#lokal-58-3") ? 420000.25 : 500000);
+    assert.equal(item.price, item.url.endsWith("/lokale/58-3") ? 420000.25 : 500000);
   }
 });
 

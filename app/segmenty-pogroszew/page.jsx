@@ -4,7 +4,7 @@ import { exteriors, interiors } from "@/lib/novaduo-images";
 import { ProjectPhoto, ProjectGallery } from "@/components/ProjectPhoto";
 import ConstructionProgress from "@/components/ConstructionProgress";
 import NovaDuoSitePlan from "../../components/NovaDuoSitePlan";
-import { estateId } from "../../lib/novaduo-schema";
+import { estateId, organizationId, websiteId } from "../../lib/novaduo-schema";
 import { withSocialMetadata } from "../../lib/novaduo-metadata";
 import Link from "next/link";
 import SiteHeader from "../../components/SiteHeader";
@@ -143,13 +143,8 @@ export default async function SegmentyPogroszewPage() {
     image:
       `https://www.jpjconcept.pl${exteriors.gardens.src}`,
     about: { "@id": estateId },
-    publisher: {
-      "@type": "Organization",
-      name: "JPJ Concept Sp. z o.o.",
-      url: "https://www.jpjconcept.pl",
-      telephone: "+48600397399",
-      email: "kontakt@jpjconcept.pl",
-    },
+    isPartOf: { "@id": websiteId },
+    publisher: { "@id": organizationId },
   };
 
   const faqStructuredData = {

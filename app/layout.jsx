@@ -1,3 +1,4 @@
+import { organizationId, websiteId } from "@/lib/novaduo-schema";
 import { exteriors } from "@/lib/novaduo-images";
 import "./globals.css";
 import AnalyticsConsent from "./AnalyticsConsent";
@@ -96,12 +97,16 @@ export default function RootLayout({ children }) {
   const websiteStructuredData = {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": websiteId,
     name: "NovaDuo",
     alternateName: "NovaDuo | JPJ Concept",
     url: "https://www.jpjconcept.pl",
     inLanguage: "pl-PL",
     publisher: {
       "@type": "Organization",
+      "@id": organizationId,
+      email: "kontakt@jpjconcept.pl",
+      telephone: "+48600397399",
       name: "JPJ Concept Sp. z o.o.",
       url: "https://www.jpjconcept.pl",
       logo: {

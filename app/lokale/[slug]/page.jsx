@@ -1,3 +1,5 @@
+import SchemaGraph from "@/components/SchemaGraph";
+import { unitGraph } from "@/lib/novaduo-schema";
 import { notFound } from "next/navigation";
 import { ArrowRight, FileText } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
@@ -51,6 +53,7 @@ export default async function UnitPage({ params }) {
   return (
     <main className="min-h-screen bg-[#f6f3ec] text-[#1f241f]">
       <SiteHeader />
+      <SchemaGraph nodes={unitGraph(unit)} />
       <div className="mx-auto max-w-7xl px-5 pb-16 pt-6 md:px-8">
         <nav aria-label="Ścieżka strony" className="mb-7 flex flex-wrap gap-2 text-sm text-[#465e4f]">
           <a href="/">NovaDuo</a> / <a href="/lokale">Lokale</a> / <span aria-current="page">Lokal {id}</span>

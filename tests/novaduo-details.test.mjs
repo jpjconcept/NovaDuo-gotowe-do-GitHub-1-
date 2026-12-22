@@ -1,6 +1,21 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { compareUnits, priceText } from "../lib/novaduo-details.js";
+import { unitGraph } from "../lib/novaduo-schema.js";
+import { unitIdForSlug, unitPath } from "../lib/novaduo-catalog.js";
+import { NOVADUO_UNIT_IDS } from "../lib/novaduo-units.js";
+
+test("adresy lokali i oferty w JSON-LD respektują status publiczny", () => {
+  for (const id of NOVADUO_UNIT_IDS) {
+    assert.equal(unitIdForSlug(unitPath(id).split("/").pop()), id);
+    for (const status of ["sold", "reserved", "unknown", "available"]) {
+      const page = unitGraph({ id, status, total_price: 321 }).at(-1);
+      assert.equal(page.offers?.price, status === "available" ? 321 : undefined);
+      assert.equal(Boolean(page.mainEntity.image), ["available", "reserved"].includes(status));
+    }
+  }
+  assert.equal(unitIdForSlug("58-9"), undefined);
+});
 
 test("porównanie rozdziela zasób inwestycji i dostępną ofertę", () => {
   const units = [

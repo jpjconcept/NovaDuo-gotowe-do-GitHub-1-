@@ -7,15 +7,8 @@ import {
   netAreaRange,
 } from "../lib/novaduo-standard";
 import { NOVADUO_UNIT_IDS } from "../lib/novaduo-units";
-import { estateId, offerListing, offerPlace, unitUrl } from "../lib/novaduo-schema";
-
-const address = {
-  "@type": "PostalAddress",
-  streetAddress: "ul. Nowowiejska 58",
-  addressLocality: "Pogroszew",
-  postalCode: "05-850",
-  addressCountry: "PL",
-};
+import SchemaGraph from "./SchemaGraph";
+import { breadcrumbs, estateId, offerListing, offerPlace, unitUrl } from "../lib/novaduo-schema";
 
 function property(name, value) {
   return { "@type": "PropertyValue", name, value };
@@ -26,7 +19,6 @@ export default function NovaDuoStructuredData({ includeUnits = false, summary })
   const estate = {
     ...place,
     url: "https://www.jpjconcept.pl/inwestycja",
-    address,
     amenityFeature: commonEquipment.map((name) => ({
       "@type": "LocationFeatureSpecification",
       name,
@@ -35,7 +27,7 @@ export default function NovaDuoStructuredData({ includeUnits = false, summary })
     additionalProperty: [
       ...(place.additionalProperty ?? []),
       property("Powierzchnia netto lokali", netAreaRange),
-      property("Liczba lokali", 8),
+      property("Liczba lokali", NOVADUO_UNIT_IDS.length),
       ...installedEquipment.map((item) => property("Gotowe wyposażenie każdego lokalu w cenie", item)),
       ...installationPreparation.map((item) => property("Przygotowana instalacja każdego lokalu w cenie", item)),
       ...construction.map((item) => property("Technologia budowy", item)),
@@ -44,7 +36,8 @@ export default function NovaDuoStructuredData({ includeUnits = false, summary })
 
   const units = includeUnits ? NOVADUO_UNIT_IDS.map((id) => ({
     "@type": "Residence",
-    "@id": unitUrl(id),
+    "@id": unitUrl(id) + "#lokal",
+    url: unitUrl(id),
     name: `Lokal ${id} NovaDuo`,
     containedInPlace: { "@id": estateId },
     additionalProperty: [
@@ -57,15 +50,16 @@ export default function NovaDuoStructuredData({ includeUnits = false, summary })
     ],
   })) : [];
 
-  const graph = includeUnits ? [place, ...units] : [estate];
+  const graph = includeUnits ? [
+    place,
+    breadcrumbs(["Lokale", "/lokale"]),
+    {
+      "@type": "ItemList", name: "Wszystkie lokale NovaDuo",
+      numberOfItems: units.length,
+      itemListElement: units.map((item, index) => ({ "@type": "ListItem", position: index + 1, item })),
+    },
+  ] : [estate];
   if (includeUnits && summary?.available.length) graph.push(offerListing(summary));
 
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{
-        __html: JSON.stringify({ "@context": "https://schema.org", "@graph": graph }),
-      }}
-    />
-  );
+  return <SchemaGraph nodes={graph} />;
 }
