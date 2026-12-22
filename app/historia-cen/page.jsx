@@ -13,6 +13,7 @@ import { supabase } from "@/lib/supabase";
 import { getOffer, getOfferMetadata } from "@/lib/novaduo-offer";
 import { getOfferSummary } from "@/lib/novaduo-units";
 import CurrentPrices from "@/components/CurrentPrices";
+import { describeHistory } from "@/lib/novaduo-history";
 import { offerPlace } from "@/lib/novaduo-schema";
 
 export function generateMetadata(_, parent) {
@@ -72,8 +73,19 @@ function pricePerM2(value, unitId) {
 }
 
 function polishDate(value) {
-  return new Intl.DateTimeFormat("pl-PL").format(
-    new Date(`${String(value).slice(0, 10)}T12:00:00`)
+  return value.split("-").reverse().join(".");
+}
+
+function HistoryValue({ outdated, until, label, children }) {
+  if (!outdated && !label) return children;
+  return (
+    <span className="block">
+      {outdated ? <span data-nosnippet="">{children}</span> : children}
+      <span className={`mt-1 block max-w-40 whitespace-normal text-xs font-medium leading-5 ${outdated ? "text-[#805412]" : "text-[#1f3d2b]"}`}>
+        {outdated ? "Cena historyczna – nieaktualna" : label}
+        {until && <span className="block">Obowiązywała do zmiany ceny {polishDate(until)}.</span>}
+      </span>
+    </span>
   );
 }
 
@@ -116,14 +128,7 @@ export default async function PriceHistoryPage() {
       kind: "Zmiana ceny",
     }));
 
-  // Najnowszy wpis otrzymuje stały adres lokalu, starsze mają własne identyfikatory.
-  const seen = new Set();
-  const rows = error ? [] : [...changedRows, ...initialRows].map(row => {
-    const anchor = "lokal-" + row.unitId.replace("/", "-");
-    const id = seen.has(anchor) ? anchor + "-" + row.key.replace("/", "-") : anchor;
-    seen.add(anchor);
-    return { ...row, id };
-  });
+  const rows = error ? [] : describeHistory([...changedRows, ...initialRows], offer);
 
   return (
     <main className="min-h-screen bg-[#f6f3ec] text-[#1f241f]">
@@ -165,10 +170,10 @@ export default async function PriceHistoryPage() {
             </div>
             <div className="mt-5 flex flex-wrap gap-3">
               <a
-                href="/lokale"
+                href="/lokale#porownanie"
                 className="inline-flex h-12 items-center justify-center rounded-full bg-[#1f3d2b] px-7 font-medium text-white transition hover:bg-[#152b1e]"
               >
-                Zobacz aktualną ofertę
+                Aktualny cennik lokali
                 <ArrowRight className="ml-2 h-4 w-4" />
               </a>
 
@@ -238,7 +243,7 @@ export default async function PriceHistoryPage() {
             <p className="mt-2">
               „Cena początkowa” oznacza cenę obowiązującą
               w dniu rozpoczęcia raportowania. „Zmiana ceny”
-              pokazuje poprzednią i nową cenę lokalu.
+              pokazuje poprzednią cenę i kwotę ustaloną w dniu zmiany.
               Zmiana samego statusu lokalu — np. na
               „Rezerwacja” — nie jest traktowana jako zmiana ceny.
             </p>
@@ -327,7 +332,7 @@ export default async function PriceHistoryPage() {
 
                   <td data-label="Rodzaj wpisu" className="px-3 py-5">
                     <span
-                      className={`rounded-full px-3 py-2 text-xs font-medium ${
+                      className={`inline-block rounded-full px-3 py-2 text-xs font-medium ${
                         row.kind === "Cena początkowa"
                           ? "bg-[#e4e6d7] text-[#1f3d2b]"
                           : "bg-[#fff1d6] text-[#805412]"
@@ -337,21 +342,27 @@ export default async function PriceHistoryPage() {
                     </span>
                   </td>
 
-                  <td data-label="Poprzednia cena" className="whitespace-nowrap px-3 py-5 text-black/55">
-                    {row.oldPrice === null
-                      ? "—"
-                      : money(row.oldPrice)}
+                  <td data-label="Poprzednia cena" className="whitespace-nowrap px-3 py-5 text-black/70">
+                    {row.oldPrice === null ? "—" : (
+                      <HistoryValue outdated until={row.date}>{money(row.oldPrice)}</HistoryValue>
+                    )}
                   </td>
 
                   <td data-label="Cena lokalu" className="whitespace-nowrap px-3 py-5 font-semibold">
-                    {money(row.newPrice)}
+                    <HistoryValue
+                      outdated={row.outdated}
+                      until={row.until}
+                      label={row.status === "available" ? "Aktualna cena ofertowa" :
+                        row.status === "reserved" ? "Cena lokalu objętego rezerwacją" : "Cena z rejestru"}
+                    >
+                      {money(row.newPrice)}
+                    </HistoryValue>
                   </td>
 
                   <td data-label="1 m² pow. użytkowej" className="whitespace-nowrap px-3 py-5">
-                    {pricePerM2(
-                      row.newPrice,
-                      row.unitId
-                    )}
+                    <HistoryValue outdated={row.outdated}>
+                      {pricePerM2(row.newPrice, row.unitId)}
+                    </HistoryValue>
                   </td>
 
                   <td data-label="Udziały drogowe" className="whitespace-nowrap px-3 py-5">
@@ -359,9 +370,9 @@ export default async function PriceHistoryPage() {
                   </td>
 
                   <td data-label="Cena łączna" className="whitespace-nowrap px-3 py-5 text-lg font-semibold text-[#1f3d2b]">
-                    {money(
-                      row.newPrice + ROAD_PRICE
-                    )}
+                    <HistoryValue outdated={row.outdated}>
+                      {money(row.newPrice + ROAD_PRICE)}
+                    </HistoryValue>
                   </td>
                 </tr>
               ))}
@@ -388,7 +399,7 @@ export default async function PriceHistoryPage() {
               </h2>
 
               <p className="mt-3 max-w-3xl leading-7 text-black/60">
-                Aktualne dane dotyczące cen dostępnych lokali
+                Dane dotyczące cen lokali inwestycji
                 udostępniamy również w formacie CSV.
               </p>
             </div>
