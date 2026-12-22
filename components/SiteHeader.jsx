@@ -15,6 +15,7 @@ const menuItems = [
   { label: "Galeria", href: "/galeria" },
   { label: "Finansowanie", href: "/finansowanie" },
   { label: "Dokumenty", href: "/dokumenty" },
+  { label: "FAQ", href: "/faq" },
   { label: "Ceny i historia cen", href: "/historia-cen" },
 ];
 

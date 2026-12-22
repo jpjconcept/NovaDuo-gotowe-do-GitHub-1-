@@ -4,6 +4,21 @@ import { compareUnits, priceText } from "../lib/novaduo-details.js";
 import { unitGraph } from "../lib/novaduo-schema.js";
 import { unitIdForSlug, unitPath } from "../lib/novaduo-catalog.js";
 import { NOVADUO_UNIT_IDS } from "../lib/novaduo-units.js";
+import { buyerQuestions } from "../lib/novaduo-faq.js";
+
+test("FAQ opisuje wyłącznie bieżącą ofertę i obsługuje brak danych", () => {
+  const units = [
+    { id: "58/2", status: "reserved", total_price: 111 },
+    { id: "58/3", status: "available", total_price: 555 },
+  ];
+  const groups = buyerQuestions(units);
+  const questions = groups.flatMap(group => group.questions.map(([q]) => q));
+  assert.equal(new Set(questions).size, questions.length);
+  assert.equal(groups.length, 9);
+  assert.match(groups[0].questions[0][1], /555/);
+  assert.doesNotMatch(groups[0].questions[0][1], /111/);
+  assert.match(buyerQuestions([])[0].questions[0][1], /potwierdzić/);
+});
 
 test("adresy lokali i oferty w JSON-LD respektują status publiczny", () => {
   for (const id of NOVADUO_UNIT_IDS) {

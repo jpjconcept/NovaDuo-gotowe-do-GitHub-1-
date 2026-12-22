@@ -5,6 +5,7 @@ export default function sitemap() {
   const baseUrl = "https://www.jpjconcept.pl";
 
   return [
+    { url: `${baseUrl}/faq` },
     {
       url: `${baseUrl}/`,
       changeFrequency: "weekly",

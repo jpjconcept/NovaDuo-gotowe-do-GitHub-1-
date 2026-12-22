@@ -105,29 +105,9 @@ const faq = [
       "Inwestycja składa się z czterech budynków dwulokalowych, czyli łącznie z ośmiu lokali mieszkalnych.",
   },
   {
-    question: "Jaką powierzchnię mają lokale?",
-    answer:
-      "Większość lokali ma 154,57 m² powierzchni netto oraz 118,48 m² powierzchni użytkowej. Lokal 58/7 ma 154,02 m² powierzchni netto oraz 123,62 m² powierzchni użytkowej.",
-  },
-  {
-    question: "Czy każdy segment posiada własny ogród?",
-    answer:
-      "Tak. Do każdego lokalu przypisana jest przestrzeń ogrodowa przeznaczona do wyłącznego użytkowania. Powierzchnia terenu do wyłącznego użytkowania wynosi od 255 do 424 m².",
-  },
-  {
-    question: "Czy każdy lokal posiada garaż?",
-    answer:
-      "Tak. Każdy lokal posiada garaż znajdujący się w bryle budynku.",
-  },
-  {
     question: "Jakie instalacje przewidziano w lokalach?",
     answer:
       "Lokale wyposażone są między innymi w powietrzną pompę ciepła, ogrzewanie podłogowe oraz kompletną wentylację mechaniczną z odzyskiem ciepła i centralą rekuperacji.",
-  },
-  {
-    question: "Gdzie można sprawdzić ceny lokali?",
-    answer:
-      "Aktualne ceny, statusy sprzedaży, powierzchnie terenów do wyłącznego użytkowania, karty lokali oraz historię cen publikujemy w sekcji „Lokale”.",
   },
 ];
 

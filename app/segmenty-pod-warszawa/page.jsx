@@ -106,24 +106,9 @@ const faq = [
       "Siedem lokali ma 154,57 m² powierzchni netto i 118,48 m² powierzchni użytkowej. Lokal 58/7 ma 154,02 m² powierzchni netto i 123,62 m² powierzchni użytkowej.",
   },
   {
-    question: "Czy każdy lokal posiada ogród?",
-    answer:
-      "Tak. Do każdego lokalu przypisana jest przestrzeń ogrodowa przeznaczona do wyłącznego użytkowania. Powierzchnia terenu do wyłącznego użytkowania wynosi od 255 do 424 m².",
-  },
-  {
-    question: "Czy segmenty posiadają garaż?",
-    answer:
-      "Tak. Każdy lokal posiada garaż znajdujący się w bryle budynku.",
-  },
-  {
     question: "Jakie ogrzewanie zastosowano w budynkach?",
     answer:
       "Ogrzewanie budynku i przygotowanie ciepłej wody użytkowej realizowane jest za pomocą powietrznej pompy ciepła.",
-  },
-  {
-    question: "Gdzie można sprawdzić aktualne ceny?",
-    answer:
-      "Aktualne ceny, statusy lokali, daty obowiązywania cen oraz historię cen publikujemy w głównej ofercie inwestycji NovaDuo.",
   },
 ];
 

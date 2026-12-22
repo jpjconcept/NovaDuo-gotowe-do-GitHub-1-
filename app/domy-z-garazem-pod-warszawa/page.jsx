@@ -127,36 +127,6 @@ const faq = [
     answer:
       "W standardzie przewidziano antracytową segmentową bramę garażową z napędem sterowanym pilotem.",
   },
-  {
-    question: "Gdzie znajdują się domy NovaDuo?",
-    answer:
-      "Inwestycja znajduje się przy ul. Nowowiejskiej 58 w Pogroszewie, w gminie Ożarów Mazowiecki, w zachodniej części aglomeracji warszawskiej.",
-  },
-  {
-    question: "Jaką powierzchnię mają lokale?",
-    answer:
-      "Większość lokali ma 154,57 m² powierzchni netto oraz 118,48 m² powierzchni użytkowej. Lokal 58/7 ma 154,02 m² powierzchni netto oraz 123,62 m² powierzchni użytkowej.",
-  },
-  {
-    question: "Czy każdy lokal posiada również prywatny ogród?",
-    answer:
-      "Tak. Do każdego lokalu przypisana jest przestrzeń ogrodowa przeznaczona do wyłącznego użytkowania. Powierzchnia terenu do wyłącznego użytkowania wynosi od 255 do 424 m².",
-  },
-  {
-    question: "Jak ogrzewane są budynki?",
-    answer:
-      "Ogrzewanie budynku i przygotowanie ciepłej wody użytkowej realizowane jest za pomocą powietrznej pompy ciepła. W lokalach przewidziano również ogrzewanie podłogowe.",
-  },
-  {
-    question: "Czy w standardzie znajduje się rekuperacja?",
-    answer:
-      "Tak. Cena każdego lokalu obejmuje kompletną wentylację mechaniczną z odzyskiem ciepła wraz z centralą rekuperacji.",
-  },
-  {
-    question: "Gdzie można sprawdzić ceny i dostępność?",
-    answer:
-      "Aktualne ceny, statusy sprzedaży, daty obowiązywania cen, powierzchnie terenów do wyłącznego użytkowania i karty lokali publikujemy w głównej ofercie inwestycji NovaDuo.",
-  },
 ];
 
 export default async function DomyZGarazemPodWarszawaPage() {
