@@ -1,5 +1,7 @@
 import {
   CarFront,
+  Droplets,
+  Zap,
   Cctv,
   Fence,
   KeyRound,
@@ -73,18 +75,47 @@ export function EquipmentLists({ compact = false }) {
   );
 }
 
+function IncludedFeatures() {
+  const [pump, heating, ventilation, intercom, door] = installedEquipment;
+  const sections = [
+    ["Urządzenia i wyposażenie", [pump, intercom, "Garaż w bryle budynku", door], [Thermometer, Video, CarFront, KeyRound]],
+    ["Kompletne instalacje", [heating, ventilation, "Instalacja wodno-kanalizacyjna", "Instalacja elektryczna i sieć LAN"], [Waves, Wind, Droplets, Zap]],
+    ["Przygotowanie pod przyszłe urządzenia", installationPreparation, preparationIcons],
+    ["Zagospodarowanie osiedla", commonEquipment, commonIcons],
+  ];
+  return (
+    <>
+      <div className="grid gap-4 md:grid-cols-2">
+        {sections.map(([title, items, icons]) => (
+          <div className="rounded-3xl border border-[#1f3d2b]/10 bg-white p-6 md:p-8" key={title}>
+            <h3 className="mb-5 text-xl font-semibold text-[#1f3d2b]">{title}</h3>
+            <EquipmentList items={items} icons={icons} />
+          </div>
+        ))}
+      </div>
+      <div className="mt-4 rounded-3xl bg-[#1f3d2b] p-6 text-white md:p-8">
+        <h3 className="text-xl font-semibold text-[#f3d88e]">Co pozostaje poza standardem?</h3>
+        <p className="mt-2 leading-7">{equipmentExclusions}</p>
+        <p className="mt-2 leading-7">Pod fotowoltaikę wykonujemy wyłącznie przepusty. Cena nie obejmuje okablowania i przygotowania rozdzielnicy pod tę instalację.</p>
+      </div>
+    </>
+  );
+}
+
 export default function NovaDuoStandard({ showConstruction = false, children }) {
   return (
     <section id="wyposazenie" className="scroll-mt-32 border-y border-black/5 bg-[#e4e6d7] px-6 py-12 md:py-20">
       <div className="mx-auto max-w-7xl text-[#1f3d2b]">
-        <h2 className="mb-3 text-3xl font-semibold md:text-4xl">Standard techniczny NovaDuo</h2>
+        <h2 className="mb-3 text-3xl font-semibold md:text-4xl">{showConstruction ? "Co zawiera cena domu w NovaDuo?" : "Standard techniczny NovaDuo"}</h2>
         <p className="mb-6 text-sm leading-6 text-black/75">
           Osiedle obejmuje osiem lokali o powierzchni netto {netAreaRange}.
-          Każdy ma sześć pokoi i ten sam zakres wyposażenia.
+          Każdy ma sześć pokoi na dwóch pełnych kondygnacjach bez skosów i ten sam zakres wyposażenia.
         </p>
-        <div className="rounded-[2rem] bg-white p-5 md:p-8">
-          <EquipmentLists />
-        </div>
+        {showConstruction ? <IncludedFeatures /> : (
+          <div className="rounded-[2rem] bg-white p-5 md:p-8">
+            <EquipmentLists />
+          </div>
+        )}
         {showConstruction && (
           <div className="mt-5 rounded-[2rem] bg-white p-5 md:p-8">
             <h3 className="mb-3 text-lg font-semibold">Technologia budowy</h3>

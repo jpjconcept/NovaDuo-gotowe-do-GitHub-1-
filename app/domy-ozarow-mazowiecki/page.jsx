@@ -430,7 +430,7 @@ export default async function DomyOzarowMazowieckiPage() {
           </div>
 
           <div className="mb-7 max-w-3xl rounded-[1.5rem] bg-white/80 p-5 text-sm leading-7 text-black/75">
-            <p>W standardzie lokali są ściany nośne Ytong 24 cm i izolacja elewacji 18 cm. Pod fotowoltaikę przygotowujemy przepust z dachu do kotłowni, układamy przewody i przygotowujemy rozdzielnicę. Panele i falownik są poza zakresem standardu.</p>
+            <p>W standardzie lokali są ściany nośne Ytong 24 cm i izolacja elewacji 18 cm. Przygotowanie pod fotowoltaikę obejmuje wyłącznie przepusty.</p>
             <Link href="/standard" className="mt-2 inline-block font-semibold text-[#1f3d2b] underline underline-offset-4">
               Sprawdź wyposażenie i przygotowane instalacje w cenie
             </Link>
