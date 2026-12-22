@@ -54,7 +54,7 @@ export const metadata = withSocialMetadata({
     images: [
       {
         url: exteriors.entrance.src,
-        alt: "Nowe domy NovaDuo pod Warszawą",
+        alt: exteriors.entrance.alt,
       },
     ],
   },
@@ -539,6 +539,9 @@ export default async function DomyPodWarszawaPage() {
               </article>
             ))}
           </div>
+          <a className="mt-6 inline-block font-semibold text-[#1f3d2b] underline underline-offset-4" href="/faq">
+            Wszystkie pytania o ceny, standard i zakup
+          </a>
         </div>
       </section>
 
@@ -552,9 +555,9 @@ export default async function DomyPodWarszawaPage() {
               <div className="text-sm uppercase tracking-[0.2em] text-[#1f3d2b]/60">
                 Zobacz również
               </div>
-              <h2 className="mt-3 text-2xl font-semibold">
+              <span className="mt-3 block text-2xl font-semibold">
                 Segmenty pod Warszawą
-              </h2>
+              </span>
             </Link>
 
             <Link
@@ -564,9 +567,9 @@ export default async function DomyPodWarszawaPage() {
               <div className="text-sm uppercase tracking-[0.2em] text-[#1f3d2b]/60">
                 Lokalizacja
               </div>
-              <h2 className="mt-3 text-2xl font-semibold">
+              <span className="mt-3 block text-2xl font-semibold">
                 Segmenty Pogroszew
-              </h2>
+              </span>
             </Link>
 
             <Link
@@ -576,9 +579,9 @@ export default async function DomyPodWarszawaPage() {
               <div className="text-sm uppercase tracking-[0.2em] text-[#1f3d2b]/60">
                 Zabudowa
               </div>
-              <h2 className="mt-3 text-2xl font-semibold">
+              <span className="mt-3 block text-2xl font-semibold">
                 Bliźniaki pod Warszawą
-              </h2>
+              </span>
             </Link>
 
             <Link
@@ -588,9 +591,9 @@ export default async function DomyPodWarszawaPage() {
               <div className="text-sm uppercase tracking-[0.2em] text-[#1f3d2b]/60">
                 Gmina
               </div>
-              <h2 className="mt-3 text-2xl font-semibold">
+              <span className="mt-3 block text-2xl font-semibold">
                 Domy Ożarów Mazowiecki
-              </h2>
+              </span>
             </Link>
           </div>
         </div>

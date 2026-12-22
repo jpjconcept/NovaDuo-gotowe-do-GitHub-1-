@@ -11,7 +11,7 @@ export const metadata = withSocialMetadata({
     siteName: "NovaDuo",
     locale: "pl_PL",
     type: "website",
-    images: [exteriors.entrance.src],
+    images: [{ url: exteriors.entrance.src, alt: exteriors.entrance.alt }],
   },
 });
 

@@ -50,7 +50,7 @@ const metadata = withSocialMetadata({
     images: [
       {
         url: exteriors.facade.src,
-        alt: "Segmenty NovaDuo pod Warszawą",
+        alt: exteriors.facade.alt,
       },
     ],
   },
@@ -504,6 +504,9 @@ export default async function SegmentyPodWarszawaPage() {
               </article>
             ))}
           </div>
+          <a className="mt-6 inline-block font-semibold text-[#1f3d2b] underline underline-offset-4" href="/faq">
+            Wszystkie pytania o ceny, standard i zakup
+          </a>
         </div>
       </section>
 

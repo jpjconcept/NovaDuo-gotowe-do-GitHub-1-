@@ -661,10 +661,10 @@ export default function UnitPicker({ offer, prices, comparison }) {
             </div>
 
             <h1 className="text-4xl font-semibold leading-tight tracking-tight md:text-6xl">
-              Wybierz lokal
+              Lokale NovaDuo
               <br />
               <span className="text-[#1f3d2b]">
-                na planie inwestycji.
+                w Pogroszewie
               </span>
             </h1>
 
@@ -973,6 +973,7 @@ export default function UnitPicker({ offer, prices, comparison }) {
 
       {/* DODATKOWA INFORMACJA */}
       <section className="bg-[#e4e6d7] py-16">
+        <h2 className="sr-only">Powierzchnie i wyposażenie lokali</h2>
         <div className="mx-auto max-w-7xl px-6">
           <div className="grid gap-5 md:grid-cols-3">
             <div className="rounded-[2rem] bg-white/75 p-7">

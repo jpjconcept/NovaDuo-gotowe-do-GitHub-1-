@@ -48,7 +48,7 @@ export const metadata = withSocialMetadata({
     images: [
       {
         url: exteriors.gardens.src,
-        alt: "Segmenty NovaDuo w Pogroszewie",
+        alt: exteriors.gardens.alt,
       },
     ],
   },
@@ -517,6 +517,9 @@ export default async function SegmentyPogroszewPage() {
               </article>
             ))}
           </div>
+          <a className="mt-6 inline-block font-semibold text-[#1f3d2b] underline underline-offset-4" href="/faq">
+            Wszystkie pytania o ceny, standard i zakup
+          </a>
         </div>
       </section>
 

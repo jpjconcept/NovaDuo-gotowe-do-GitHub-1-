@@ -109,6 +109,7 @@ export default async function UnitPage({ params }) {
           <p>{documents.task}{unit.plot_no && ` · działka ewidencyjna ${unit.plot_no}`}</p>
           <div className="mt-5 flex flex-wrap items-center gap-5">
             <a className={link} href={"/lokale" + anchor}>Lokal {id} na planie</a>
+            <a className={link} href="/faq">Pytania o zakup i finansowanie</a>
             <a className={link} href="/lokalizacja">Dojazd i okolica</a>
             <a className={link} href={"/historia-cen" + anchor}>Historia ceny</a>
             <a className={link} href={documents.prospect}><FileText className="mr-1 inline h-4 w-4" />Prospekt informacyjny (PDF)</a>

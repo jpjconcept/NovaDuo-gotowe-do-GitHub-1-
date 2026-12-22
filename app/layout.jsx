@@ -59,7 +59,7 @@ export const metadata = {
     images: [
       {
         url: exteriors.entrance.src,
-        alt: "NovaDuo – nowe domy i segmenty w Pogroszewie koło Ożarowa Mazowieckiego i Starych Babic",
+        alt: exteriors.entrance.alt,
       },
     ],
   },
@@ -69,7 +69,7 @@ export const metadata = {
     title:
       "NovaDuo – domy 154,02–154,57 m² netto w Pogroszewie",
     description: projectDescription,
-    images: [exteriors.entrance.src],
+    images: [{ url: exteriors.entrance.src, alt: exteriors.entrance.alt }],
   },
 
   robots: {

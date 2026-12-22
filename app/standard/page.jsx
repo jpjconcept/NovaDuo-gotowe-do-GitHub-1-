@@ -24,7 +24,7 @@ export const metadata = withSocialMetadata({
     siteName: "NovaDuo",
     locale: "pl_PL",
     type: "website",
-    images: [exteriors.entrance.src],
+    images: [{ url: exteriors.entrance.src, alt: exteriors.entrance.alt }],
   },
 });
 
@@ -138,6 +138,11 @@ export default function StandardPage() {
               );
             })}
           </div>
+          <nav aria-label="Więcej o standardzie" className="mt-8 flex flex-wrap gap-5 font-semibold text-[#1f3d2b] underline underline-offset-4">
+            <a href="/domy-z-garazem-pod-warszawa">Wymiary garaży</a>
+            <a href="/domy-z-ogrodem-pod-warszawa">Ogrody i powierzchnia terenu</a>
+            <a href="/faq">Pytania o wyposażenie i instalacje</a>
+          </nav>
         </div>
       </section>
 

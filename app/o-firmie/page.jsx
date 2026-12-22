@@ -1,3 +1,4 @@
+import { withSocialMetadata } from "@/lib/novaduo-metadata";
 import { organizationId } from "@/lib/novaduo-schema";
 import { exteriors } from "@/lib/novaduo-images";
 import { ProjectPhoto } from "@/components/ProjectPhoto";
@@ -17,7 +18,7 @@ import {
   Trees,
 } from "lucide-react";
 
-export const metadata = {
+export const metadata = withSocialMetadata({
   title: "JPJ Concept – deweloper inwestycji w Pogroszewie",
   description:
     "Poznaj JPJ Concept, dewelopera inwestycji NovaDuo w Pogroszewie. Sprawdź dane firmy i kontakt.",
@@ -49,11 +50,11 @@ export const metadata = {
     images: [
       {
         url: exteriors.entrance.src,
-        alt: "Inwestycja NovaDuo realizowana przez JPJ Concept w Pogroszewie",
+        alt: exteriors.entrance.alt,
       },
     ],
   },
-};
+});
 
 const companyFacts = [
   { label: "NIP", value: "1182300374" },

@@ -55,7 +55,7 @@ export const metadata = withSocialMetadata({
     images: [
       {
         url: exteriors.courtyard.src,
-        alt: "Domy NovaDuo w gminie Ożarów Mazowiecki",
+        alt: exteriors.courtyard.alt,
       },
     ],
   },
@@ -573,6 +573,9 @@ export default async function DomyOzarowMazowieckiPage() {
               </article>
             ))}
           </div>
+          <a className="mt-6 inline-block font-semibold text-[#1f3d2b] underline underline-offset-4" href="/faq">
+            Wszystkie pytania o ceny, standard i zakup
+          </a>
         </div>
       </section>
 

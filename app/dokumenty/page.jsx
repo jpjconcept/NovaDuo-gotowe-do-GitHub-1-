@@ -1,9 +1,10 @@
+import { withSocialMetadata } from "@/lib/novaduo-metadata";
 import { getOffer } from "@/lib/novaduo-offer";
 import { exteriors } from "@/lib/novaduo-images";
 import { cardVisualizationNote } from "../../lib/novaduo-standard";
 import SiteHeader from "../../components/SiteHeader";
 import TrackedDocumentLink from "../../components/TrackedDocumentLink";
-import { unitDocuments } from "@/lib/novaduo-catalog";
+import { unitDocuments, unitPath } from "@/lib/novaduo-catalog";
 import { NOVADUO_UNIT_IDS, getStatusLabel } from "../../lib/novaduo-units";
 
 import {
@@ -17,7 +18,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 
-export const metadata = {
+export const metadata = withSocialMetadata({
   title: "Dokumenty inwestycji w Pogroszewie",
   description:
     "Pobierz prospekty informacyjne i karty lokali NovaDuo w Pogroszewie. Zobacz także historię cen i publiczne dane o cenach.",
@@ -31,9 +32,9 @@ export const metadata = {
     siteName: "NovaDuo",
     locale: "pl_PL",
     type: "website",
-    images: [exteriors.entrance.src],
+    images: [{ url: exteriors.entrance.src, alt: exteriors.entrance.alt }],
   },
-};
+});
 
 const unitCards = NOVADUO_UNIT_IDS.map(unitDocuments);
 
@@ -269,6 +270,12 @@ export default async function DokumentyPage() {
             ))}
           </div>
 
+          <nav aria-label="Szczegóły lokali" className="mt-6 flex flex-wrap items-center gap-x-4 text-[#1f3d2b]">
+            <span>Powierzchnie i status lokalu</span>
+            {unitCards.map(unit => (
+              <a key={unit.id} className="py-2 font-semibold underline underline-offset-4" href={unitPath(unit.id)}>{unit.id}</a>
+            ))}
+          </nav>
           <div className="mt-8">
             <a
               href="/lokale"
@@ -358,7 +365,7 @@ export default async function DokumentyPage() {
             </h3>
 
             <p className="mt-3 text-sm leading-7 text-white/65">
-              Ceny dostępnych lokali. Każdy lokal ma dwa wpisy, po jednym dla każdego udziału drogowego.
+              Dane cenowe inwestycji. Każdy lokal ma dwa wpisy, po jednym dla każdego udziału drogowego.
             </p>
 
             <span className="mt-6 inline-flex items-center text-sm font-semibold text-[#e7c46a]">

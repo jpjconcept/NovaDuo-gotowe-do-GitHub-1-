@@ -1,3 +1,4 @@
+import { constructionPhoto } from "@/lib/novaduo-images";
 import { ArrowRight } from "lucide-react";
 import GalleryGrid from "@/app/galeria/GalleryGrid";
 import latestConstruction from "@/lib/generated-construction/latest.json";
@@ -14,7 +15,7 @@ export default function ConstructionProgress() {
         <h2 id="postep-budowy" className="mb-8 mt-4 text-4xl font-semibold tracking-tight md:mb-10 md:text-5xl">
           Postęp budowy
         </h2>
-        <GalleryGrid images={latestConstruction} altPrefix="Postęp budowy NovaDuo" featured />
+        <GalleryGrid images={latestConstruction.map(constructionPhoto)} altPrefix="Postęp budowy NovaDuo" featured />
         <a
           href="/galeria#budowa"
           className="mt-8 inline-flex min-h-12 items-center justify-center rounded-full bg-[#1f3d2b] px-5 py-3 text-sm font-medium text-white transition hover:bg-[#152b1e] sm:px-7 sm:text-base"

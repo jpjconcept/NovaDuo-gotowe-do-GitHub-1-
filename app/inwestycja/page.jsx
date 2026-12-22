@@ -31,7 +31,7 @@ export const metadata = withSocialMetadata({
     siteName: "NovaDuo",
     locale: "pl_PL",
     type: "website",
-    images: [exteriors.entrance.src],
+    images: [{ url: exteriors.entrance.src, alt: exteriors.entrance.alt }],
   },
 });
 
@@ -87,10 +87,10 @@ export default async function InwestycjaPage() {
             </div>
 
             <h1 className="text-4xl font-semibold leading-tight tracking-tight md:text-6xl">
-              Kameralna przestrzeń
+              Osiedle NovaDuo
               <br />
               <span className="text-[#1f3d2b]">
-                do życia blisko Warszawy.
+                w Pogroszewie
               </span>
             </h1>
 
@@ -294,6 +294,11 @@ export default async function InwestycjaPage() {
 
       <NovaDuoStructuredData />
       <NovaDuoStandard showConstruction />
+
+      <nav aria-label="Informacje dla kupujących" className="mx-auto flex max-w-7xl flex-wrap gap-6 px-6 py-6 font-semibold text-[#1f3d2b] underline underline-offset-4">
+        <a href="/lokale#porownanie">Porównanie cen i powierzchni</a>
+        <a href="/faq">Pytania o zakup i terminy realizacji</a>
+      </nav>
 
       {/* LOKALIZACJA */}
       <section className="bg-[#e4e6d7] py-20">

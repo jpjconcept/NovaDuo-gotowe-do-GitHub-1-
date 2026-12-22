@@ -53,7 +53,7 @@ export const metadata = withSocialMetadata({
     images: [
       {
         url: exteriors.gardens.src,
-        alt: "Domy NovaDuo z prywatnymi ogrodami pod Warszawą",
+        alt: exteriors.gardens.alt,
       },
     ],
   },
@@ -689,6 +689,9 @@ export default async function DomyZOgrodemPodWarszawaPage() {
               </article>
             ))}
           </div>
+          <a className="mt-6 inline-block font-semibold text-[#1f3d2b] underline underline-offset-4" href="/faq">
+            Wszystkie pytania o ceny, standard i zakup
+          </a>
         </div>
       </section>
 
@@ -702,9 +705,9 @@ export default async function DomyZOgrodemPodWarszawaPage() {
               <div className="text-xs uppercase tracking-[0.18em] text-[#1f3d2b]/60">
                 Segmenty
               </div>
-              <h2 className="mt-3 text-xl font-semibold">
+              <span className="mt-3 block text-2xl font-semibold">
                 Pod Warszawą
-              </h2>
+              </span>
             </Link>
 
             <Link
@@ -714,7 +717,7 @@ export default async function DomyZOgrodemPodWarszawaPage() {
               <div className="text-xs uppercase tracking-[0.18em] text-[#1f3d2b]/60">
                 Segmenty
               </div>
-              <h2 className="mt-3 text-xl font-semibold">Pogroszew</h2>
+              <span className="mt-3 block text-2xl font-semibold">Pogroszew</span>
             </Link>
 
             <Link
@@ -724,9 +727,9 @@ export default async function DomyZOgrodemPodWarszawaPage() {
               <div className="text-xs uppercase tracking-[0.18em] text-[#1f3d2b]/60">
                 Bliźniaki
               </div>
-              <h2 className="mt-3 text-xl font-semibold">
+              <span className="mt-3 block text-2xl font-semibold">
                 Pod Warszawą
-              </h2>
+              </span>
             </Link>
 
             <Link
@@ -736,9 +739,9 @@ export default async function DomyZOgrodemPodWarszawaPage() {
               <div className="text-xs uppercase tracking-[0.18em] text-[#1f3d2b]/60">
                 Domy
               </div>
-              <h2 className="mt-3 text-xl font-semibold">
+              <span className="mt-3 block text-2xl font-semibold">
                 Ożarów Mazowiecki
-              </h2>
+              </span>
             </Link>
 
             <Link
@@ -748,9 +751,9 @@ export default async function DomyZOgrodemPodWarszawaPage() {
               <div className="text-xs uppercase tracking-[0.18em] text-[#1f3d2b]/60">
                 Domy
               </div>
-              <h2 className="mt-3 text-xl font-semibold">
+              <span className="mt-3 block text-2xl font-semibold">
                 Pod Warszawą
-              </h2>
+              </span>
             </Link>
           </div>
         </div>

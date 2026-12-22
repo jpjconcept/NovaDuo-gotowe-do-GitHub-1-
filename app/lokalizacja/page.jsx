@@ -1,3 +1,4 @@
+import { withSocialMetadata } from "@/lib/novaduo-metadata";
 import { exteriors } from "@/lib/novaduo-images";
 import { ProjectPhoto } from "@/components/ProjectPhoto";
 import SiteHeader from "../../components/SiteHeader";
@@ -19,7 +20,7 @@ import {
   Waves,
 } from "lucide-react";
 
-export const metadata = {
+export const metadata = withSocialMetadata({
   title: "Pogroszew – lokalizacja koło Ożarowa Mazowieckiego i Starych Babic",
   description:
     "Sprawdź lokalizację NovaDuo w Pogroszewie w gminie Ożarów Mazowiecki, w sąsiedztwie Starych Babic. Zobacz dojazd, szkoły, zakupy i rekreację.",
@@ -31,9 +32,9 @@ export const metadata = {
     siteName: "NovaDuo",
     locale: "pl_PL",
     type: "website",
-    images: [exteriors.entrance.src],
+    images: [{ url: exteriors.entrance.src, alt: exteriors.entrance.alt }],
   },
-};
+});
 
 export default function LokalizacjaPage() {
   return (
