@@ -85,10 +85,16 @@ export default function HomeContent({ prices }) {
 
         <div className="relative mx-auto grid max-w-7xl gap-8 px-5 py-5 md:px-6 md:py-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:py-16">
           <div>
-            <p className="mb-3 text-sm font-medium text-[#1f3d2b]">NovaDuo · Pogroszew, gmina Ożarów Mazowiecki</p>
-            <h1 className="max-w-3xl text-[clamp(2rem,7vw,3.5rem)] font-semibold leading-[1.06] tracking-tight text-[#1f3d2b] xl:text-6xl">
-              Domy i segmenty w Pogroszewie
+            <p className="mb-2 text-sm font-medium text-[#1f3d2b] md:mb-3">NovaDuo · Warszawa Zachód</p>
+            <h1 className="max-w-3xl text-balance text-[clamp(2rem,7vw,3.5rem)] font-semibold leading-[1.06] tracking-tight text-[#1f3d2b] xl:text-6xl">
+              Segmenty pod Warszawą
             </h1>
+            <p className="mt-2 text-balance font-medium leading-5 text-[#1f3d2b] md:mt-4 md:text-xl">
+              Na pograniczu gmin <span className="whitespace-nowrap">Ożarów Mazowiecki</span> i Stare Babice
+            </p>
+            <p className="mt-2 max-w-2xl text-balance text-sm leading-5 text-black/70 md:mt-3 md:text-lg">
+              Kameralne osiedle 8 nowoczesnych lokali w zabudowie bliźniaczej z prywatnymi ogrodami i garażami w Pogroszewie.
+            </p>
             <RoomHeights featured />
             <div className="hidden md:block">
               {prices && <div className="mt-5 text-[#1f3d2b]">{prices}</div>}
@@ -124,7 +130,7 @@ export default function HomeContent({ prices }) {
           </div>
 
           {/* SLIDER */}
-          <div className="relative hidden md:block">
+          <div className="relative hidden md:order-first md:mb-6 md:block lg:order-none lg:mb-0 lg:mt-12 lg:self-start">
             <div className="overflow-hidden rounded-[2rem] bg-black/5 shadow-2xl">
               <HomeDesktopCarousel />
             </div>
