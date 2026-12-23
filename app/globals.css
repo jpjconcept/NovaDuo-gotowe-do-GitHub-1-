@@ -132,6 +132,26 @@ body:has(.site-header button[aria-expanded="true"], [aria-modal="true"], dialog[
 }
 
 @media (max-width: 767px) {
+  [data-room-heights="featured"] {
+    @apply mt-3 rounded-2xl px-3 py-2;
+  }
+
+  [data-room-heights="featured"] p {
+    @apply mt-1.5 text-[13px] leading-[17px];
+  }
+
+  [data-room-heights="featured"] p:first-child {
+    @apply mt-0 text-balance tracking-tight;
+  }
+
+  [data-room-heights="featured"] strong {
+    @apply text-2xl leading-7;
+  }
+
+  [data-room-heights="featured"] p:last-child {
+    @apply pt-1.5 text-balance;
+  }
+
   main :is(h1, h2, h3, p, a, summary) {
     overflow-wrap: anywhere;
   }

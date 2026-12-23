@@ -40,7 +40,7 @@ const PARAMETERS = [
   },
 ];
 
-export default function MobileHome({ prices }) {
+export default function MobileHome() {
   const active = useActiveCarousel(MOBILE_IMAGE_MEDIA);
 
   const [slide, setSlide] = useState({
@@ -195,8 +195,13 @@ export default function MobileHome({ prices }) {
         </button>
       </div>
 
-      {/* CENA BEZPOŚREDNIO POD ZDJĘCIEM */}
+    </section>
+  );
+}
 
+export function MobileDetails({ prices }) {
+  return (
+    <section className="md:hidden">
       <a
         href="/lokale"
         data-location="mobile_price"
@@ -207,13 +212,6 @@ export default function MobileHome({ prices }) {
         <ArrowRight className="h-5 w-5 shrink-0" />
       </a>
 
-    </section>
-  );
-}
-
-export function MobileDetails() {
-  return (
-    <section className="md:hidden">
       <div className="px-5 pb-6">
         {/* PARAMETRY INWESTYCJI */}
 
