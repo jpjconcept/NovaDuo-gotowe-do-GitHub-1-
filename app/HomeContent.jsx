@@ -77,6 +77,7 @@ export default function HomeContent({ prices }) {
     <main className="min-h-screen bg-[#f6f3ec] text-[#1f241f] pb-0">
       {/* WSPÓLNE MENU */}
       <SiteHeader />
+      <MobileHome />
 
       {/* HERO */}
       <section className="relative overflow-hidden">
@@ -145,8 +146,7 @@ export default function HomeContent({ prices }) {
         </div>
       </section>
 
-      <MobileHome prices={prices} />
-      <MobileDetails />
+      <MobileDetails prices={prices} />
 
       {/* 4 NAJWAŻNIEJSZE PRZEWAGI */}
       <section className="hidden md:block mx-auto max-w-7xl px-6 py-20">
