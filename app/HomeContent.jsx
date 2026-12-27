@@ -1,5 +1,6 @@
 "use client";
 
+import NeighborhoodMap from "@/components/NeighborhoodMap";
 import RoomHeights from "@/components/RoomHeights";
 import { heightPhrase } from "@/lib/novaduo-heights";
 import { exteriors, interiors } from "@/lib/novaduo-images";
@@ -85,7 +86,20 @@ export default function HomeContent({ prices }) {
 
         <div className="relative mx-auto grid max-w-7xl gap-8 px-5 py-5 md:px-6 md:py-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:py-16">
           <div>
-            <p className="mb-2 text-sm font-medium text-[#1f3d2b] md:mb-3">NovaDuo · Warszawa Zachód</p>
+            <div className="mb-2 flex items-center justify-between gap-2 text-xs font-medium leading-5 text-[#1f3d2b] md:mb-3 md:text-sm">
+              <p className="max-[389px]:text-[11px]">
+                <span className="max-[359px]:sr-only">NovaDuo · </span>Warszawa Zachód
+              </p>
+              <a
+                href="#mapa-okolicy"
+                className="group -my-3 inline-flex min-h-11 items-center rounded-3xl focus-visible:outline focus-visible:outline-2"
+              >
+                <span className="inline-flex min-h-8 items-center gap-1 rounded-full border border-[#1f3d2b]/20 bg-white/65 px-2.5 font-semibold transition-colors group-hover:bg-white md:gap-2 md:px-4">
+                  <MapPin aria-hidden="true" className="hidden h-3.5 w-3.5 shrink-0 min-[390px]:block md:h-4 md:w-4" />
+                  Zobacz, co jest w okolicy
+                </span>
+              </a>
+            </div>
             <h1 className="max-w-3xl text-balance text-[clamp(2rem,7vw,3.5rem)] font-semibold leading-[1.06] tracking-tight text-[#1f3d2b] xl:text-6xl">
               Segmenty pod Warszawą
             </h1>
@@ -363,46 +377,41 @@ export default function HomeContent({ prices }) {
 
       {/* LOKALIZACJA */}
       <section className="bg-[#e4e6d7] py-20">
-        <div className="mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
-          <div>
-            <MapPin className="h-8 w-8 text-[#1f3d2b]" />
+        <div className="mx-auto max-w-7xl px-6">
+          <NeighborhoodMap>
+            <div>
+              <MapPin className="h-8 w-8 text-[#1f3d2b]" />
 
-            <div className="mt-5 text-sm uppercase tracking-[0.28em] text-[#1f3d2b]/55">
-              Pogroszew
+              <div className="mt-5 text-sm uppercase tracking-[0.28em] text-[#1f3d2b]/55">
+                Pogroszew
+              </div>
+
+              <h2 className="mt-3 text-4xl font-semibold tracking-tight">
+                Blisko Warszawy.
+                <br />
+                Z dala od dużego osiedla.
+              </h2>
+
+              <p className="mt-5 leading-8 text-black/65">
+                NovaDuo powstaje przy ul. Nowowiejskiej 58
+                w Pogroszewie, na granicy gmin Ożarów Mazowiecki
+                i Stare Babice.
+              </p>
+
+              <a
+                href="/lokalizacja"
+                onClick={() =>
+                  trackEvent("click_location", {
+                    location: "location_section",
+                  })
+                }
+                className="mt-7 inline-flex items-center font-semibold text-[#1f3d2b]"
+              >
+                Zobacz lokalizację
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </a>
             </div>
-
-            <h2 className="mt-3 text-4xl font-semibold tracking-tight">
-              Blisko Warszawy.
-              <br />
-              Z dala od dużego osiedla.
-            </h2>
-
-            <p className="mt-5 leading-8 text-black/65">
-              NovaDuo powstaje przy ul. Nowowiejskiej 58
-              w Pogroszewie, na granicy gmin Ożarów Mazowiecki
-              i Stare Babice.
-            </p>
-
-            <a
-              href="/lokalizacja"
-              onClick={() =>
-                trackEvent("click_location", {
-                  location: "location_section",
-                })
-              }
-              className="mt-7 inline-flex items-center font-semibold text-[#1f3d2b]"
-            >
-              Zobacz lokalizację
-              <ArrowRight className="ml-2 h-4 w-4" />
-            </a>
-          </div>
-
-          <div className="overflow-hidden rounded-[2rem] shadow-xl">
-            <ProjectPhoto
-              photo={exteriors.aerial}
-              className="aspect-[3/2] w-full object-cover"
-            />
-          </div>
+          </NeighborhoodMap>
         </div>
       </section>
 

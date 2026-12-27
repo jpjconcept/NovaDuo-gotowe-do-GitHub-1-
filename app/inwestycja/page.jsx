@@ -1,3 +1,4 @@
+import NeighborhoodMap from "@/components/NeighborhoodMap";
 import RoomHeights from "@/components/RoomHeights";
 import { heightPhrase } from "@/lib/novaduo-heights";
 import { getOffer } from "@/lib/novaduo-offer";
@@ -307,42 +308,37 @@ export default async function InwestycjaPage() {
 
       {/* LOKALIZACJA */}
       <section className="bg-[#e4e6d7] py-20">
-        <div className="mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
-          <div>
-            <MapPin className="h-8 w-8 text-[#1f3d2b]" />
+        <div className="mx-auto max-w-7xl px-6">
+          <NeighborhoodMap>
+            <div>
+              <MapPin className="h-8 w-8 text-[#1f3d2b]" />
 
-            <div className="mt-5 text-sm uppercase tracking-[0.28em] text-[#1f3d2b]/55">
-              Pogroszew
+              <div className="mt-5 text-sm uppercase tracking-[0.28em] text-[#1f3d2b]/55">
+                Pogroszew
+              </div>
+
+              <h2 className="mt-3 text-4xl font-semibold tracking-tight">
+                Pomiędzy Ożarowem Mazowieckim
+                <br />
+                a Starymi Babicami.
+              </h2>
+
+              <p className="mt-5 max-w-2xl leading-8 text-black/65">
+                Lokalizacja pozwala korzystać z infrastruktury
+                obu gmin, a jednocześnie zachować spokojniejszy
+                charakter zabudowy jednorodzinnej poza ścisłym
+                centrum miasta.
+              </p>
+
+              <a
+                href="/lokalizacja"
+                className="mt-7 inline-flex items-center font-semibold text-[#1f3d2b]"
+              >
+                Poznaj lokalizację
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </a>
             </div>
-
-            <h2 className="mt-3 text-4xl font-semibold tracking-tight">
-              Pomiędzy Ożarowem Mazowieckim
-              <br />
-              a Starymi Babicami.
-            </h2>
-
-            <p className="mt-5 max-w-2xl leading-8 text-black/65">
-              Lokalizacja pozwala korzystać z infrastruktury
-              obu gmin, a jednocześnie zachować spokojniejszy
-              charakter zabudowy jednorodzinnej poza ścisłym
-              centrum miasta.
-            </p>
-
-            <a
-              href="/lokalizacja"
-              className="mt-7 inline-flex items-center font-semibold text-[#1f3d2b]"
-            >
-              Poznaj lokalizację
-              <ArrowRight className="ml-2 h-4 w-4" />
-            </a>
-          </div>
-
-          <div className="overflow-hidden rounded-[2rem] shadow-xl">
-            <ProjectPhoto
-              photo={exteriors.road}
-              className="aspect-[3/2] w-full object-cover"
-            />
-          </div>
+          </NeighborhoodMap>
         </div>
       </section>
 

@@ -1,3 +1,4 @@
+import NeighborhoodMap from "@/components/NeighborhoodMap";
 import { heightPhrase } from "@/lib/novaduo-heights";
 import AvailableHomes from "@/components/AvailableHomes";
 import ContactForm from "@/components/ContactForm";
@@ -314,42 +315,31 @@ export default async function SegmentyPogroszewPage() {
       </section>
 
       <section className="bg-white/60 py-20">
-        <div className="mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-[0.85fr_1.15fr]">
-          <div className="flex flex-col justify-center">
-            <div className="mb-3 text-sm uppercase tracking-[0.28em] text-[#1f3d2b]/60">
-              Lokalizacja NovaDuo
+        <div className="mx-auto max-w-7xl px-6">
+          <NeighborhoodMap>
+            <div className="flex flex-col justify-center">
+              <div className="mb-3 text-sm uppercase tracking-[0.28em] text-[#1f3d2b]/60">
+                Lokalizacja NovaDuo
+              </div>
+
+              <h2 className="text-4xl font-semibold tracking-tight md:text-5xl">
+                Segmenty przy ul. Nowowiejskiej w Pogroszewie
+              </h2>
+
+              <div className="mt-7 space-y-5 text-lg leading-8 text-black/65">
+                <p>
+                  Inwestycja powstaje przy ul. Nowowiejskiej 58, na działkach
+                  ewidencyjnych 24/8, 24/9, 24/11 i 24/12.
+                </p>
+
+                <p>
+                  W pobliżu znajdują się tereny zabudowy jednorodzinnej oraz
+                  przestrzenie zielone. Infrastruktura potrzebna do codziennego
+                  funkcjonowania dostępna jest w gminie Ożarów Mazowiecki.
+                </p>
+              </div>
             </div>
-
-            <h2 className="text-4xl font-semibold tracking-tight md:text-5xl">
-              Segmenty przy ul. Nowowiejskiej w Pogroszewie
-            </h2>
-
-            <div className="mt-7 space-y-5 text-lg leading-8 text-black/65">
-              <p>
-                Inwestycja powstaje przy ul. Nowowiejskiej 58, na działkach
-                ewidencyjnych 24/8, 24/9, 24/11 i 24/12.
-              </p>
-
-              <p>
-                W pobliżu znajdują się tereny zabudowy jednorodzinnej oraz
-                przestrzenie zielone. Infrastruktura potrzebna do codziennego
-                funkcjonowania dostępna jest w gminie Ożarów Mazowiecki.
-              </p>
-            </div>
-          </div>
-
-          <div className="overflow-hidden rounded-[2rem] bg-white shadow-2xl">
-            <iframe
-              title="Lokalizacja segmentów NovaDuo w Pogroszewie"
-              src="https://www.google.com/maps?q=Nowowiejska+58,+Pogroszew&output=embed"
-              width="100%"
-              height="500"
-              style={{ border: 0 }}
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
-          </div>
+          </NeighborhoodMap>
         </div>
       </section>
 

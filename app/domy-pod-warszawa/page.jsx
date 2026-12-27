@@ -1,3 +1,4 @@
+import NeighborhoodMap from "@/components/NeighborhoodMap";
 import { heightPhrase } from "@/lib/novaduo-heights";
 import AvailableHomes from "@/components/AvailableHomes";
 import ContactForm from "@/components/ContactForm";
@@ -412,47 +413,36 @@ export default async function DomyPodWarszawaPage() {
         id="lokalizacja"
         className="scroll-mt-36 bg-white/60 py-20"
       >
-        <div className="mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-[0.85fr_1.15fr]">
-          <div className="flex flex-col justify-center">
-            <div className="mb-3 text-sm uppercase tracking-[0.28em] text-[#1f3d2b]/60">
-              Lokalizacja
+        <div className="mx-auto max-w-7xl px-6">
+          <NeighborhoodMap>
+            <div className="flex flex-col justify-center">
+              <div className="mb-3 text-sm uppercase tracking-[0.28em] text-[#1f3d2b]/60">
+                Lokalizacja
+              </div>
+
+              <h2 className="text-4xl font-semibold tracking-tight md:text-5xl">
+                Pogroszew w zachodniej części aglomeracji warszawskiej
+              </h2>
+
+              <div className="mt-7 space-y-5 text-lg leading-8 text-black/65">
+                <p>
+                  NovaDuo powstaje przy ul. Nowowiejskiej 58 w Pogroszewie, w
+                  gminie Ożarów Mazowiecki.
+                </p>
+
+                <p>
+                  Lokalizacja zapewnia dostęp do infrastruktury Ożarowa
+                  Mazowieckiego, placówek edukacyjnych, sklepów i głównych tras
+                  komunikacyjnych.
+                </p>
+
+                <p>
+                  Otoczenie zabudowy jednorodzinnej i terenów zielonych pozwala
+                  zamieszkać poza zwartą zabudową Warszawy.
+                </p>
+              </div>
             </div>
-
-            <h2 className="text-4xl font-semibold tracking-tight md:text-5xl">
-              Pogroszew w zachodniej części aglomeracji warszawskiej
-            </h2>
-
-            <div className="mt-7 space-y-5 text-lg leading-8 text-black/65">
-              <p>
-                NovaDuo powstaje przy ul. Nowowiejskiej 58 w Pogroszewie, w
-                gminie Ożarów Mazowiecki.
-              </p>
-
-              <p>
-                Lokalizacja zapewnia dostęp do infrastruktury Ożarowa
-                Mazowieckiego, placówek edukacyjnych, sklepów i głównych tras
-                komunikacyjnych.
-              </p>
-
-              <p>
-                Otoczenie zabudowy jednorodzinnej i terenów zielonych pozwala
-                zamieszkać poza zwartą zabudową Warszawy.
-              </p>
-            </div>
-          </div>
-
-          <div className="overflow-hidden rounded-[2rem] bg-white shadow-2xl">
-            <iframe
-              title="Lokalizacja domów NovaDuo pod Warszawą"
-              src="https://www.google.com/maps?q=Nowowiejska+58,+Pogroszew&output=embed"
-              width="100%"
-              height="500"
-              style={{ border: 0 }}
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
-          </div>
+          </NeighborhoodMap>
         </div>
       </section>
 

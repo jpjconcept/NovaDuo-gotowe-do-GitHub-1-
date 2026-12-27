@@ -1,3 +1,4 @@
+import NeighborhoodMap from "@/components/NeighborhoodMap";
 import { heightQuestion } from "@/lib/novaduo-heights";
 import SiteHeader from "@/components/SiteHeader";
 import SchemaGraph from "@/components/SchemaGraph";
@@ -54,6 +55,11 @@ export default async function QuestionsPage() {
                   ))}
                 </div>
                 <a className="inline-block py-1 font-semibold underline underline-offset-4" href={href}>{label}</a>
+                {id === "okolica" && (
+                  <div className="mt-6">
+                    <NeighborhoodMap heading="h3" />
+                  </div>
+                )}
               </section>
             ))}
             <div className="flex flex-wrap gap-4">

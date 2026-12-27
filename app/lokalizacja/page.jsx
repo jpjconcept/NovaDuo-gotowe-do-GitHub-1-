@@ -1,3 +1,4 @@
+import NeighborhoodMap from "@/components/NeighborhoodMap";
 import { withSocialMetadata } from "@/lib/novaduo-metadata";
 import { exteriors } from "@/lib/novaduo-images";
 import { ProjectPhoto } from "@/components/ProjectPhoto";
@@ -156,43 +157,34 @@ export default function LokalizacjaPage() {
 
       {/* MAPA */}
       <section className="mx-auto max-w-7xl px-6 pb-20">
-        <div className="overflow-hidden rounded-[2.5rem] bg-white shadow-xl">
-          <div className="grid lg:grid-cols-[0.65fr_1.35fr]">
-            <div className="flex flex-col justify-center p-8 md:p-10">
-              <div className="text-sm uppercase tracking-[0.25em] text-[#1f3d2b]/55">
-                Adres inwestycji
-              </div>
-
-              <h2 className="mt-3 text-3xl font-semibold">
-                ul. Nowowiejska 58
-              </h2>
-
-              <p className="mt-2 text-lg text-black/60">
-                Pogroszew
-                <br />
-                05-850 Ożarów Mazowiecki
-              </p>
-
-              <p className="mt-6 leading-7 text-black/60">
-                Lokalizacja łączy spokojniejsze otoczenie
-                zabudowy jednorodzinnej z dostępem
-                do infrastruktury Ożarowa Mazowieckiego
-                i Starych Babic.
-              </p>
+        <NeighborhoodMap>
+          <div>
+            <div className="text-sm uppercase tracking-[0.25em] text-[#1f3d2b]/55">
+              Adres inwestycji
             </div>
 
-            <iframe
-              src="https://www.google.com/maps?q=Nowowiejska+58,+Pogroszew&output=embed"
-              width="100%"
-              height="480"
-              style={{ border: 0 }}
-              allowFullScreen=""
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              title="NovaDuo – Nowowiejska 58, Pogroszew"
-            />
+            <h2 className="mt-3 text-3xl font-semibold">
+              ul. Nowowiejska 58
+            </h2>
+
+            <p className="mt-2 text-lg text-black/60">
+              Pogroszew
+              <br />
+              05-850 Ożarów Mazowiecki
+            </p>
+
+            <p className="mt-6 leading-7 text-black/60">
+              Lokalizacja łączy spokojniejsze otoczenie
+              zabudowy jednorodzinnej z dostępem
+              do infrastruktury Ożarowa Mazowieckiego
+              i Starych Babic.
+            </p>
+            <p className="mt-4 leading-7 text-black/65">
+              Jeśli porównujesz segmenty w okolicach Starych Babic, sprawdź,
+              po której stronie granicy gmin leżą wybrane szkoły i przedszkola.
+            </p>
           </div>
-        </div>
+        </NeighborhoodMap>
       </section>
 
       {/* CODZIENNE ŻYCIE */}

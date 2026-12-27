@@ -1,3 +1,4 @@
+import NeighborhoodMap from "@/components/NeighborhoodMap";
 import { withSocialMetadata } from "@/lib/novaduo-metadata";
 import { organizationId } from "@/lib/novaduo-schema";
 import { exteriors } from "@/lib/novaduo-images";
@@ -472,49 +473,38 @@ export default function OFirmiePage() {
       </section>
 
       <section id="lokalizacja" className="scroll-mt-36 bg-white/60 py-20">
-        <div className="mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-[0.85fr_1.15fr]">
-          <div className="flex flex-col justify-center">
-            <div className="mb-3 text-sm uppercase tracking-[0.28em] text-[#1f3d2b]/60">
-              Lokalizacja
-            </div>
-            <h2 className="text-4xl font-semibold tracking-tight md:text-5xl">
-              JPJ Concept w Pogroszewie
-            </h2>
+        <div className="mx-auto max-w-7xl px-6">
+          <NeighborhoodMap>
+            <div className="flex flex-col justify-center">
+              <div className="mb-3 text-sm uppercase tracking-[0.28em] text-[#1f3d2b]/60">
+                Lokalizacja
+              </div>
+              <h2 className="text-4xl font-semibold tracking-tight md:text-5xl">
+                JPJ Concept w Pogroszewie
+              </h2>
 
-            <div className="mt-7 space-y-5 text-lg leading-8 text-black/65">
-              <p>
-                Siedziba JPJ Concept znajduje się przy ul. Nowowiejskiej 58A w
-                Pogroszewie, w gminie Ożarów Mazowiecki.
-              </p>
-              <p>
-                Sama inwestycja NovaDuo realizowana jest przy ul. Nowowiejskiej 58
-                w Pogroszewie, w bezpośrednim sąsiedztwie siedziby spółki.
-              </p>
-              <p>
-                Lokalizacja łączy spokojne otoczenie zabudowy jednorodzinnej z
-                dostępem do infrastruktury Ożarowa Mazowieckiego i dogodnym
-                połączeniem z Warszawą.
-              </p>
-            </div>
+              <div className="mt-7 space-y-5 text-lg leading-8 text-black/65">
+                <p>
+                  Siedziba JPJ Concept znajduje się przy ul. Nowowiejskiej 58A w
+                  Pogroszewie, w gminie Ożarów Mazowiecki.
+                </p>
+                <p>
+                  Sama inwestycja NovaDuo realizowana jest przy ul. Nowowiejskiej 58
+                  w Pogroszewie, w bezpośrednim sąsiedztwie siedziby spółki.
+                </p>
+                <p>
+                  Lokalizacja łączy spokojne otoczenie zabudowy jednorodzinnej z
+                  dostępem do infrastruktury Ożarowa Mazowieckiego i dogodnym
+                  połączeniem z Warszawą.
+                </p>
+              </div>
 
-            <div className="mt-8 flex items-center gap-3 text-[#1f3d2b]">
-              <MapPin className="h-5 w-5" />
-              <span className="font-medium">Nowowiejska 58A, Pogroszew</span>
+              <div className="mt-8 flex items-center gap-3 text-[#1f3d2b]">
+                <MapPin className="h-5 w-5" />
+                <span className="font-medium">Nowowiejska 58A, Pogroszew</span>
+              </div>
             </div>
-          </div>
-
-          <div className="overflow-hidden rounded-[2rem] bg-white shadow-2xl">
-            <iframe
-              title="Lokalizacja JPJ Concept w Pogroszewie"
-              src="https://www.google.com/maps?q=Nowowiejska+58A,+Pogroszew&output=embed"
-              width="100%"
-              height="500"
-              style={{ border: 0 }}
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
-          </div>
+          </NeighborhoodMap>
         </div>
       </section>
 

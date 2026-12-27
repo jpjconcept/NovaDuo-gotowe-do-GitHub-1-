@@ -1,3 +1,4 @@
+import NeighborhoodMap from "@/components/NeighborhoodMap";
 import Link from "next/link";
 import { getImageProps } from "next/image";
 import { ArrowRight, MapPin, Phone } from "lucide-react";
@@ -308,33 +309,21 @@ export default async function SegmentyPodWarszawaPage() {
       </section>
 
       <section id="lokalizacja" className="scroll-mt-16 bg-white/60 py-9 md:py-16 lg:scroll-mt-36">
-        <div className="mx-auto grid max-w-7xl items-center gap-6 px-4 md:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:gap-10">
-          <div>
-            <h2 className="text-3xl font-semibold tracking-tight md:text-5xl">
-              Pogroszew na zachód od Warszawy
-            </h2>
-            <p className="mt-4 leading-7 text-black/70 md:text-lg">
-              NovaDuo powstaje przy ul. Nowowiejskiej 58 w Pogroszewie, w gminie Ożarów Mazowiecki, w pobliżu Starych Babic.
-              Jeśli szukasz segmentu w zachodnich okolicach Warszawy, sprawdź na mapie trasę z osiedla do pracy lub szkoły.
-            </p>
-            <a href="/lokalizacja" className="mt-4 inline-block font-semibold text-[#1f3d2b] underline underline-offset-4">
-              Sprawdź dojazd i okolicę osiedla
-            </a>
-          </div>
-
-          <div className="overflow-hidden rounded-[2rem] bg-white shadow-2xl">
-            <iframe
-              title="Lokalizacja inwestycji NovaDuo w Pogroszewie"
-              src="https://www.google.com/maps?q=Nowowiejska+58,+Pogroszew&output=embed"
-              width="100%"
-              height="400"
-              className="h-64 md:h-[400px]"
-              style={{ border: 0 }}
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
-          </div>
+        <div className="mx-auto max-w-7xl px-4 md:px-6">
+          <NeighborhoodMap>
+            <div>
+              <h2 className="text-3xl font-semibold tracking-tight md:text-5xl">
+                Pogroszew na zachód od Warszawy
+              </h2>
+              <p className="mt-4 leading-7 text-black/70 md:text-lg">
+                NovaDuo powstaje przy ul. Nowowiejskiej 58 w Pogroszewie, w gminie Ożarów Mazowiecki, w pobliżu Starych Babic.
+                Jeśli porównujesz segmenty na zachód od Warszawy, sprawdź na mapie trasę z osiedla do pracy lub szkoły.
+              </p>
+              <a href="/lokalizacja" className="mt-4 inline-block font-semibold text-[#1f3d2b] underline underline-offset-4">
+                Sprawdź dojazd i okolicę osiedla
+              </a>
+            </div>
+          </NeighborhoodMap>
         </div>
       </section>
 

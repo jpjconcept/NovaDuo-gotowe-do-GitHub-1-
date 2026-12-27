@@ -1,3 +1,4 @@
+import NeighborhoodMap from "@/components/NeighborhoodMap";
 import { heightPhrase } from "@/lib/novaduo-heights";
 import AvailableHomes from "@/components/AvailableHomes";
 import ContactForm from "@/components/ContactForm";
@@ -445,7 +446,7 @@ export default async function DomyOzarowMazowieckiPage() {
         id="lokalizacja"
         className="scroll-mt-36 mx-auto max-w-7xl px-6 py-20"
       >
-        <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr]">
+        <NeighborhoodMap>
           <div className="flex flex-col justify-center">
             <div className="mb-3 text-sm uppercase tracking-[0.28em] text-[#1f3d2b]/60">
               Lokalizacja
@@ -473,20 +474,7 @@ export default async function DomyOzarowMazowieckiPage() {
               </p>
             </div>
           </div>
-
-          <div className="overflow-hidden rounded-[2rem] bg-white shadow-2xl">
-            <iframe
-              title="Lokalizacja domów NovaDuo w gminie Ożarów Mazowiecki"
-              src="https://www.google.com/maps?q=Nowowiejska+58,+Pogroszew&output=embed"
-              width="100%"
-              height="500"
-              style={{ border: 0 }}
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
-          </div>
-        </div>
+        </NeighborhoodMap>
       </section>
 
       <section
