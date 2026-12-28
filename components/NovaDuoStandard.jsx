@@ -2,6 +2,7 @@ import {
   CarFront,
   Droplets,
   Zap,
+  Network,
   Cctv,
   Fence,
   KeyRound,
@@ -21,9 +22,10 @@ import {
   installedEquipment,
   installationPreparation,
   netAreaRange,
+  maintenance,
 } from "../lib/novaduo-standard";
 
-const installedIcons = [Thermometer, Waves, Wind, Video, CarFront];
+const installedIcons = [Thermometer, Waves, Wind, Video, CarFront, Network];
 const commonIcons = [Fence, KeyRound, Lightbulb];
 const preparationIcons = [Snowflake, ShieldCheck, Cctv, Sun];
 
@@ -65,6 +67,7 @@ export function EquipmentLists({ compact = false }) {
         <EquipmentList items={installedEquipment} icons={installedIcons} />
         <h4 className="mb-2 mt-4 font-semibold">Części wspólne osiedla</h4>
         <EquipmentList items={commonEquipment} icons={commonIcons} />
+        <p className="mt-4 text-sm leading-6 text-black/70">{maintenance}</p>
       </div>
       <div>
         <h3 className="mb-3 text-lg font-semibold">Przygotowane instalacje w cenie</h3>
@@ -76,27 +79,27 @@ export function EquipmentLists({ compact = false }) {
 }
 
 function IncludedFeatures() {
-  const [pump, heating, ventilation, intercom, door] = installedEquipment;
+  const [pump, heating, ventilation, intercom, door, internet] = installedEquipment;
   const sections = [
     ["Urządzenia i wyposażenie", [pump, intercom, "Garaż w bryle budynku", door], [Thermometer, Video, CarFront, KeyRound]],
-    ["Kompletne instalacje", [heating, ventilation, "Instalacja wodno-kanalizacyjna", "Instalacja elektryczna i sieć LAN"], [Waves, Wind, Droplets, Zap]],
+    ["Kompletne instalacje", [heating, ventilation, "Instalacja wodno-kanalizacyjna", "Instalacja elektryczna", internet], [Waves, Wind, Droplets, Zap, Network]],
     ["Przygotowanie pod przyszłe urządzenia", installationPreparation, preparationIcons],
-    ["Zagospodarowanie osiedla", commonEquipment, commonIcons],
+    ["Zagospodarowanie osiedla", commonEquipment, commonIcons, maintenance],
   ];
   return (
     <>
       <div className="grid gap-4 md:grid-cols-2">
-        {sections.map(([title, items, icons]) => (
+        {sections.map(([title, items, icons, note]) => (
           <div className="rounded-3xl border border-[#1f3d2b]/10 bg-white p-6 md:p-8" key={title}>
             <h3 className="mb-5 text-xl font-semibold text-[#1f3d2b]">{title}</h3>
             <EquipmentList items={items} icons={icons} />
+            {note && <p className="mt-4 text-sm leading-6 text-black/70">{note}</p>}
           </div>
         ))}
       </div>
       <div className="mt-4 rounded-3xl bg-[#1f3d2b] p-6 text-white md:p-8">
         <h3 className="text-xl font-semibold text-[#f3d88e]">Co pozostaje poza standardem?</h3>
         <p className="mt-2 leading-7">{equipmentExclusions}</p>
-        <p className="mt-2 leading-7">Pod fotowoltaikę wykonujemy wyłącznie przepusty. Cena nie obejmuje okablowania i przygotowania rozdzielnicy pod tę instalację.</p>
       </div>
     </>
   );

@@ -4,20 +4,40 @@ import { compareUnits, priceText } from "../lib/novaduo-details.js";
 import { unitGraph } from "../lib/novaduo-schema.js";
 import { unitIdForSlug, unitPath } from "../lib/novaduo-catalog.js";
 import { NOVADUO_UNIT_IDS } from "../lib/novaduo-units.js";
-import { buyerQuestions } from "../lib/novaduo-faq.js";
+import { faqGroups, faqSchema, selectQuestions } from "../lib/novaduo-faq.js";
 
-test("FAQ opisuje wyłącznie bieżącą ofertę i obsługuje brak danych", () => {
-  const units = [
-    { id: "58/2", status: "reserved", total_price: 111 },
-    { id: "58/3", status: "available", total_price: 555 },
-  ];
-  const groups = buyerQuestions(units);
-  const questions = groups.flatMap(group => group.questions.map(([q]) => q));
-  assert.equal(new Set(questions).size, questions.length);
-  assert.equal(groups.length, 9);
-  assert.match(groups[0].questions[0][1], /555/);
-  assert.doesNotMatch(groups[0].questions[0][1], /111/);
-  assert.match(buyerQuestions([])[0].questions[0][1], /potwierdzić/);
+test("FAQ zawiera wszystkie 29 pytań dokładnie raz i nie zależy od cen ani statusów", () => {
+  const items = faqGroups.flatMap(group => group.questions);
+  assert.equal(items.length, 29);
+  assert.equal(new Set(items.map(item => item.question)).size, 29);
+  for (let id = 1; id <= 29; id++) assert.ok(items.includes(selectQuestions(id)[0]));
+  const { mainEntity } = faqSchema(items);
+  assert.deepEqual(mainEntity.map(item => item.name), items.map(item => item.question));
+  for (const { name, acceptedAnswer } of mainEntity) {
+    assert.ok(acceptedAnswer.text.length > 50);
+    assert.doesNotMatch(name + acceptedAnswer.text, /\*\*|undefined|object Object|zł brutto|zakres cen|historii cen|status sprzedaży/i);
+  }
+});
+
+test("FAQ podaje grubość izolacji elewacji i dwa rozważane warianty", () => {
+  const text = faqSchema(selectQuestions(6)).mainEntity[0].acceptedAnswer.text;
+  assert.match(text, /18 cm/);
+  assert.match(text, /rozważamy zastosowanie styropianu grafitowego firmy Termo Organika/);
+  assert.ok(text.includes("TERMONIUM fasada – λ = 0,032 W/(m·K)"));
+  assert.ok(text.includes("TERMONIUM PLUS fasada – λ = 0,031 W/(m·K)"));
+});
+
+test("dane FAQPage przenoszą tabele, listy i zakres wyposażenia z wybranych pytań", () => {
+  const items = selectQuestions(12, 14, 25, 26, 27, 28, 29);
+  const answers = faqSchema(items).mainEntity.map(item => item.acceptedAnswer.text);
+  assert.match(answers[0], /Rotenso Aquami Split 8 kW.*równoważnych/s);
+  assert.match(answers[0], /−20°C.*4,74 kW/);
+  assert.match(answers[1], /WANAS 400 V XF E.*91,2%/s);
+  assert.match(answers[2], /trzech klimatyzatorów typu split.*Zakup i montaż.*nabywcy/s);
+  assert.match(answers[3], /STANSAT.*LAN.*indywidualnej umowy/s);
+  assert.match(answers[4], /8 metrów/);
+  for (const answer of answers.slice(5)) assert.match(answer, /przyszłą wspólnotę osiedla/);
+  assert.match(answers[6], /odśnieżanie/);
 });
 
 test("adresy lokali i oferty w JSON-LD respektują status publiczny", () => {

@@ -2,6 +2,23 @@
 @tailwind components;
 @tailwind utilities;
 
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary { scroll-margin-block: 5rem 6rem; }
+@media (min-width: 1024px) {
+  .faq-list summary { scroll-margin-top: 10rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .faq-list details[open] .faq-answer {
+    animation: faq-reveal 180ms ease-out;
+  }
+
+  @keyframes faq-reveal {
+    from { opacity: 0; transform: translateY(-0.4rem); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
 .unit-comparison td { padding: .8rem .75rem; }
 
 @media (max-width: 1023px) {

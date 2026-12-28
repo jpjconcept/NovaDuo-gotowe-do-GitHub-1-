@@ -65,7 +65,7 @@ export default function HomeContent({ prices }) {
     {
       icon: Maximize2,
       title: "Przestrzeń między budynkami ma znaczenie",
-      text: "NovaDuo zostało zaprojektowane tak, aby ograniczyć typowe dla zwartej zabudowy wrażenie mieszkania „okno w okno”. Odpowiednie odsunięcie budynków i 8-metrowa droga wewnętrzna zwiększają prywatność oraz poczucie otwartej przestrzeni.",
+      text: "NovaDuo zostało zaprojektowane tak, aby ograniczyć typowe dla zwartej zabudowy wrażenie mieszkania „okno w okno”. Odpowiednie odsunięcie budynków i 8-metrowa droga wewnętrzna osiedla zwiększają prywatność oraz poczucie otwartej przestrzeni.",
     },
     {
       icon: Car,
@@ -386,11 +386,11 @@ export default function HomeContent({ prices }) {
                 Pogroszew
               </div>
 
-              <h2 className="mt-3 text-4xl font-semibold tracking-tight">
+              <h3 className="mt-3 text-4xl font-semibold tracking-tight">
                 Blisko Warszawy.
                 <br />
                 Z dala od dużego osiedla.
-              </h2>
+              </h3>
 
               <p className="mt-5 leading-8 text-black/65">
                 NovaDuo powstaje przy ul. Nowowiejskiej 58
@@ -407,7 +407,7 @@ export default function HomeContent({ prices }) {
                 }
                 className="mt-7 inline-flex items-center font-semibold text-[#1f3d2b]"
               >
-                Zobacz lokalizację
+                Poznaj okolicę
                 <ArrowRight className="ml-2 h-4 w-4" />
               </a>
             </div>
@@ -660,7 +660,7 @@ export default function HomeContent({ prices }) {
                 href="/lokalizacja"
                 className="hover:text-[#1f3d2b]"
               >
-                Lokalizacja
+                Poznaj okolicę
               </a>
 
               <a

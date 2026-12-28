@@ -1,3 +1,6 @@
+import { TopicFaq } from "@/components/FaqList";
+import { selectQuestions } from "@/lib/novaduo-faq";
+import { standardHighlights } from "@/lib/novaduo-standard";
 import NeighborhoodMap from "@/components/NeighborhoodMap";
 import { heightPhrase } from "@/lib/novaduo-heights";
 import AvailableHomes from "@/components/AvailableHomes";
@@ -106,31 +109,7 @@ const gardenBenefits = [
   },
 ];
 
-const standard = [
-  "Powietrzna pompa ciepła",
-  "Kompletna wentylacja mechaniczna z odzyskiem ciepła i centralą w cenie",
-  "Ogrzewanie podłogowe",
-  "Stolarka okienna trzyszybowa",
-  "Segmentowa brama garażowa sterowana pilotem",
-  "Instalacja sieci LAN",
-  "Betonowe schody wewnętrzne",
-  "Tynki gipsowe",
-  "Szlichty cementowe",
-  "Drzwi wejściowe klasy C",
-];
-
-const faq = [
-  {
-    question: "Jak duży teren jest przypisany do lokalu?",
-    answer:
-      "Tereny do wyłącznego użytkowania mają od 255 do 424 m². Dokładna powierzchnia zależy od wybranego lokalu.",
-  },
-  {
-    question: "Czy ogród jest przeznaczony do wyłącznego użytkowania?",
-    answer:
-      "Tak. Do każdego lokalu przypisana jest indywidualna przestrzeń ogrodowa przeznaczona do wyłącznego użytkowania mieszkańców danego lokalu.",
-  },
-];
+const faq = selectQuestions(10, 11, 21);
 
 export default async function DomyZOgrodemPodWarszawaPage() {
   const offer = await getOffer();
@@ -166,19 +145,6 @@ export default async function DomyZOgrodemPodWarszawaPage() {
     ],
   };
 
-  const faqStructuredData = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faq.map((item) => ({
-      "@type": "Question",
-      name: item.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: item.answer,
-      },
-    })),
-  };
-
   return (
     <main className="min-h-screen bg-[#f6f3ec] text-[#1f241f]">
       <script
@@ -192,13 +158,6 @@ export default async function DomyZOgrodemPodWarszawaPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(breadcrumbStructuredData),
-        }}
-      />
-
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(faqStructuredData),
         }}
       />
 
@@ -514,7 +473,7 @@ export default async function DomyZOgrodemPodWarszawaPage() {
             </Link>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
-            {standard.map((item) => (
+            {standardHighlights.map((item) => (
               <div
                 key={item}
                 className="flex items-start gap-3 rounded-2xl border border-black/5 bg-white p-5 shadow-sm"
@@ -565,13 +524,9 @@ export default async function DomyZOgrodemPodWarszawaPage() {
         <div className="mx-auto max-w-7xl px-6">
           <NeighborhoodMap>
             <div className="flex flex-col justify-center">
-              <div className="mb-3 text-sm uppercase tracking-[0.28em] text-[#1f3d2b]/60">
-                Lokalizacja
-              </div>
-
-              <h2 className="text-4xl font-semibold tracking-tight md:text-5xl">
+              <h3 className="text-4xl font-semibold tracking-tight md:text-5xl">
                 Dom z ogrodem w Pogroszewie pod Warszawą
-              </h2>
+              </h3>
 
               <div className="mt-7 space-y-5 text-lg leading-8 text-black/65">
                 <p>
@@ -668,20 +623,7 @@ export default async function DomyZOgrodemPodWarszawaPage() {
             </h2>
           </div>
 
-          <div className="space-y-4">
-            {faq.map((item) => (
-              <article
-                key={item.question}
-                className="rounded-3xl bg-white/85 p-7 shadow-sm"
-              >
-                <h3 className="text-xl font-semibold">{item.question}</h3>
-                <p className="mt-3 leading-7 text-black/65">{item.answer}</p>
-              </article>
-            ))}
-          </div>
-          <a className="mt-6 inline-block font-semibold text-[#1f3d2b] underline underline-offset-4" href="/faq">
-            Wszystkie pytania o ceny, standard i zakup
-          </a>
+          <TopicFaq items={faq} />
         </div>
       </section>
 

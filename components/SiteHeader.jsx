@@ -12,7 +12,7 @@ const menuItems = [
   { label: "Inwestycja", href: "/inwestycja" },
   { label: "Lokale", href: "/lokale" },
   { label: "Standard", href: "/standard" },
-  { label: "Lokalizacja", href: "/lokalizacja" },
+  { label: "Poznaj okolicę", href: "/lokalizacja" },
   { label: "Galeria", href: "/galeria" },
   { label: "Finansowanie", href: "/finansowanie" },
   { label: "Dokumenty", href: "/dokumenty" },
@@ -145,7 +145,7 @@ export default function SiteHeader() {
 
         {/* MENU KOMPUTEROWE */}
 
-        <nav className="hidden items-center justify-center gap-7 border-t border-black/8 py-4 text-sm text-black/65 lg:flex">
+        <nav className="hidden items-center justify-center gap-4 xl:gap-7 border-t border-black/8 py-4 text-sm text-black/65 lg:flex">
 
           {menuItems.map((item) => (
             <a

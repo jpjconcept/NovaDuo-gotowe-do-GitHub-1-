@@ -1,3 +1,5 @@
+import { TopicFaq } from "@/components/FaqList";
+import { selectQuestions } from "@/lib/novaduo-faq";
 import NeighborhoodMap from "@/components/NeighborhoodMap";
 import { withSocialMetadata } from "@/lib/novaduo-metadata";
 import { organizationId } from "@/lib/novaduo-schema";
@@ -124,28 +126,7 @@ const offerLinks = [
   },
 ];
 
-const faq = [
-  {
-    question: "Czym zajmuje się JPJ Concept?",
-    answer:
-      "JPJ Concept Sp. z o.o. realizuje inwestycję mieszkaniową NovaDuo w Pogroszewie. Projekt obejmuje cztery budynki dwulokalowe i łącznie osiem lokali mieszkalnych.",
-  },
-  {
-    question: "Gdzie znajduje się siedziba JPJ Concept?",
-    answer:
-      "Siedziba JPJ Concept Sp. z o.o. znajduje się przy ul. Nowowiejskiej 58A w Pogroszewie, 05-850 Ożarów Mazowiecki.",
-  },
-  {
-    question: "Czym jest NovaDuo?",
-    answer:
-      "NovaDuo to kameralna inwestycja mieszkaniowa w Pogroszewie, obejmująca przestronne lokale z garażami w bryle budynku i prywatnymi przestrzeniami ogrodowymi.",
-  },
-  {
-    question: "Gdzie można sprawdzić aktualne ceny NovaDuo?",
-    answer:
-      "Aktualne ceny, statusy sprzedaży, powierzchnie lokali, przypisane tereny i historię cen znajdziesz w sekcjach „Lokale” oraz „Ceny i historia cen”.",
-  },
-];
+const faq = selectQuestions(22, 23, 24);
 
 export default function OFirmiePage() {
   const organizationStructuredData = {
@@ -214,19 +195,6 @@ export default function OFirmiePage() {
     ],
   };
 
-  const faqStructuredData = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faq.map((item) => ({
-      "@type": "Question",
-      name: item.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: item.answer,
-      },
-    })),
-  };
-
   return (
     <main className="min-h-screen bg-[#f6f3ec] text-[#1f241f]">
       <script
@@ -245,12 +213,6 @@ export default function OFirmiePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(breadcrumbStructuredData),
-        }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(faqStructuredData),
         }}
       />
 
@@ -402,7 +364,7 @@ export default function OFirmiePage() {
               </div>
               <div className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/10 p-5">
                 <Check className="mt-1 h-5 w-5 shrink-0" />
-                <span>Kompletna wentylacja mechaniczna z odzyskiem ciepła i centralą rekuperacji</span>
+                <span>Kompletna wentylacja mechaniczna z odzyskiem ciepła i wilgoci oraz centralą rekuperacji</span>
               </div>
               <div className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/10 p-5">
                 <Car className="mt-1 h-5 w-5 shrink-0" />
@@ -476,12 +438,9 @@ export default function OFirmiePage() {
         <div className="mx-auto max-w-7xl px-6">
           <NeighborhoodMap>
             <div className="flex flex-col justify-center">
-              <div className="mb-3 text-sm uppercase tracking-[0.28em] text-[#1f3d2b]/60">
-                Lokalizacja
-              </div>
-              <h2 className="text-4xl font-semibold tracking-tight md:text-5xl">
+              <h3 className="text-4xl font-semibold tracking-tight md:text-5xl">
                 JPJ Concept w Pogroszewie
-              </h2>
+              </h3>
 
               <div className="mt-7 space-y-5 text-lg leading-8 text-black/65">
                 <p>
@@ -554,17 +513,7 @@ export default function OFirmiePage() {
             </h2>
           </div>
 
-          <div className="space-y-4">
-            {faq.map((item) => (
-              <article
-                key={item.question}
-                className="rounded-3xl bg-white/85 p-7 shadow-sm"
-              >
-                <h3 className="text-xl font-semibold">{item.question}</h3>
-                <p className="mt-3 leading-7 text-black/65">{item.answer}</p>
-              </article>
-            ))}
-          </div>
+          <TopicFaq items={faq} />
         </div>
       </section>
 

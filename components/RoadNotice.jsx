@@ -1,4 +1,4 @@
-import { roadText, roadMoney, roadsAt } from "@/lib/novaduo-roads";
+import { roadLabels, roadText, roadMoney, roadsAt } from "@/lib/novaduo-roads";
 
 export function RoadExtra({ id, day }) {
   return (
@@ -14,7 +14,7 @@ export default function RoadNotice({ id, day, compact = false }) {
     return (
       <span className="mt-1 block text-xs leading-5">
         Obowiązkowe udziały w drogach, płatne dodatkowo · {rights.map(right =>
-          `${right.plot} (${right.name}) ${roadMoney(right.price)}`
+          `${right.plot} (${roadLabels[right.plot]}) ${roadMoney(right.price)}`
         ).join(" · ")}. <strong>Razem za udziały {roadMoney(total)}.</strong>
       </span>
     );

@@ -1,5 +1,5 @@
 import { NOVADUO_UNIT_IDS } from "@/lib/novaduo-units";
-import { roadEntries, roadMoney } from "@/lib/novaduo-roads";
+import { roadLabels, roadEntries, roadMoney } from "@/lib/novaduo-roads";
 
 const displayDate = iso => iso.split("-").reverse().join(".");
 
@@ -24,9 +24,9 @@ export default function RoadHistory({ day }) {
             <h3 className="text-lg font-semibold text-[#1f3d2b]">Od {displayDate(from)}</h3>
             <p className="mt-2">{ids.length === 1 ? "Lokal" : "Lokale"} {ids.join(", ")}</p>
             {until && <p className="mt-2 font-medium text-[#805412]">Cena historyczna – nieaktualna od {displayDate(until)}</p>}
-            {rights.map(({ plot, name, price }) => (
+            {rights.map(({ plot, price }) => (
               <p key={plot} className="mt-3">
-                Działka {plot}, {name}
+                Działka {plot}, {roadLabels[plot]}
                 <span className="block font-bold" data-nosnippet={until ? "" : undefined}>{roadMoney(price)}</span>
               </p>
             ))}

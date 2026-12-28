@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { heightPhrase, roomHeightCm } from "../lib/novaduo-heights.js";
 import { estateWithHeights, unitGraph } from "../lib/novaduo-schema.js";
-import { buyerQuestions } from "../lib/novaduo-faq.js";
+import { faqGroups, faqSchema } from "../lib/novaduo-faq.js";
 import { NOVADUO_UNIT_IDS } from "../lib/novaduo-units.js";
 
 test("wysokości pomieszczeń mieszkalnych odpowiadają kondygnacjom", () => {
@@ -23,8 +23,10 @@ test("dwie projektowane wysokości w danych osiedla i wszystkich ośmiu lokali",
 });
 
 test("odpowiedź FAQ o wysokości pozostaje dostępna również bez danych oferty", () => {
-  const questions = buyerQuestions([]).flatMap(group => group.questions);
-  const matches = questions.filter(([q]) => q === "Jaka jest wysokość pomieszczeń w NovaDuo?");
+  const faq = faqSchema(faqGroups.flatMap(group => group.questions));
+  const matches = faq.mainEntity.filter(item => item.name === "Jaka jest wysokość pomieszczeń?");
   assert.equal(matches.length, 1);
-  assert.equal(matches[0][1], "Projektowana wysokość pomieszczeń mieszkalnych w NovaDuo wynosi około 2,90 m na parterze oraz 2,80 m na piętrze. Obie kondygnacje są pełnowartościowe, bez ograniczających skosów.");
+  const text = matches[0].acceptedAnswer.text;
+  assert.match(text, /Parter – 2,90 m\nPiętro – 2,80 m/);
+  assert.match(text, /nie obejmują miejscowych obniżeń sufitów, garaży oraz pomieszczeń technicznych/);
 });

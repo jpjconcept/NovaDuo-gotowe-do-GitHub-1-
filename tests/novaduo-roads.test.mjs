@@ -4,7 +4,7 @@ import { NOVADUO_UNIT_IDS, getOfferSummary } from "../lib/novaduo-units.js";
 import { roadsAt, warsawDay, roadHistory } from "../lib/novaduo-roads.js";
 import { priceHistoryRows, roadHistoryRows } from "../lib/novaduo-road-exports.js";
 import { offerListing } from "../lib/novaduo-schema.js";
-import { buyerQuestions } from "../lib/novaduo-faq.js";
+import { faqSchema, selectQuestions } from "../lib/novaduo-faq.js";
 
 const before = "2026-12-22T22:59:59.999Z";
 const after = "2026-12-22T23:00:00.000Z";
@@ -45,20 +45,29 @@ test("eksport panelu korzysta z daty wpisu i nie tworzy zdarzenia ceny lokalu", 
   }
   const history = roadHistoryRows(NOVADUO_UNIT_IDS, warsawDay(after));
   assert.equal(history.length, 30);
+  assert.deepEqual(Object.fromEntries(history.map(row => [row.dzialka, row.rodzaj_drogi])), {
+    "24/10": "droga wewnętrzna",
+    "24/3": "droga dojazdowa",
+  });
   assert.deepEqual(history.filter(r => r.numer_lokalu === "58/5").map(r => r.wartosc_udzialu_brutto_pln), ["1.00", "1.00"]);
   assert.equal(roadHistoryRows(NOVADUO_UNIT_IDS, warsawDay(before)).length, 16);
 });
 
 test("obowiązkowe prawa są osobno w FAQ i JSON-LD, zakres obejmuje tylko lokale", () => {
+  const purchase = faqSchema(selectQuestions(21)).mainEntity[0].acceptedAnswer.text;
+  assert.match(purchase, /obowiązkowym nabyciem udziałów w dwóch drogach/);
+  assert.ok(purchase.includes("działka 24/10 – droga wewnętrzna osiedla"));
+  assert.ok(purchase.includes("działka 24/3 – droga dojazdowa do osiedla"));
+  assert.match(purchase, /ceny prezentowane są oddzielnie przy poszczególnych lokalach/);
   for (const instant of [before, after]) {
     const offer = [{ id: "58/3", status: "available", total_price: 100, roadDay: warsawDay(instant) }];
     const summary = getOfferSummary(offer);
     assert.deepEqual([summary.min, summary.max], [100, 100]);
     const [item] = offerListing(summary).mainEntity.itemListElement;
     assert.equal(item.price, 100);
+    assert.ok(item.description.includes("24/10, droga wewnętrzna osiedla"));
+    assert.ok(item.description.includes("24/3, droga dojazdowa do osiedla"));
     const total = instant === before ? "2 zł brutto" : "24 600 zł brutto";
-    for (const text of [item.description, buyerQuestions(offer)[0].questions[0][1]]) {
-      assert.ok(text.replaceAll("\u00a0", " ").includes(total));
-    }
+    assert.ok(item.description.replaceAll("\u00a0", " ").includes(total));
   }
 });

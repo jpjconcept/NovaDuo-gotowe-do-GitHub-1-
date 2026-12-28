@@ -1,3 +1,5 @@
+import { TopicFaq } from "@/components/FaqList";
+import { selectQuestions } from "@/lib/novaduo-faq";
 import NeighborhoodMap from "@/components/NeighborhoodMap";
 import Link from "next/link";
 import { getImageProps } from "next/image";
@@ -65,23 +67,7 @@ const mobilePhotos = [
   { media: "(max-width: 480px) and (min-resolution: 2dppx)", src: `/images/home/${facadeFile}-880.webp` },
 ];
 
-const faq = [
-  {
-    question: "Jak porównywać powierzchnię netto i użytkową?",
-    answer:
-      "W NovaDuo powierzchnia netto obejmuje m.in. garaż i kotłownię. Siedem segmentów ma 154,57 m² netto i 118,48 m² powierzchni użytkowej. Lokal 58/7 ma nieco mniej metrów netto (154,02 m²), ale więcej użytkowych (123,62 m²). Porównując ceny za metr, w obu ofertach użyj powierzchni użytkowej.",
-  },
-  {
-    question: "Czym różni się segment środkowy od skrajnego?",
-    answer:
-      "W NovaDuo skrajne segmenty (58/1, 58/2, 58/7 i 58/8) leżą na końcach dwóch rzędów. Środkowe (58/3, 58/4, 58/5 i 58/6) są między nimi. Na planie sprawdź, z której strony jest ogród i jak daleko od wejścia przebiega droga dojazdowa.",
-  },
-  {
-    question: "Jak porównać standard wyposażenia u różnych deweloperów?",
-    answer:
-      "Sprawdź w prospekcie, które urządzenia deweloper zamontuje, a które trzeba będzie dokupić. Przy rekuperacji zapytaj o centralę, a przy klimatyzacji o liczbę przygotowanych punktów. Do kosztu wykończenia dolicz zakup i montaż brakujących urządzeń.",
-  },
-];
+const faq = selectQuestions(4, 21, 25, 28);
 
 function PriceSummary({ summary }) {
   if (!summary) return <p>Nie udało się potwierdzić aktualnych cen i dostępności.</p>;
@@ -118,19 +104,6 @@ export default async function SegmentyPodWarszawaPage() {
     publisher: { "@id": organizationId },
   };
 
-  const faqStructuredData = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faq.map((item) => ({
-      "@type": "Question",
-      name: item.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: item.answer,
-      },
-    })),
-  };
-
   return (
     <main className="min-h-screen bg-[#f6f3ec] text-[#1f241f]">
       {mobilePhotos.map(({ media, src }) => (
@@ -140,13 +113,6 @@ export default async function SegmentyPodWarszawaPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(structuredData),
-        }}
-      />
-
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(faqStructuredData),
         }}
       />
 
@@ -252,6 +218,10 @@ export default async function SegmentyPodWarszawaPage() {
               Tylko 8 lokali w czterech budynkach dwulokalowych. Każdy segment ma osobne wejście, garaż w bryle budynku i prywatny ogród.
               Podany przy lokalu metraż terenu obejmuje całą część do wyłącznego użytkowania, w tym ogród.
             </p>
+            <p className="mt-3 text-sm leading-6 text-black/70 md:text-base">
+              Skrajne segmenty (58/1, 58/2, 58/7 i 58/8) leżą na końcach dwóch rzędów. Środkowe (58/3, 58/4, 58/5 i 58/6) są między nimi.
+              Na planie sprawdź położenie ogrodu i odległość od drogi dojazdowej do osiedla.
+            </p>
           </div>
         </div>
       </section>
@@ -268,6 +238,10 @@ export default async function SegmentyPodWarszawaPage() {
             <p>
               Na parterze oprócz salonu z jadalnią jest osobny pokój. Jeśli planujesz tam gabinet, sprawdź na rzucie jego położenie względem wejścia. Jeśli zależy Ci na sypialni na dole, zobacz układ lokalu 58/7.
             </p>
+            <p className="leading-7">
+              Powierzchnia netto obejmuje m.in. garaż i kotłownię. Siedem segmentów ma 154,57 m² netto i 118,48 m² powierzchni użytkowej.
+              Lokal 58/7 ma 154,02 m² netto i 123,62 m² powierzchni użytkowej. Porównując ceny za metr, użyj powierzchni użytkowej.
+            </p>
             <a href={unitPath("58/7")} className="inline-block font-semibold text-white underline underline-offset-4">
               Sprawdź układ i status lokalu 58/7
             </a>
@@ -281,7 +255,7 @@ export default async function SegmentyPodWarszawaPage() {
         </h2>
         <EquipmentLists />
         <p className="mt-5 max-w-3xl leading-7 text-black/70">
-          W cenie są też okna trzyszybowe, sieć LAN, betonowe schody wewnętrzne, tynki gipsowe i szlichty cementowe.
+          W cenie są też okna trzyszybowe, betonowe schody wewnętrzne, tynki gipsowe i szlichty cementowe.
         </p>
         <a href="/standard" className="mt-4 inline-block font-semibold text-[#1f3d2b] underline underline-offset-4">
           Zobacz pełny standard deweloperski
@@ -312,15 +286,15 @@ export default async function SegmentyPodWarszawaPage() {
         <div className="mx-auto max-w-7xl px-4 md:px-6">
           <NeighborhoodMap>
             <div>
-              <h2 className="text-3xl font-semibold tracking-tight md:text-5xl">
+              <h3 className="text-3xl font-semibold tracking-tight md:text-5xl">
                 Pogroszew na zachód od Warszawy
-              </h2>
+              </h3>
               <p className="mt-4 leading-7 text-black/70 md:text-lg">
                 NovaDuo powstaje przy ul. Nowowiejskiej 58 w Pogroszewie, w gminie Ożarów Mazowiecki, w pobliżu Starych Babic.
                 Jeśli porównujesz segmenty na zachód od Warszawy, sprawdź na mapie trasę z osiedla do pracy lub szkoły.
               </p>
               <a href="/lokalizacja" className="mt-4 inline-block font-semibold text-[#1f3d2b] underline underline-offset-4">
-                Sprawdź dojazd i okolicę osiedla
+                Poznaj okolicę
               </a>
             </div>
           </NeighborhoodMap>
@@ -342,20 +316,7 @@ export default async function SegmentyPodWarszawaPage() {
             </h2>
           </div>
 
-          <div className="space-y-4">
-            {faq.map((item) => (
-              <article
-                key={item.question}
-                className="rounded-3xl bg-white/85 p-5 shadow-sm md:p-7"
-              >
-                <h3 className="text-lg font-semibold md:text-xl">{item.question}</h3>
-                <p className="mt-2 leading-6 text-black/70 md:leading-7">{item.answer}</p>
-              </article>
-            ))}
-          </div>
-          <a className="mt-6 inline-block font-semibold text-[#1f3d2b] underline underline-offset-4" href="/faq">
-            Wszystkie pytania o ceny, standard i zakup
-          </a>
+          <TopicFaq items={faq} />
         </div>
       </section>
 

@@ -47,7 +47,7 @@ export default function StandardPage() {
     {
       icon: Droplets,
       title: "Odprowadzanie ścieków",
-      text: "Instalacja kanalizacji sanitarnej odprowadza ścieki do szczelnego zbiornika bezodpływowego.",
+      text: "Każdy lokal ma własny szczelny zbiornik bezodpływowy o pojemności 10 m³.",
     },
   ];
 

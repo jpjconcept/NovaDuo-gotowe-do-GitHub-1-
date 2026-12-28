@@ -51,7 +51,7 @@ export default async function InwestycjaPage() {
     {
       icon: Maximize2,
       title: "Przestrzeń między budynkami ma znaczenie",
-      text: "NovaDuo zostało zaprojektowane tak, aby ograniczyć typowe dla zwartej zabudowy wrażenie mieszkania „okno w okno”. Odpowiednie odsunięcie budynków i 8-metrowa droga wewnętrzna zwiększają prywatność oraz poczucie otwartej przestrzeni.",
+      text: "NovaDuo zostało zaprojektowane tak, aby ograniczyć typowe dla zwartej zabudowy wrażenie mieszkania „okno w okno”. Odpowiednie odsunięcie budynków i 8-metrowa droga wewnętrzna osiedla zwiększają prywatność oraz poczucie otwartej przestrzeni.",
     },
     {
       icon: Car,
@@ -71,7 +71,7 @@ export default async function InwestycjaPage() {
     {
       icon: Wind,
       title: "Rekuperator w cenie",
-      text: "Kompletna wentylacja mechaniczna z odzyskiem ciepła i centralą rekuperacji znajduje się w standardzie NovaDuo.",
+      text: "Kompletna wentylacja mechaniczna z odzyskiem ciepła i wilgoci oraz centralą rekuperacji znajduje się w standardzie NovaDuo.",
     },
   ];
 
@@ -127,7 +127,7 @@ export default async function InwestycjaPage() {
                 href="/lokalizacja"
                 className="inline-flex h-12 items-center justify-center rounded-full border border-[#1f3d2b]/20 bg-white/65 px-7 font-medium text-[#1f3d2b] transition hover:bg-white"
               >
-                Zobacz lokalizację
+                Poznaj okolicę
               </a>
             </div>
           </div>
@@ -229,7 +229,7 @@ export default async function InwestycjaPage() {
                 NovaDuo zostało zaprojektowane tak, aby ograniczyć
                 typowe dla zwartej zabudowy wrażenie mieszkania
                 „okno w okno”. Odpowiednie odsunięcie budynków
-                i 8-metrowa droga wewnętrzna zwiększają prywatność
+                i 8-metrowa droga wewnętrzna osiedla zwiększają prywatność
                 oraz poczucie otwartej przestrzeni.
               </p>
             </div>
@@ -317,11 +317,11 @@ export default async function InwestycjaPage() {
                 Pogroszew
               </div>
 
-              <h2 className="mt-3 text-4xl font-semibold tracking-tight">
+              <h3 className="mt-3 text-4xl font-semibold tracking-tight">
                 Pomiędzy Ożarowem Mazowieckim
                 <br />
                 a Starymi Babicami.
-              </h2>
+              </h3>
 
               <p className="mt-5 max-w-2xl leading-8 text-black/65">
                 Lokalizacja pozwala korzystać z infrastruktury
@@ -334,7 +334,7 @@ export default async function InwestycjaPage() {
                 href="/lokalizacja"
                 className="mt-7 inline-flex items-center font-semibold text-[#1f3d2b]"
               >
-                Poznaj lokalizację
+                Poznaj okolicę
                 <ArrowRight className="ml-2 h-4 w-4" />
               </a>
             </div>

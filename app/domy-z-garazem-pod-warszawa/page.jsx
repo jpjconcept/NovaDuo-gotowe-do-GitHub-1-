@@ -1,3 +1,6 @@
+import { TopicFaq } from "@/components/FaqList";
+import { selectQuestions } from "@/lib/novaduo-faq";
+import { standardHighlights } from "@/lib/novaduo-standard";
 import NeighborhoodMap from "@/components/NeighborhoodMap";
 import { heightPhrase } from "@/lib/novaduo-heights";
 import AvailableHomes from "@/components/AvailableHomes";
@@ -106,31 +109,7 @@ const garageBenefits = [
   },
 ];
 
-const standard = [
-  "Powietrzna pompa ciepła",
-  "Kompletna wentylacja mechaniczna z odzyskiem ciepła i centralą w cenie",
-  "Ogrzewanie podłogowe",
-  "Stolarka okienna trzyszybowa",
-  "Segmentowa brama garażowa sterowana pilotem",
-  "Instalacja sieci LAN",
-  "Betonowe schody wewnętrzne",
-  "Tynki gipsowe",
-  "Szlichty cementowe",
-  "Drzwi wejściowe klasy C",
-];
-
-const faq = [
-  {
-    question: "Czy każdy lokal NovaDuo posiada garaż?",
-    answer:
-      "Tak. Każdy lokal posiada garaż znajdujący się w bryle budynku.",
-  },
-  {
-    question: "Jak wyposażona jest brama garażowa?",
-    answer:
-      "W standardzie przewidziano antracytową segmentową bramę garażową z napędem sterowanym pilotem.",
-  },
-];
+const faq = selectQuestions(17, 18, 27);
 
 export default async function DomyZGarazemPodWarszawaPage() {
   const offer = await getOffer();
@@ -166,19 +145,6 @@ export default async function DomyZGarazemPodWarszawaPage() {
     ],
   };
 
-  const faqStructuredData = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faq.map((item) => ({
-      "@type": "Question",
-      name: item.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: item.answer,
-      },
-    })),
-  };
-
   return (
     <main className="min-h-screen bg-[#f6f3ec] text-[#1f241f]">
       <script
@@ -192,13 +158,6 @@ export default async function DomyZGarazemPodWarszawaPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(breadcrumbStructuredData),
-        }}
-      />
-
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(faqStructuredData),
         }}
       />
 
@@ -219,7 +178,7 @@ export default async function DomyZGarazemPodWarszawaPage() {
             </h1>
 
             <p className="mt-7 max-w-2xl text-lg leading-8 text-black/65">
-              Z drogi osiedlowej wjeżdżasz do garażu w bryle domu. Zarówno bramę wjazdową na osiedle, jak i segmentową bramę garażową otworzysz pilotem.
+              Z drogi wewnętrznej osiedla wjeżdżasz do garażu w bryle domu. Zarówno bramę wjazdową na osiedle, jak i segmentową bramę garażową otworzysz pilotem.
             </p>
             <a className="mt-4 text-sm leading-6 text-[#1f3d2b] underline underline-offset-4" href="/lokalizacja">
               Pogroszew, ul. Nowowiejska 58, gmina Ożarów Mazowiecki, powiat warszawski zachodni.
@@ -382,13 +341,13 @@ export default async function DomyZGarazemPodWarszawaPage() {
           </div>
 
           <div className="mb-7 max-w-3xl rounded-[1.5rem] bg-white/80 p-5 text-sm leading-7 text-black/75">
-            <p>Garaż w bryle każdego lokalu ma segmentową bramę z napędem sterowanym pilotem. Osobna automatyczna brama wjazdowa na teren osiedla również jest sterowana pilotem. W cenie lokalu jest także indywidualny wideofon przy bramie.</p>
+            <p>Garaż w bryle każdego lokalu ma antracytową segmentową bramę z napędem elektrycznym sterowanym pilotem. Osobna automatyczna brama wjazdowa na teren osiedla również jest sterowana pilotem. W cenie lokalu jest także indywidualny wideofon przy bramie.</p>
             <Link href="/standard" className="mt-2 inline-block font-semibold text-[#1f3d2b] underline underline-offset-4">
               Sprawdź wyposażenie i przygotowane instalacje w cenie
             </Link>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
-            {standard.map((item) => (
+            {standardHighlights.map((item) => (
               <div
                 key={item}
                 className="flex items-start gap-3 rounded-2xl border border-black/5 bg-white p-5 shadow-sm"
@@ -439,13 +398,9 @@ export default async function DomyZGarazemPodWarszawaPage() {
         <div className="mx-auto max-w-7xl px-6">
           <NeighborhoodMap>
             <div className="flex flex-col justify-center">
-              <div className="mb-3 text-sm uppercase tracking-[0.28em] text-[#1f3d2b]/60">
-                Lokalizacja
-              </div>
-
-              <h2 className="text-4xl font-semibold tracking-tight md:text-5xl">
+              <h3 className="text-4xl font-semibold tracking-tight md:text-5xl">
                 Dom z garażem w Pogroszewie pod Warszawą
-              </h2>
+              </h3>
 
               <div className="mt-7 space-y-5 text-lg leading-8 text-black/65">
                 <p>
@@ -542,20 +497,7 @@ export default async function DomyZGarazemPodWarszawaPage() {
             </h2>
           </div>
 
-          <div className="space-y-4">
-            {faq.map((item) => (
-              <article
-                key={item.question}
-                className="rounded-3xl bg-white/85 p-7 shadow-sm"
-              >
-                <h3 className="text-xl font-semibold">{item.question}</h3>
-                <p className="mt-3 leading-7 text-black/65">{item.answer}</p>
-              </article>
-            ))}
-          </div>
-          <a className="mt-6 inline-block font-semibold text-[#1f3d2b] underline underline-offset-4" href="/faq">
-            Wszystkie pytania o ceny, standard i zakup
-          </a>
+          <TopicFaq items={faq} />
         </div>
       </section>
 

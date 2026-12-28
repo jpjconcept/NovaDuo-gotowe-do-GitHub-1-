@@ -1,3 +1,6 @@
+import { TopicFaq } from "@/components/FaqList";
+import { selectQuestions } from "@/lib/novaduo-faq";
+import { standardHighlights } from "@/lib/novaduo-standard";
 import NeighborhoodMap from "@/components/NeighborhoodMap";
 import { heightPhrase } from "@/lib/novaduo-heights";
 import AvailableHomes from "@/components/AvailableHomes";
@@ -90,31 +93,7 @@ const advantages = [
   },
 ];
 
-const standard = [
-  "Powietrzna pompa ciepła",
-  "Kompletna wentylacja mechaniczna z odzyskiem ciepła i centralą w cenie",
-  "Ogrzewanie podłogowe",
-  "Stolarka okienna trzyszybowa",
-  "Segmentowa brama garażowa sterowana pilotem",
-  "Instalacja sieci LAN",
-  "Betonowe schody wewnętrzne",
-  "Tynki gipsowe",
-  "Szlichty cementowe",
-  "Drzwi wejściowe klasy C",
-];
-
-const faq = [
-  {
-    question: "Ile domów i lokali powstaje w inwestycji?",
-    answer:
-      "Inwestycja składa się z czterech budynków dwulokalowych, czyli łącznie ośmiu lokali mieszkalnych.",
-  },
-  {
-    question: "Jakie ogrzewanie zastosowano w NovaDuo?",
-    answer:
-      "Ogrzewanie budynku i przygotowanie ciepłej wody użytkowej realizowane jest za pomocą powietrznej pompy ciepła. W lokalach przewidziano również ogrzewanie podłogowe.",
-  },
-];
+const faq = selectQuestions(16, 12, 27);
 
 export default async function DomyOzarowMazowieckiPage() {
   const offer = await getOffer();
@@ -150,19 +129,6 @@ export default async function DomyOzarowMazowieckiPage() {
     ],
   };
 
-  const faqStructuredData = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faq.map((item) => ({
-      "@type": "Question",
-      name: item.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: item.answer,
-      },
-    })),
-  };
-
   return (
     <main className="min-h-screen bg-[#f6f3ec] text-[#1f241f]">
       <script
@@ -176,13 +142,6 @@ export default async function DomyOzarowMazowieckiPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(breadcrumbStructuredData),
-        }}
-      />
-
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(faqStructuredData),
         }}
       />
 
@@ -306,6 +265,37 @@ export default async function DomyOzarowMazowieckiPage() {
       </section>
 
       <section
+        id="lokalizacja"
+        className="scroll-mt-36 mx-auto max-w-7xl px-6 py-20"
+      >
+        <NeighborhoodMap>
+          <div className="flex flex-col justify-center">
+            <h3 className="text-4xl font-semibold tracking-tight md:text-5xl">
+              Pogroszew – domy na terenie gminy Ożarów Mazowiecki
+            </h3>
+
+            <div className="mt-7 space-y-5 text-lg leading-8 text-black/65">
+              <p>
+                NovaDuo powstaje przy ul. Nowowiejskiej 58 w Pogroszewie, na
+                działkach ewidencyjnych 24/8, 24/9, 24/11 i 24/12.
+              </p>
+
+              <p>
+                Pogroszew jest miejscowością należącą do gminy Ożarów
+                Mazowiecki. Inwestycja znajduje się poza centrum miasta, co
+                pozwala zachować spokojniejszy charakter otoczenia.
+              </p>
+
+              <p>
+                Jednocześnie mieszkańcy pozostają w zasięgu infrastruktury
+                gminnej oraz tras prowadzących w kierunku Warszawy.
+              </p>
+            </div>
+          </div>
+        </NeighborhoodMap>
+      </section>
+
+      <section
         id="gmina"
         className="scroll-mt-36 bg-[#1f3d2b] py-20 text-white"
       >
@@ -398,7 +388,7 @@ export default async function DomyOzarowMazowieckiPage() {
             </Link>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
-            {standard.map((item) => (
+            {standardHighlights.map((item) => (
               <div
                 key={item}
                 className="flex items-start gap-3 rounded-2xl border border-black/5 bg-white p-5 shadow-sm"
@@ -443,41 +433,6 @@ export default async function DomyOzarowMazowieckiPage() {
       </section>
 
       <section
-        id="lokalizacja"
-        className="scroll-mt-36 mx-auto max-w-7xl px-6 py-20"
-      >
-        <NeighborhoodMap>
-          <div className="flex flex-col justify-center">
-            <div className="mb-3 text-sm uppercase tracking-[0.28em] text-[#1f3d2b]/60">
-              Lokalizacja
-            </div>
-
-            <h2 className="text-4xl font-semibold tracking-tight md:text-5xl">
-              Pogroszew – domy na terenie gminy Ożarów Mazowiecki
-            </h2>
-
-            <div className="mt-7 space-y-5 text-lg leading-8 text-black/65">
-              <p>
-                NovaDuo powstaje przy ul. Nowowiejskiej 58 w Pogroszewie, na
-                działkach ewidencyjnych 24/8, 24/9, 24/11 i 24/12.
-              </p>
-
-              <p>
-                Pogroszew jest miejscowością należącą do gminy Ożarów
-                Mazowiecki. Inwestycja znajduje się poza centrum miasta, co
-                pozwala zachować spokojniejszy charakter otoczenia.
-              </p>
-
-              <p>
-                Jednocześnie mieszkańcy pozostają w zasięgu infrastruktury
-                gminnej oraz tras prowadzących w kierunku Warszawy.
-              </p>
-            </div>
-          </div>
-        </NeighborhoodMap>
-      </section>
-
-      <section
         id="oferta"
         className="scroll-mt-36 bg-white/60 py-20"
       >
@@ -495,7 +450,7 @@ export default async function DomyOzarowMazowieckiPage() {
               Jak zaplanować oglądanie domu?
             </h2>
             <p className="mt-6 text-lg leading-8 text-black/65">
-              Wybierz na planie numery lokali po obu stronach drogi osiedlowej. Na miejscu porównaj wjazdy do garaży i położenie ogrodów. Termin wizyty ustal z biurem sprzedaży.
+              Wybierz na planie numery lokali po obu stronach drogi wewnętrznej osiedla. Na miejscu porównaj wjazdy do garaży i położenie ogrodów. Termin wizyty ustal z biurem sprzedaży.
             </p>
             <a className="mt-3 inline-block font-medium text-[#1f3d2b] underline underline-offset-4" href="/lokalizacja">
               Mapa i połączenia z Warszawą
@@ -550,20 +505,7 @@ export default async function DomyOzarowMazowieckiPage() {
             </h2>
           </div>
 
-          <div className="space-y-4">
-            {faq.map((item) => (
-              <article
-                key={item.question}
-                className="rounded-3xl bg-white/85 p-7 shadow-sm"
-              >
-                <h3 className="text-xl font-semibold">{item.question}</h3>
-                <p className="mt-3 leading-7 text-black/65">{item.answer}</p>
-              </article>
-            ))}
-          </div>
-          <a className="mt-6 inline-block font-semibold text-[#1f3d2b] underline underline-offset-4" href="/faq">
-            Wszystkie pytania o ceny, standard i zakup
-          </a>
+          <TopicFaq items={faq} />
         </div>
       </section>
 

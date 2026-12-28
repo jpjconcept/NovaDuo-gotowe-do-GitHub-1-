@@ -1,3 +1,6 @@
+import { TopicFaq } from "@/components/FaqList";
+import { selectQuestions } from "@/lib/novaduo-faq";
+import { standardHighlights } from "@/lib/novaduo-standard";
 import NeighborhoodMap from "@/components/NeighborhoodMap";
 import { heightPhrase } from "@/lib/novaduo-heights";
 import AvailableHomes from "@/components/AvailableHomes";
@@ -83,36 +86,7 @@ const advantages = [
   },
 ];
 
-const standard = [
-  "Powietrzna pompa ciepła",
-  "Kompletna wentylacja mechaniczna z odzyskiem ciepła i centralą w cenie",
-  "Ogrzewanie podłogowe",
-  "Stolarka okienna trzyszybowa",
-  "Segmentowa brama garażowa sterowana pilotem",
-  "Instalacja sieci LAN",
-  "Betonowe schody wewnętrzne",
-  "Tynki gipsowe",
-  "Szlichty cementowe",
-  "Drzwi wejściowe klasy C",
-];
-
-const faq = [
-  {
-    question: "Gdzie dokładnie znajduje się inwestycja NovaDuo?",
-    answer:
-      "Inwestycja NovaDuo znajduje się przy ul. Nowowiejskiej 58 w Pogroszewie, w gminie Ożarów Mazowiecki.",
-  },
-  {
-    question: "Ile lokali powstaje w inwestycji?",
-    answer:
-      "Inwestycja składa się z czterech budynków dwulokalowych, czyli łącznie z ośmiu lokali mieszkalnych.",
-  },
-  {
-    question: "Jakie instalacje przewidziano w lokalach?",
-    answer:
-      "Lokale wyposażone są między innymi w powietrzną pompę ciepła, ogrzewanie podłogowe oraz kompletną wentylację mechaniczną z odzyskiem ciepła i centralą rekuperacji.",
-  },
-];
+const faq = selectQuestions(16, 26, 27, 29);
 
 export default async function SegmentyPogroszewPage() {
   const offer = await getOffer();
@@ -130,32 +104,12 @@ export default async function SegmentyPogroszewPage() {
     publisher: { "@id": organizationId },
   };
 
-  const faqStructuredData = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faq.map((item) => ({
-      "@type": "Question",
-      name: item.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: item.answer,
-      },
-    })),
-  };
-
   return (
     <main className="min-h-screen bg-[#f6f3ec] text-[#1f241f]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(structuredData),
-        }}
-      />
-
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(faqStructuredData),
         }}
       />
 
@@ -176,7 +130,7 @@ export default async function SegmentyPogroszewPage() {
             </h1>
 
             <p className="mt-7 max-w-2xl text-lg leading-8 text-black/65">
-              Cztery budynki dwulokalowe stoją po obu stronach wewnętrznej drogi. Każdy z ośmiu lokali ma osobne wejście, garaż w bryle i własną część ogrodową.
+              Cztery budynki dwulokalowe stoją po obu stronach drogi wewnętrznej osiedla. Każdy z ośmiu lokali ma osobne wejście, garaż w bryle i własną część ogrodową.
             </p>
             <a className="mt-4 text-sm leading-6 text-[#1f3d2b] underline underline-offset-4" href="/lokalizacja">
               Pogroszew, ul. Nowowiejska 58, gmina Ożarów Mazowiecki, powiat warszawski zachodni.
@@ -278,6 +232,31 @@ export default async function SegmentyPogroszewPage() {
         </div>
       </section>
 
+      <section className="bg-white/60 py-20">
+        <div className="mx-auto max-w-7xl px-6">
+          <NeighborhoodMap>
+            <div className="flex flex-col justify-center">
+              <h3 className="text-4xl font-semibold tracking-tight md:text-5xl">
+                Segmenty przy ul. Nowowiejskiej w Pogroszewie
+              </h3>
+
+              <div className="mt-7 space-y-5 text-lg leading-8 text-black/65">
+                <p>
+                  Inwestycja powstaje przy ul. Nowowiejskiej 58, na działkach
+                  ewidencyjnych 24/8, 24/9, 24/11 i 24/12.
+                </p>
+
+                <p>
+                  W pobliżu znajdują się tereny zabudowy jednorodzinnej oraz
+                  przestrzenie zielone. Infrastruktura potrzebna do codziennego
+                  funkcjonowania dostępna jest w gminie Ożarów Mazowiecki.
+                </p>
+              </div>
+            </div>
+          </NeighborhoodMap>
+        </div>
+      </section>
+
       <section
         id="pogroszew"
         className="scroll-mt-36 bg-[#1f3d2b] py-20 text-white"
@@ -314,35 +293,6 @@ export default async function SegmentyPogroszewPage() {
         </div>
       </section>
 
-      <section className="bg-white/60 py-20">
-        <div className="mx-auto max-w-7xl px-6">
-          <NeighborhoodMap>
-            <div className="flex flex-col justify-center">
-              <div className="mb-3 text-sm uppercase tracking-[0.28em] text-[#1f3d2b]/60">
-                Lokalizacja NovaDuo
-              </div>
-
-              <h2 className="text-4xl font-semibold tracking-tight md:text-5xl">
-                Segmenty przy ul. Nowowiejskiej w Pogroszewie
-              </h2>
-
-              <div className="mt-7 space-y-5 text-lg leading-8 text-black/65">
-                <p>
-                  Inwestycja powstaje przy ul. Nowowiejskiej 58, na działkach
-                  ewidencyjnych 24/8, 24/9, 24/11 i 24/12.
-                </p>
-
-                <p>
-                  W pobliżu znajdują się tereny zabudowy jednorodzinnej oraz
-                  przestrzenie zielone. Infrastruktura potrzebna do codziennego
-                  funkcjonowania dostępna jest w gminie Ożarów Mazowiecki.
-                </p>
-              </div>
-            </div>
-          </NeighborhoodMap>
-        </div>
-      </section>
-
       <section
         id="standard"
         className="scroll-mt-36 mx-auto max-w-7xl px-6 py-20"
@@ -370,7 +320,7 @@ export default async function SegmentyPogroszewPage() {
             </Link>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
-            {standard.map((item) => (
+            {standardHighlights.map((item) => (
               <div
                 key={item}
                 className="flex items-start gap-3 rounded-2xl border border-black/5 bg-white p-5 shadow-sm"
@@ -438,7 +388,7 @@ export default async function SegmentyPogroszewPage() {
               Gdzie na osiedlu znajduje się lokal?
             </h2>
             <p className="mt-6 text-lg leading-8 text-black/65">
-              Porównaj na planie położenie wejścia i ogrodu względem drogi wewnętrznej. Sprawdź też, które lokale są skrajne, a które środkowe.
+              Porównaj na planie położenie wejścia i ogrodu względem drogi wewnętrznej osiedla. Sprawdź też, które lokale są skrajne, a które środkowe.
             </p>
             <a className="mt-3 inline-block font-medium text-[#1f3d2b] underline underline-offset-4" href="/inwestycja">
               Układ i zagospodarowanie osiedla
@@ -493,23 +443,7 @@ export default async function SegmentyPogroszewPage() {
             </h2>
           </div>
 
-          <div className="space-y-4">
-            {faq.map((item) => (
-              <article
-                key={item.question}
-                className="rounded-3xl bg-white/85 p-7 shadow-sm"
-              >
-                <h3 className="text-xl font-semibold">{item.question}</h3>
-
-                <p className="mt-3 leading-7 text-black/65">
-                  {item.answer}
-                </p>
-              </article>
-            ))}
-          </div>
-          <a className="mt-6 inline-block font-semibold text-[#1f3d2b] underline underline-offset-4" href="/faq">
-            Wszystkie pytania o ceny, standard i zakup
-          </a>
+          <TopicFaq items={faq} />
         </div>
       </section>
 
